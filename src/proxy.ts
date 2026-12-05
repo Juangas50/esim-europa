@@ -6,7 +6,7 @@ import { createServerClient } from "@supabase/ssr";
 const nextIntlMiddleware = createMiddleware(routing);
 
 // ── Rutas del portal (requieren autenticación) ────────────────────────────────
-const PROTECTED_PORTAL = ["/admin", "/pedidos", "/facturas"];
+const PROTECTED_PORTAL = ["/admin", "/pedidos", "/facturas", "/wallet"];
 
 function isPortalRoute(pathname: string) {
   return PROTECTED_PORTAL.some(
@@ -25,12 +25,16 @@ function buildCsp(nonce: string, isDev: boolean) {
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
     "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com https://www.facebook.com",
-    "connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://region1.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net https://api.stripe.com https://checkout.stripe.com",
+    // wss://*.supabase.co: el saldo del wallet en vivo usa Supabase Realtime (WebSocket).
+    // En desarrollo se permite además el Supabase LOCAL (scripts/local-db.sh); sin esto el navegador
+    // bloquea sus llamadas ("Failed to fetch": cerrar sesión, Realtime…).
+    `connect-src 'self' https://*.supabase.co wss://*.supabase.co${isDev ? " http://127.0.0.1:54321 ws://127.0.0.1:54321 http://localhost:54321 ws://localhost:54321" : ""} https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://region1.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net https://api.stripe.com https://checkout.stripe.com`,
     "frame-src https://www.googletagmanager.com https://js.stripe.com https://checkout.stripe.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' https://checkout.stripe.com",
-    "upgrade-insecure-requests",
+    // En desarrollo no se fuerza https: el Supabase local es http://127.0.0.1.
+    ...(isDev ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");
 }
 
