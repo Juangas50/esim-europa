@@ -54,6 +54,18 @@ Los correos no se envían (clave de Resend de mentira). El mensaje `Email error`
 | D3 | Vender un plan. | El resumen dice "Se factura a fin de mes", sin "Saldo actual / después". La venta funciona y el pedido tiene botón Cancelar. |
 | D4 | Cancelar ese pedido. | Aviso "Pedido … cancelado." sin mención de devolución. |
 
+## E. Arreglos posteriores a la 2ª ronda (probar SIEMPRE)
+
+Estos casos cubren cambios que no se habían probado todavía. Se hacen como admin (E3, E5) y como agencia prepago (E1, E4).
+
+| # | Qué hacer | Resultado esperado |
+|---|-----------|--------------------|
+| E1 | Agencia prepago → "Mis pedidos" con un pedido "En gestión". Ventana de ancho normal (1280 px). | La tabla **cabe sin desplazarse en horizontal**. Se lee "En gestión: ya no se puede cancelar". El tipo (Prepago/DataOnly) aparece bajo el nombre de la tarifa; ya no hay columna "Tipo". |
+| E2 | Admin → pedido de agencia que ya está "En gestión" → "Cambiar estado". Luego en uno ya cancelado. | En el primero **no aparece** "Empezar a gestionar". En el cancelado **no aparece** "Anular pedido…". |
+| E3 | Admin → Agencias → Gestionar (Viajes Sur) → pestaña **Precios**. **Sin hacer clic en ningún campo.** | Los campos de "Precio acordado" y "PVP" **muestran los valores guardados** (por ejemplo 25 y 39 en Plan S), no están vacíos. El margen es PVP menos precio acordado. |
+| E4 | Agencia prepago: tras una venta, salir del campo "Nombre" sin escribir nada. | **No** aparece el error rojo. Con saldo justo (por ejemplo $45) y Plan L elegido, tras vender otro plan se abre el aviso de saldo insuficiente. |
+| E5 | Admin → /admin/pedidos al entrar. | Lista pedidos (el filtro por defecto es "Tramitar"; con "Todos" salen todos). Sin errores en la consola del servidor (`npm run dev`). |
+
 ## Cómo informar
 
 Para cada prueba: **OK** o **FALLA**, qué se esperaba, qué se vio, y una captura si falla. No corregir el código: solo informar.
