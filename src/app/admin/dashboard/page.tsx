@@ -1,4 +1,5 @@
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/auth/require-role'
 import Link from 'next/link'
 
 export const dynamic = 'force-dynamic'
@@ -39,7 +40,10 @@ const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
 }
 
 export default async function AdminDashboard() {
-  const supabase = await createClient()
+  await requireAdmin()
+  // Cliente de servicio: b2c_orders solo permite lectura a service_role; con la sesión del admin devolvía
+  // vacío en silencio y el dashboard contaba 0 pedidos web (y nunca avisaba de los que hay que tramitar).
+  const supabase = createAdminClient()
   const thisMonthPrefix = new Date().toISOString().slice(0, 7)
   const today = new Date().toISOString().split('T')[0]
 
@@ -128,8 +132,8 @@ export default async function AdminDashboard() {
       {/* ── Canal breakdown — 2 cols siempre ───────────────────────────── */}
       <div className="grid grid-cols-2 gap-3 mb-5">
         {[
-          { label: '🏢 Agencias',  value: b2bCount, sub: 'Portal B2B',      color: '#C9973A' },
-          { label: '💻 Web',       value: b2cCount, sub: 'esimruta34.com',  color: '#A78BFA' },
+          { label: '🏢 Pedidos de agencias',  value: b2bCount, sub: 'Portal B2B',      color: '#C9973A' },
+          { label: '💻 Pedidos web',       value: b2cCount, sub: 'esimruta34.com',  color: '#A78BFA' },
         ].map(s => (
           <Link key={s.label} href="/admin/pedidos" style={{ textDecoration: 'none' }}>
             <div style={{ background: '#F8FAFC', borderRadius: 12, border: '1px solid #E2E8F0', padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>

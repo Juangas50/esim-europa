@@ -177,6 +177,28 @@ select t.check('orders tiene UNA sola FK hacia users (embed users(...) sin ambig
 select t.check('orders tiene UNA sola FK hacia agencies', (select count(*) from pg_constraint c where c.contype='f' and c.conrelid='public.orders'::regclass and c.confrelid='public.agencies'::regclass) = 1);
 select t.check('orders tiene UNA sola FK hacia tariffs', (select count(*) from pg_constraint c where c.contype='f' and c.conrelid='public.orders'::regclass and c.confrelid='public.tariffs'::regclass) = 1);
 
+-- ── 15. Ajuste manual de saldo + nombre del vendedor (migración 20261205000001) ─────────────
+select t.check('ajuste: la agencia NO puede ajustar', t.run(:'PRE', format($$select public.admin_adjust_wallet(%L,-10,'motivo suficientemente largo')::text$$, :'AGP')) = 'ERR:FORBIDDEN');
+select t.check('ajuste: sin motivo suficiente se rechaza', t.run(:'ADM', format($$select public.admin_adjust_wallet(%L,-10,'corto')::text$$, :'AGP')) = 'ERR:REASON_REQUIRED');
+select t.check('ajuste: monto 0 se rechaza', t.run(:'ADM', format($$select public.admin_adjust_wallet(%L,0,'motivo suficientemente largo')::text$$, :'AGP')) = 'ERR:INVALID_AMOUNT');
+select t.check('ajuste: agencia postpago se rechaza', t.run(:'ADM', format($$select public.admin_adjust_wallet(%L,-10,'motivo suficientemente largo')::text$$, :'AGQ')) = 'ERR:NOT_PREPAID');
+select t.check('ajuste: quitar más que el saldo se rechaza (nunca negativo)', t.run(:'ADM', format($$select public.admin_adjust_wallet(%L,-99999,'motivo suficientemente largo')::text$$, :'AGP')) = 'ERR:INSUFFICIENT_BALANCE');
+create temp table bal0 as select balance as b from public.agency_wallets where agency_id = :'AGP';
+select t.check('ajuste: quitar 20 funciona', t.run(:'ADM', format($$select public.admin_adjust_wallet(%L,-20,'Error de carga: se recargó de más')::text$$, :'AGP')) like '%"amount": -20.00%');
+select t.check('ajuste: el saldo baja exactamente 20', (select balance from public.agency_wallets where agency_id=:'AGP') = (select b from bal0) - 20);
+select t.check('ajuste: añadir 5 funciona', t.run(:'ADM', format($$select public.admin_adjust_wallet(%L,5,'Corrección a favor de la agencia')::text$$, :'AGP')) like '%"amount": 5.00%');
+select t.check('ajuste: quedan 2 movimientos "adjustment" en el libro', (select count(*) from public.wallet_movements where agency_id=:'AGP' and kind='adjustment') = 2);
+select t.check('ajuste: el motivo queda en la auditoría', (select count(*) from public.admin_audit_log where action='adjust_wallet' and reason like 'Error de carga%') = 1);
+select t.check('ajuste: la agencia NO ve la auditoría (motivo)', t.run(:'PRE', $$select count(*)::text from public.admin_audit_log$$) = '0');
+select t.check('ajuste: la agencia SÍ ve el movimiento', t.run(:'PRE', $$select count(*)::text from public.wallet_movements where kind='adjustment'$$) = '2');
+select t.check('ajuste: sigue sin poder editar el libro', t.run(:'PRE', format($$update public.wallet_movements set amount=1 where agency_id=%L returning 'x'$$, :'AGP')) like 'ERR:%');
+select t.run(:'PRE', t.mk(:'AGP'::uuid));
+select t.check('seller_name: se guarda el nombre del vendedor en el pedido nuevo',
+  (select seller_name from public.orders where agency_id=:'AGP' order by created_at desc, id desc limit 1) = 'Vendedor Pre',
+  (select seller_name from public.orders where agency_id=:'AGP' order by created_at desc, id desc limit 1));
+select t.check('ajuste: tras todo, saldo = suma de movimientos',
+  (select balance from public.agency_wallets where agency_id=:'AGP') = (select sum(amount) from public.wallet_movements where agency_id=:'AGP'));
+
 -- ── Resumen ───────────────────────────────────────────────────────────────────
 select count(*) filter (where ok) as pasaron, count(*) filter (where not ok) as fallaron from t.results;
 select name, got from t.results where not ok;

@@ -43,3 +43,7 @@ Qué probar, en este orden:
 ## Pruebas SQL (sin Docker)
 
 `supabase/tests/auth_stub.sql` crea lo mínimo de Supabase (roles y `auth`) en un Postgres normal; luego se aplican `baseline_prod.sql`, las migraciones y `wallet_test.sql` (61 comprobaciones: RLS, saldo, cancelaciones, anulaciones, aislamiento entre agencias). No cubre PostgREST, Realtime ni la interfaz.
+
+## Migración 4 (ajuste de saldo y nombre del vendedor)
+
+`20261205000001_wallet_adjust_and_seller_name.sql` añade `orders.seller_name` (con relleno de los pedidos antiguos), actualiza `create_agency_order` para guardarlo y crea `admin_adjust_wallet`. Es aditiva y compatible con la app anterior. Orden: aplicarla **antes** de desplegar la app nueva (la app nueva lee `seller_name`).

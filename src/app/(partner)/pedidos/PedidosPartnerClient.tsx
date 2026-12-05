@@ -6,6 +6,7 @@ import { useWindowSize } from '@/hooks/useWindowSize'
 import { motion } from 'framer-motion'
 import CancelOrderButton from '@/components/partner/CancelOrderButton'
 import { ORDER_STATUS_LABELS, usd } from '@/lib/wallet'
+import { fmtDateTime } from '@/lib/format'
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1]
 
@@ -69,6 +70,7 @@ export default function PedidosPartnerClient({ orders, prepaid }: { orders: any[
                   <div>
                     <div className="font-bold text-sm text-[var(--color-navy)]">{o.customer_name} {o.customer_lastname}</div>
                     <div className="text-xs text-[#64748B] mt-1">{o.customer_email}</div>
+                    <div className="text-[11px] text-[#94A3B8] mt-0.5" suppressHydrationWarning>{fmtDateTime(o.created_at)}{o.seller_name ? ` · Vendió: ${o.seller_name}` : ''}</div>
                   </div>
                   <span className="text-xs font-bold px-3 py-1 rounded-md flex-shrink-0 ml-2" style={{ background: st.bg, color: st.color }}>{st.label}</span>
                 </div>
@@ -116,10 +118,11 @@ export default function PedidosPartnerClient({ orders, prepaid }: { orders: any[
                     animate={{ opacity: 1 }}
                     transition={{ delay: i * 0.02 }}
                   >
-                    <td className="px-4 py-3 text-xs font-mono text-[#64748B]">{o.order_ref}</td>
+                    <td className="px-4 py-3 text-xs font-mono text-[#64748B]">{o.order_ref}<span className="block font-sans text-[11px] text-[#94A3B8]" suppressHydrationWarning>{fmtDateTime(o.created_at)}</span></td>
                     <td className="px-4 py-3">
                       <div className="font-bold text-sm text-[var(--color-navy)]">{o.customer_name} {o.customer_lastname}</div>
                       <div className="text-xs text-[#64748B]">{o.customer_email}</div>
+                      {o.seller_name && <div className="text-[11px] text-[#94A3B8]">Vendió: {o.seller_name}</div>}
                     </td>
                     <td className="px-4 py-3 text-sm text-[var(--color-navy)]">{o.tariffs?.name}<span className="block text-[11px] text-[#64748B]">{o.type === 'prepago' ? 'Prepago' : 'DataOnly'}</span></td>
                     <td className="px-4 py-3 text-sm text-[#64748B]">{o.activation_date || 'Cliente activa'}</td>

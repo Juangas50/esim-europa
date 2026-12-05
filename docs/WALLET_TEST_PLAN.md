@@ -77,6 +77,23 @@ Estos casos cubren cambios que no se habían probado todavía. Se hacen como adm
 | F5 | Admin → Agencias → Gestionar. | La pestaña activa ("Precios") se ve con texto oscuro y subrayado dorado. |
 | F6 | Agencia: tras cancelar la venta recién hecha, y en postpago. | El aviso verde "Venta … registrada" desaparece al cancelarla. El botón de postpago dice "Vender eSIM · $precio". |
 
+## G. Quitar saldo, fecha/hora/vendedor y dashboard (4ª iteración)
+
+Requiere `bash scripts/local-db.sh` (aplica la migración 20261205000001 y carga un pedido web de ejemplo).
+
+| # | Qué hacer | Resultado esperado |
+|---|-----------|--------------------|
+| G1 | Admin → Agencias → Viajes Sur → Wallet → "Ajustar saldo". Elige **Quitar saldo**, monto `20`, motivo `corto`. | "Revisar ajuste" está **desactivado** (el motivo necesita 10+ caracteres). |
+| G2 | Mismo formulario con motivo `Error de carga de prueba` → "Revisar ajuste". | Sale "Vas a quitar $20.00. El saldo pasará de $X a $(X−20)". |
+| G3 | Pulsa "Confirmar ajuste". | Aviso "Ajuste registrado". El saldo baja exactamente 20 y en "Movimientos" aparece "Ajuste" con -20.00. |
+| G4 | Quitar saldo con un monto **mayor que el saldo**. | Mensaje rojo "No puedes quitar más que el saldo actual" y no se puede continuar. |
+| G5 | **Añadir saldo** 5 con motivo largo. | El saldo sube 5; aparece otro "Ajuste" con +5.00. |
+| G6 | Agencia prepago → "Mi wallet". | Aparecen los dos "Ajuste" con su importe y saldo resultante, **sin ningún motivo**. |
+| G7 | Admin → /admin/pedidos. | La lista muestra fecha **y hora** bajo cada referencia y una columna **Precios** (Agencia paga / Vodafone / Margen / PVP agencia) en los pedidos de agencia. En el detalle, "F. compra" lleva hora. |
+| G8 | Admin → Agencias → Gestionar → pestaña **Pedidos**. | Arriba un resumen (Ventas, Facturado a la agencia, Costo Vodafone, Margen RUTA34). La tabla trae Fecha y hora, Vendedor y los precios. |
+| G9 | Agencia → "Mis pedidos" con un pedido **nuevo** (vende uno). | Bajo la referencia sale la fecha y hora; bajo el cliente "Vendió: <nombre del usuario>". |
+| G10 | Admin → Dashboard. | Las tarjetas se llaman "Pedidos de agencias" y "Pedidos web". **"Pedidos web" cuenta 1** y aparece el aviso "1 pedido(s) para tramitar". |
+
 ## Cómo informar
 
 Para cada prueba: **OK** o **FALLA**, qué se esperaba, qué se vio, y una captura si falla. No corregir el código: solo informar.

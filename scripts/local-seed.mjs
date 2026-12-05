@@ -78,4 +78,15 @@ if (topups.length === 0) {
   must(await sb.from('wallet_movements').insert({ agency_id: agPre, kind: 'topup', amount: 500, balance_after: 500, topup_id: t.id, actor_id: adminId }), 'movement')
 }
 
-console.log('Datos de ejemplo cargados: 4 tarifas, 2 agencias (prepago con 500 USD y postpago), 3 usuarios.')
+// ── Un pedido WEB pagado (para probar que el dashboard lo cuenta y avisa de "para tramitar") ──
+const webRef = 'R34-WEBTEST'
+const web = must(await sb.from('b2c_orders').select('id').eq('order_ref', webRef).maybeSingle(), 'b2c_orders')
+if (!web) {
+  must(await sb.from('b2c_orders').insert({
+    order_ref: webRef, tariff_id: tariffIds[0], customer_name: 'Cliente', customer_lastname: 'Web de prueba',
+    customer_email: 'web@ruta34.test', customer_country: 'AR', status: 'paid', payment_method: 'stripe',
+    payment_id: 'pi_local_test', amount_usd: 25,
+  }), 'insert b2c_order')
+}
+
+console.log('Datos de ejemplo cargados: 4 tarifas, 2 agencias (prepago con 500 USD y postpago), 3 usuarios y 1 pedido web pagado.')

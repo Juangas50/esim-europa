@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { updateOrderStatus, deliverOrder, deliverGroupOrders, resendDeliveryEmail, resendGroupOrders, startManagement, voidOrder } from './actions'
 import { parseActivationString, validateConfirmationCode } from '@/lib/esim/validate'
 import { withTimeout, TIMEOUT_MESSAGE } from '@/lib/wallet'
+import { fmtDateTime } from '@/lib/format'
 import { toast } from '@/lib/toast'
 
 // Formatea una fecha sin hora ('YYYY-MM-DD') a dd/mm/aaaa.
@@ -444,7 +445,7 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                         <SourceBadge source={o.source} />
                         {o.tariffs?.name && <span style={{ fontSize: 12, color: '#1B2F4E', fontWeight: 500 }}>{o.tariffs.name}</span>}
-                        <span style={{ fontSize: 11, color: '#94A3B8' }}>{new Date(o.created_at).toLocaleDateString('es-AR')}</span>
+                        <span style={{ fontSize: 11, color: '#94A3B8' }} suppressHydrationWarning>{fmtDateTime(o.created_at)}</span>
                       </div>
                       {isPending && (
                         <span style={{ fontSize: 12, fontWeight: 700, color: '#C9973A' }}>Tramitar →</span>
@@ -468,7 +469,7 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid #E2E8F0', background: '#ffffff' }}>
-                    {['Ref / Fecha', 'Canal', 'Cliente', 'Tarifa', 'Estado', 'Acción', ''].map(h => (
+                    {['Ref / Fecha y hora', 'Canal', 'Cliente', 'Tarifa', 'Precios', 'Estado', 'Acción', ''].map(h => (
                       <th key={h} style={{ padding: '14px 16px', textAlign: 'left', fontSize: 11, color: '#64748B', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' }}>{h}</th>
                     ))}
                   </tr>
@@ -487,7 +488,7 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                       >
                         <td style={{ padding: '14px 16px' }}>
                           <div style={{ fontSize: 12, color: '#C9973A', fontFamily: 'monospace', fontWeight: 700 }}>{o.order_ref}</div>
-                          <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 3 }}>{new Date(o.created_at).toLocaleDateString('es-AR')}</div>
+                          <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 3 }} suppressHydrationWarning>{fmtDateTime(o.created_at)}</div>
                         </td>
                         <td style={{ padding: '14px 16px' }}>
                           <SourceBadge source={o.source} />
@@ -514,6 +515,16 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                           }}>
                             {(o.type === 'prepago' || o.type === 'local') ? 'SIM Local' : 'DataOnly'}
                           </span>
+                        </td>
+                        <td style={{ padding: '14px 16px', fontSize: 11, whiteSpace: 'nowrap' }}>
+                          {o.source === 'b2b' && o.cost_at_time != null ? (
+                            <>
+                              <div style={{ color: '#1B2F4E' }}>Agencia paga <b>US${o.cost_at_time.toFixed(2)}</b></div>
+                              <div style={{ color: '#64748B' }}>Vodafone {o.vodafone_cost != null ? `US$${o.vodafone_cost.toFixed(2)}` : 'sin costo'}</div>
+                              {o.vodafone_cost != null && <div style={{ color: '#059669', fontWeight: 700 }}>Margen US${(o.cost_at_time - o.vodafone_cost).toFixed(2)}</div>}
+                              <div style={{ color: '#94A3B8' }}>PVP agencia US${o.pvp_at_time.toFixed(2)}</div>
+                            </>
+                          ) : <span style={{ color: '#94A3B8' }}>—</span>}
                         </td>
                         <td style={{ padding: '14px 16px' }}>
                           <span style={{ background: st.bg, color: st.color, borderRadius: 6, padding: '4px 10px', fontSize: 11, fontWeight: 700 }}>{st.label}</span>
@@ -634,7 +645,7 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
               ...(selected.customer_dob ? [{ label: 'F. nacimiento', value: formatDateOnly(selected.customer_dob), icon: '🎂' }] : []),
               { label: 'Nacionalidad',  value: selected.customer_nationality, icon: '🌍' },
               { label: 'Email',         value: selected.customer_email, icon: '✉️' },
-              { label: 'F. compra',     value: new Date(selected.created_at).toLocaleDateString('es-AR'), icon: '📅' },
+              { label: 'F. compra',     value: fmtDateTime(selected.created_at), icon: '📅' },
               { label: 'F. activación', value: selected.activation_date ?? 'Inmediata', icon: '⏰' },
               { label: selected.source === 'b2b' ? 'PVP agencia' : 'PVP', value: `US$${selected.pvp_at_time.toFixed(2)}`, icon: '💵' },
               ...(selected.cost_at_time != null ? [{ label: selected.source === 'b2b' ? 'Precio acordado' : 'Coste', value: `US$${selected.cost_at_time.toFixed(2)}`, icon: '💰' }] : []),

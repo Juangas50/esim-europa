@@ -62,7 +62,15 @@ export async function getAgencyOrders(agencyId: string) {
     .select('*, tariffs(name)')
     .eq('agency_id', agencyId)
     .order('created_at', { ascending: false })
-  return data || []
+  const orders = data || []
+  // Costo de Vodafone congelado por pedido (solo admin; tolerante si aún no hay costos)
+  const ids = orders.map(o => o.id)
+  const costs = new Map<string, number>()
+  if (ids.length) {
+    const { data: rows } = await supabase.from('order_internal_costs').select('order_id, vodafone_cost_usd').in('order_id', ids)
+    for (const r of rows || []) costs.set(r.order_id as string, Number(r.vodafone_cost_usd))
+  }
+  return orders.map(o => ({ ...o, vodafone_cost: costs.get(o.id) ?? null }))
 }
 
 export async function updateAgency(id: string, form: { name: string; email: string }) {
