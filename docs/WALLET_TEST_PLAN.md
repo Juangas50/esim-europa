@@ -66,6 +66,17 @@ Estos casos cubren cambios que no se habían probado todavía. Se hacen como adm
 | E4 | Agencia prepago: tras una venta, salir del campo "Nombre" sin escribir nada. | **No** aparece el error rojo. Con saldo justo (por ejemplo $45) y Plan L elegido, tras vender otro plan se abre el aviso de saldo insuficiente. |
 | E5 | Admin → /admin/pedidos al entrar. | Lista pedidos (el filtro por defecto es "Tramitar"; con "Todos" salen todos). Sin errores en la consola del servidor (`npm run dev`). |
 
+## F. Correcciones de la 3ª ronda (probar SIEMPRE)
+
+| # | Qué hacer | Resultado esperado |
+|---|-----------|--------------------|
+| F1 | **Saldo en vivo (Realtime).** Abre la agencia prepago en una ventana de incógnito (en `/pedidos/nuevo`) y el admin en otra. Como admin, recarga $50 a esa agencia. **Sin tocar la ventana de la agencia.** | El saldo de arriba de la agencia **sube $50 solo**, en unos segundos, sin recargar la página. |
+| F2 | Agencia prepago: rellena todo, escribe el email y vende **pulsando Enter dentro del campo Email**. | El formulario se vacía y **ningún campo se pone en rojo**. |
+| F3 | Cierra sesión con "Cerrar sesión" (si el indicador de Next.js tapa el botón, ciérralo o usa la ventana más ancha). | Va a `/login` y la consola **no muestra** "Failed to fetch". Al volver a `/pedidos/nuevo` pide iniciar sesión otra vez. |
+| F4 | Admin → /admin/pedidos → un pedido de agencia **cancelado/anulado**. | No hay desplegable de estado: pone "Cancelado: sin cambios". |
+| F5 | Admin → Agencias → Gestionar. | La pestaña activa ("Precios") se ve con texto oscuro y subrayado dorado. |
+| F6 | Agencia: tras cancelar la venta recién hecha, y en postpago. | El aviso verde "Venta … registrada" desaparece al cancelarla. El botón de postpago dice "Vender eSIM · $precio". |
+
 ## Cómo informar
 
 Para cada prueba: **OK** o **FALLA**, qué se esperaba, qué se vio, y una captura si falla. No corregir el código: solo informar.

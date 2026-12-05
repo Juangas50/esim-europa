@@ -49,6 +49,16 @@ export async function updateOrderStatus(
   // el cliente con RLS no puede actualizarla y falla en silencio (0 filas, sin error).
   const supabase = createAdminClient()
   const table = source === 'b2c' ? 'b2c_orders' : 'orders'
+
+  // Un pedido de agencia cancelado ya devolvió el saldo: pasarlo a "QR enviado"/"Activado" entregaría
+  // una eSIM que nadie pagó. Se comprueba también aquí (no solo en la interfaz).
+  if (source === 'b2b') {
+    const { data: current } = await supabase.from('orders').select('status').eq('id', orderId).maybeSingle()
+    if (current?.status === 'cancelled') {
+      return { error: { message: 'El pedido está cancelado: no se puede cambiar su estado.' } }
+    }
+  }
+
   const { error } = await supabase
     .from(table)
     .update({ status })

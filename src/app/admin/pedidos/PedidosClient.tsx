@@ -519,6 +519,9 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                           <span style={{ background: st.bg, color: st.color, borderRadius: 6, padding: '4px 10px', fontSize: 11, fontWeight: 700 }}>{st.label}</span>
                         </td>
                         <td style={{ padding: '14px 16px' }} onClick={e => e.stopPropagation()}>
+                          {o.source === 'b2b' && o.status === 'cancelled' ? (
+                            <span style={{ color: '#64748B', fontSize: 12 }}>Cancelado: sin cambios</span>
+                          ) : (
                           <select
                             disabled={updating === o.id}
                             onChange={e => { if (e.target.value) handleStatus(o.id, e.target.value, o.source); e.target.value = '' }}
@@ -533,6 +536,7 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                               <option key={opt.value} value={opt.value}>{opt.label}</option>
                             ))}
                           </select>
+                          )}
                         </td>
                         <td style={{ padding: '14px 16px' }}>
                           <span style={{ color: '#C9973A', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap' }}>

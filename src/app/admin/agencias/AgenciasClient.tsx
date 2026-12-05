@@ -177,7 +177,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
           { id: 'wallet', label: '💳 Wallet' },
           { id: 'pedidos', label: `📦 Pedidos (${orders.length})` },
         ].map(t => (
-          <button key={t.id} onClick={() => setTab(t.id)} style={{ padding: '10px 18px', background: 'none', border: 'none', borderBottom: `2px solid ${tab === t.id ? '#C9973A' : 'transparent'}`, color: tab === t.id ? '#fff' : '#64748B', fontWeight: tab === t.id ? 700 : 400, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit', marginBottom: -1 }}>
+          <button key={t.id} onClick={() => setTab(t.id)} style={{ padding: '10px 18px', background: 'none', border: 'none', borderBottom: `2px solid ${tab === t.id ? '#C9973A' : 'transparent'}`, color: tab === t.id ? '#1B2F4E' : '#64748B', fontWeight: tab === t.id ? 700 : 400, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit', marginBottom: -1 }}>
             {t.label}
           </button>
         ))}

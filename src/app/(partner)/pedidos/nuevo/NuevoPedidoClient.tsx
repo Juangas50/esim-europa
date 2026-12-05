@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createOrder } from './actions'
 import CancelOrderButton from '@/components/partner/CancelOrderButton'
@@ -47,6 +47,11 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
   const [lastSale, setLastSale] = useState<{ ref: string; cost: number } | null>(null)
   const [noFunds, setNoFunds] = useState<{ name: string; cost: number } | null>(null)
   const firstField = useRef<HTMLInputElement>(null)
+  // El foco vuelve a "Nombre" DESPUÉS de que el formulario ya esté vacío (en un efecto). Si se hace en
+  // el mismo instante de vender, el campo desde el que se pulsó Enter (p. ej. Email) pierde el foco con
+  // su valor viejo y marca error en rojo aunque ya esté vacío.
+  const [focusNext, setFocusNext] = useState(0)
+  useEffect(() => { if (focusNext > 0) firstField.current?.focus({ preventScroll: true }) }, [focusNext])
 
   const tariff = available.find(t => t.id === tariffId) ?? null
   const price = tariff ? priceOf(tariff.id) : undefined
@@ -114,7 +119,7 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
     if (res.balanceAfter != null && cost > res.balanceAfter) setNoFunds({ name: tariff.name, cost })
     setForm(blank()); setTouched({})
     router.refresh()
-    firstField.current?.focus({ preventScroll: true })
+    setFocusNext(n => n + 1)
   }
 
   const fieldErr = (k: string) => (touched[k] ? errorsNow[k] ?? '' : '')
@@ -289,7 +294,7 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
               {showMissing && <p className="text-[13px] m-0 mb-3" style={{ color: C.muted }}>{showMissing}</p>}
               <button type="button" onClick={sell} disabled={!ready} className="hidden lg:flex w-full min-h-[56px] rounded-xl font-extrabold text-[17px] items-center justify-center gap-2 transition disabled:cursor-not-allowed"
                 style={{ background: ready ? C.gold : '#F1ECE2', color: ready ? C.navy : '#7A8699', border: 0 }}>
-                {busy ? 'Vendiendo…' : `Vender eSIM${prepaid ? ` · ${usd(cost)}` : ''}`}
+                {busy ? 'Vendiendo…' : `Vender eSIM · ${usd(cost)}`}
               </button>
               <p className="hidden lg:block text-xs text-center mt-2 mb-0" style={{ color: C.muted }}>Enter en cualquier campo también vende cuando todo está completo.</p>
             </section>
@@ -336,7 +341,7 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
                       <td className="px-3 py-2.5">
                         <CancelOrderButton orderId={o.id} orderRef={o.order_ref} status={o.status} customer={`${o.customer_name} ${o.customer_lastname}`}
                           tariffName={o.tariffs?.name ?? ''} refundAmount={prepaid ? Number(o.cost_at_time) : null}
-                          onCancelled={b => { if (b != null) setBalance(b) }} />
+                          onCancelled={b => { if (b != null) setBalance(b); setLastSale(null) }} />
                       </td>
                     </tr>
                   )
