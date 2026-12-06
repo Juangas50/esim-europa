@@ -19,6 +19,8 @@ export default function WalletPanel({ agencyId }: { agencyId: string }) {
   const [invoiceFor, setInvoiceFor] = useState<string | null>(null)
   const [inv, setInv] = useState({ number: '', date: todayStr(), url: '' })
   const [busy, setBusy] = useState(false)
+  // Qué formulario está en curso: solo ese muestra "Registrando…"; los demás botones solo se desactivan.
+  const [busyWho, setBusyWho] = useState<'topup' | 'adjust' | null>(null)
   const [adj, setAdj] = useState<{ mode: 'remove' | 'add'; amount: string; reason: string }>({ mode: 'remove', amount: '', reason: '' })
   const [adjConfirm, setAdjConfirm] = useState(false)
 
@@ -38,12 +40,12 @@ export default function WalletPanel({ agencyId }: { agencyId: string }) {
     return () => { cancelled = true }
   }, [agencyId])
 
-  async function run(fn: () => Promise<{ ok: boolean; error?: string }>, okMsg: string) {
-    setBusy(true)
+  async function run(fn: () => Promise<{ ok: boolean; error?: string }>, okMsg: string, who: 'topup' | 'adjust' | null = null) {
+    setBusy(true); setBusyWho(who)
     let r: { ok: boolean; error?: string }
     try { r = await withTimeout(fn()) }
-    catch { setBusy(false); toast(TIMEOUT_MESSAGE, 'error'); return false }
-    setBusy(false)
+    catch { setBusy(false); setBusyWho(null); toast(TIMEOUT_MESSAGE, 'error'); return false }
+    setBusy(false); setBusyWho(null)
     if (!r.ok) { toast(r.error || 'No se pudo completar la acción', 'error'); return false }
     toast(okMsg); await load(); return true
   }
@@ -93,7 +95,7 @@ export default function WalletPanel({ agencyId }: { agencyId: string }) {
                 e.preventDefault()
                 const amount = Number(topup.amount.replace(',', '.'))
                 if (!(amount > 0)) { toast('Indica un monto mayor que cero', 'error'); return }
-                const ok = await run(() => topupWallet(agencyId, amount, topup.reference, topup.date), `Recarga de ${usd(amount)} registrada. Falta adjuntar la factura de Qonto.`)
+                const ok = await run(() => topupWallet(agencyId, amount, topup.reference, topup.date), `Recarga de ${usd(amount)} registrada. Falta adjuntar la factura de Qonto.`, 'topup')
                 if (ok) setTopup({ amount: '', reference: '', date: todayStr() })
               }}>
               <div style={{ fontWeight: 800, fontSize: 14 }}>Recargar saldo</div>
@@ -109,7 +111,7 @@ export default function WalletPanel({ agencyId }: { agencyId: string }) {
                   <input required type="date" style={{ ...inp, marginTop: 4 }} value={topup.date} max={todayStr()} onChange={e => setTopup({ ...topup, date: e.target.value })} />
                 </label>
               </div>
-              <button type="submit" disabled={busy} style={{ ...btn('#C9973A', '#1B2F4E'), opacity: busy ? 0.6 : 1 }}>{busy ? 'Registrando…' : 'Confirmar recarga'}</button>
+              <button type="submit" disabled={busy} style={{ ...btn('#C9973A', '#1B2F4E'), opacity: busy ? 0.6 : 1 }}>{busy && busyWho === 'topup' ? 'Registrando…' : 'Confirmar recarga'}</button>
             </form>
           </section>
 
@@ -155,9 +157,9 @@ export default function WalletPanel({ agencyId }: { agencyId: string }) {
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                       <button type="button" disabled={busy} style={btn('#B42318', '#fff')}
                         onClick={async () => {
-                          const ok = await run(() => adjustWallet(agencyId, adj.mode === 'remove' ? -amt : amt, adj.reason), `Ajuste registrado. Saldo: ${usd(after)}`)
+                          const ok = await run(() => adjustWallet(agencyId, adj.mode === 'remove' ? -amt : amt, adj.reason), `Ajuste registrado. Saldo: ${usd(after)}`, 'adjust')
                           if (ok) { setAdj({ mode: 'remove', amount: '', reason: '' }); setAdjConfirm(false) }
-                        }}>{busy ? 'Registrando…' : 'Confirmar ajuste'}</button>
+                        }}>{busy && busyWho === 'adjust' ? 'Registrando…' : 'Confirmar ajuste'}</button>
                       <button type="button" disabled={busy} style={{ ...btn('#fff', '#1B2F4E'), border: '1.5px solid #CFC5B2' }} onClick={() => setAdjConfirm(false)}>Volver</button>
                     </div>
                   </div>
