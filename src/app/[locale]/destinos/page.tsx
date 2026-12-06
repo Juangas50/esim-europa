@@ -30,7 +30,7 @@ export default async function DestinationsPage({
   const names = new Intl.DisplayNames([locale], { type: "region" });
 
   return (
-    <div className="min-h-screen bg-[var(--color-cream)] pt-28 pb-20 px-4">
+    <div className="min-h-screen bg-[var(--color-cream)] pt-14 pb-20 px-4">
       <div className="max-w-5xl mx-auto">
         <div className="mb-14 max-w-2xl">
           <h1 className="text-4xl md:text-5xl text-[var(--color-navy)] mb-4">{t("title")}</h1>

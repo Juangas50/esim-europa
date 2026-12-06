@@ -272,8 +272,8 @@ export default function ConfirmacionView({
                 </div>
               </div>
               <div className="mb-2"><AirplaneInFlight size={32} weight="thin" className="text-[var(--color-coral)]" /></div>
-              <p className="font-bold text-[var(--color-navy)] mb-1">Disfruta tu viaje</p>
-              <p className="text-xs text-[var(--color-ink-2)] leading-snug">Activa y navega sin roaming.</p>
+              <p className="font-bold text-[var(--color-navy)] mb-1">Disfrutá tu viaje</p>
+              <p className="text-xs text-[var(--color-ink-2)] leading-snug">Activá y navegá sin roaming.</p>
             </motion.div>
           </div>
         </motion.div>

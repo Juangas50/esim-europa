@@ -26,7 +26,7 @@ export default function DestinationHero({
   const t = useTranslations("destinos");
 
   return (
-    <section className="flex items-center pt-28 pb-16 px-4 bg-[var(--color-cream)] border-b border-[var(--color-line)]">
+    <section className="flex items-center pt-14 pb-16 px-4 bg-[var(--color-cream)] border-b border-[var(--color-line)]">
       <div className="w-full max-w-6xl mx-auto">
         <div className="space-y-8">
           <div className="flex items-center gap-3">

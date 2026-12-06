@@ -5,7 +5,7 @@ import Glyph from "@/components/ui/Glyph"
 import { Check, MapPin, Phone, Clock, Shield, Info } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
@@ -21,6 +21,7 @@ const staggerContainer = {
 
 export default function SobreRuta34() {
   const t = useTranslations("about");
+  const locale = useLocale();
 
   const beneficios = [
     { icon: "💰", title: "Precio claro", desc: "antes de viajar" },
@@ -59,7 +60,7 @@ export default function SobreRuta34() {
   return (
     <div className="bg-white">
       {/* HERO */}
-      <section className="relative min-h-[100dvh] bg-[var(--color-navy)] flex items-center overflow-hidden">
+      <section className="relative min-h-[calc(100dvh-4rem)] bg-[var(--color-navy)] flex items-center overflow-hidden">
         {/* Background gradient effect */}
         <div className="absolute inset-0 bg-[var(--color-navy)]" />
 
@@ -96,14 +97,17 @@ export default function SobreRuta34() {
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row gap-4 pt-6">
                 <Link
-                  href="/#planes"
+                  href={`/${locale}#planes`}
                   className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-coral)] text-[var(--color-ink)] font-semibold rounded-lg hover:bg-[var(--color-coral-hover)] transition-all duration-300 transform hover:-translate-y-1"
                 >
                   Ver planes
                 </Link>
-                <button className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:border-[var(--color-coral)] hover:text-[var(--color-coral)] transition-all duration-300">
+                <a
+                  href="#como-funciona-sobre"
+                  className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:border-[var(--color-coral)] hover:text-[var(--color-coral)] transition-all duration-300"
+                >
                   Cómo funciona
-                </button>
+                </a>
               </div>
             </motion.div>
 
@@ -215,7 +219,7 @@ export default function SobreRuta34() {
                 </p>
 
                 <Link
-                  href="/#planes"
+                  href={`/${locale}#planes`}
                   className="inline-flex items-center gap-2 text-[var(--color-navy)] underline underline-offset-4 font-semibold hover:text-[var(--color-navy)] transition-colors group/link"
                 >
                   Ver planes eSIM
@@ -237,10 +241,6 @@ export default function SobreRuta34() {
                   Para quienes prefieren una tarjeta tradicional o tienen un dispositivo no compatible con eSIM.
                 </p>
 
-                <button className="inline-flex items-center gap-2 text-[var(--color-navy)] underline underline-offset-4 font-semibold hover:text-[var(--color-navy)] transition-colors cursor-not-allowed opacity-70">
-                  Notificarme cuando esté disponible
-                  <span>→</span>
-                </button>
               </motion.div>
             </motion.div>
           </motion.div>
@@ -248,7 +248,7 @@ export default function SobreRuta34() {
       </section>
 
       {/* BLOQUE: CÓMO FUNCIONA */}
-      <section className="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white">
+      <section id="como-funciona-sobre" className="scroll-mt-16 py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial="hidden"
@@ -500,13 +500,13 @@ export default function SobreRuta34() {
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row gap-4 pt-6">
                 <Link
-                  href="/#planes"
+                  href={`/${locale}#planes`}
                   className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-coral)] text-[var(--color-ink)] font-semibold rounded-lg hover:bg-[var(--color-coral-hover)] transition-all duration-300 transform hover:-translate-y-1"
                 >
                   Ver planes
                 </Link>
                 <Link
-                  href="/es/help/faq"
+                  href={`/${locale}/help/faq`}
                   className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:border-[var(--color-coral)] hover:text-[var(--color-coral)] transition-all duration-300"
                 >
                   Leer preguntas frecuentes

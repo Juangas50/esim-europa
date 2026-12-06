@@ -51,7 +51,7 @@ export default function PaymentMethods() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT }}
-            className="flex items-center gap-4"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 min-w-0 max-w-full"
           >
             <p className="route-label !text-[var(--color-ink-2)]">
               {t("paymentMethods")}

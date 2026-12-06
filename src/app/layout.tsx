@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { getLocale } from "next-intl/server";
 import { Inter, PT_Serif } from "next/font/google";
 import { GTMNoScript } from "@/components/analytics/GTM";
 import { MetaPixelNoScript } from "@/components/analytics/MetaPixel";
@@ -43,7 +44,8 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    // iOS no admite SVG como apple-touch-icon: PNG 180×180 con la identidad V2.
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.json",
 };
@@ -54,13 +56,15 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
+  // Locale del request (lo fija el proxy de next-intl); rutas sin locale
+  // (admin, login) caen en español.
+  const locale = await getLocale();
+  const htmlLang = locale === "pt" ? "pt-BR" : "es-AR";
 
   return (
-    // lang="es" es el fallback para rutas sin locale (admin, login).
-    // Para rutas /es/ y /pt/, el lang se actualiza dinámicamente via JavaScript
-    // en el navegador basado en el pathname. Las señales de contenido + hreflang
-    // en el sitemap refuerzan la información de idioma para Google.
-    <html lang="es" suppressHydrationWarning className={`${inter.variable} ${ptSerif.variable} h-full`}>
+    // lang sale del locale del request; HtmlLang (en [locale]/layout) lo mantiene
+    // sincronizado cuando se cambia de idioma sin recargar la página.
+    <html lang={htmlLang} suppressHydrationWarning className={`${inter.variable} ${ptSerif.variable} h-full`}>
       <body className="min-h-full font-sans">
         {/* Maintenance mode banner */}
         <MaintenanceBanner />
@@ -70,24 +74,6 @@ export default async function RootLayout({
 
         {/* Meta Pixel noscript — debe ir inmediatamente después de <body> */}
         <MetaPixelNoScript />
-
-        {/* Script para actualizar dynamically lang attribute basado en locale */}
-        <script
-          nonce={nonce}
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                const pathname = window.location.pathname;
-                const localeMatch = pathname.match(/^\\/(es|pt)(?:\\/|$)/);
-                if (localeMatch) {
-                  const locale = localeMatch[1];
-                  const langMap = { es: 'es-AR', pt: 'pt-BR' };
-                  document.documentElement.lang = langMap[locale] || locale;
-                }
-              })();
-            `,
-          }}
-        />
 
         {children}
       </body>

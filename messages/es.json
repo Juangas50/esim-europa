@@ -3,7 +3,8 @@
     "plans": "Ver planes",
     "howItWorks": "Cómo funciona",
     "faq": "FAQ",
-    "buyNow": "Comprar eSIM"
+    "buyNow": "Comprar eSIM",
+    "destinations": "Destinos"
   },
   "hero": {
     "eyebrow": "El chip digital para viajar a Europa",
@@ -17,7 +18,7 @@
     "trust4": "Conservás tu WhatsApp",
     "trust5": "Soporte por WhatsApp",
     "priceAnchor": "Desde {price} · Sin renovación automática",
-    "activateIn2Min": "Activa en 2 minutos",
+    "activateIn2Min": "Activá en 2 minutos",
     "activation": "Activación instantánea",
     "connected": "Internet activado",
     "countries": "Países",
@@ -52,7 +53,7 @@
       "popular": "Populares",
       "noResults": "No encontramos ese país. Probá con otro.",
       "choosePlan": "Elegí tu plan",
-      "recommended": "RECOMENDADO",
+      "recommended": "MÁS ELEGIDO",
       "gbEu": "GB en UE",
       "afterPlan": "Después: 1,33 €/GB según normativa europea"
     }
@@ -142,8 +143,8 @@
     }
   },
   "compatibility": {
-    "meta_title": "¿Es compatible tu teléfono con eSIM? Verifica ahora",
-    "meta_description": "Comprueba si tu iPhone, Samsung o Google Pixel es compatible con eSIM. Guía de verificación: marcá *#06#. Modelos desde 2018 funcionan.",
+    "meta_title": "¿Es compatible tu teléfono con eSIM? Verificá ahora",
+    "meta_description": "Comprobá si tu iPhone, Samsung o Google Pixel es compatible con eSIM. Guía de verificación: marcá *#06#. Modelos desde 2018 funcionan.",
     "eyebrow": "Compatible con tu celular",
     "title": "¿Funciona con mi teléfono?",
     "subtitle": "La mayoría de los teléfonos lanzados después de 2020 son compatibles con eSIM. Verificá el tuyo marcando *#06# en tu celular:",
@@ -163,7 +164,7 @@
     "answer": "Una eSIM es un chip digital que se instala escaneando un código QR en tu teléfono. Funciona igual que una SIM física pero sin tarjeta: no necesitás ir a tienda, no esperás envíos, se activa al instante. Ideal para viajar.",
     "no_physical_card": "Sin tarjeta física",
     "instant_activation": "Activación instantánea",
-    "qr_scan": "Instala con QR"
+    "qr_scan": "Instalá con QR"
   },
   "faq": {
     "title": "Todo lo que querés saber antes de comprar",
@@ -218,7 +219,7 @@
       },
       "international_calls": {
         "q": "¿Cuántos minutos incluye para llamadas internacionales?",
-        "a": "Todas las tarifas de RUTA34 incluyen minutos internacionales para que puedas llamar a Latinoamérica sin sorpresas. La cantidad de minutos varía según el destino y el plan que elijas.\n\n📞 MINUTOS INTERNACIONALES INCLUIDOS POR DESTINO:\n\n| Destino                | Básico | Plus | Total | Max | Premium |\n| ---------------------- | -----: | ---: | ----: | ---: | ------: |\n| 🇦🇷 Argentina (fijo)  |    200 |  400 |   500 |  550 |     600 |\n| 🇦🇷 Argentina (móvil) |     50 |   75 |   100 |  150 |     200 |\n| 🇧🇷 Brasil            |    500 | 2000 |  3000 | 3000 |    3000 |\n| 🇺🇾 Uruguay (fijo)    |    200 |  300 |   400 |  450 |     500 |\n| 🇺🇾 Uruguay (móvil)   |     50 |   75 |   100 |  150 |     200 |\n| 🇵🇾 Paraguay          |    200 |  300 |   400 |  450 |     500 |\n| 🇨🇱 Chile             |    200 |  400 |   500 |  550 |     600 |\n\n📌 CÓMO FUNCIONAN LOS MINUTOS:\n\n✅ Los minutos se usan solo para LLAMADAS (no WhatsApp, no videollamadas)\n✅ Se deducen del total cada vez que llamás\n✅ El costo es 0 — los minutos están 100% incluidos en tu plan\n✅ Cuando se terminan los minutos, no podés hacer más llamadas a esos destinos\n✅ También incluye minutos limitados a otros destinos internacionales\n\n💡 CONSEJO: Si llamás mucho, elige un plan superior para más minutos. Si casi no llamás, el Básico te alcanza de sobra."
+        "a": "Todas las tarifas de RUTA34 incluyen minutos internacionales para que puedas llamar a Latinoamérica sin sorpresas. La cantidad de minutos varía según el destino y el plan que elijas.\n\n📞 MINUTOS INTERNACIONALES INCLUIDOS POR DESTINO:\n\n| Destino                | Básico | Plus | Total | Max | Premium |\n| ---------------------- | -----: | ---: | ----: | ---: | ------: |\n| 🇦🇷 Argentina (fijo)  |    200 |  400 |   500 |  550 |     600 |\n| 🇦🇷 Argentina (móvil) |     50 |   75 |   100 |  150 |     200 |\n| 🇧🇷 Brasil            |    500 | 2000 |  3000 | 3000 |    3000 |\n| 🇺🇾 Uruguay (fijo)    |    200 |  300 |   400 |  450 |     500 |\n| 🇺🇾 Uruguay (móvil)   |     50 |   75 |   100 |  150 |     200 |\n| 🇵🇾 Paraguay          |    200 |  300 |   400 |  450 |     500 |\n| 🇨🇱 Chile             |    200 |  400 |   500 |  550 |     600 |\n\n📌 CÓMO FUNCIONAN LOS MINUTOS:\n\n✅ Los minutos se usan solo para LLAMADAS (no WhatsApp, no videollamadas)\n✅ Se deducen del total cada vez que llamás\n✅ El costo es 0 — los minutos están 100% incluidos en tu plan\n✅ Cuando se terminan los minutos, no podés hacer más llamadas a esos destinos\n✅ También incluye minutos limitados a otros destinos internacionales\n\n💡 CONSEJO: Si llamás mucho, elegí un plan superior para más minutos. Si casi no llamás, el Básico te alcanza de sobra."
       }
     },
     "calls": {
@@ -260,7 +261,9 @@
       "about": "Sobre RUTA34",
       "howItWorks": "Cómo funciona",
       "plans": "Planes y precios",
+      "destinations": "Destinos",
       "compatibility": "Compatibilidad",
+      "help": "Ayuda",
       "faq": "Preguntas frecuentes",
       "terms": "Términos y condiciones",
       "privacy": "Política de privacidad",
@@ -402,7 +405,7 @@
         "desc": "Lunes a sábado, 8 a 21 h (hora de España)"
       }
     ],
-    "guaranteesTitle": "Compra con confianza",
+    "guaranteesTitle": "Comprá con confianza",
     "guaranteesSub": "Condiciones claras antes de pagar",
     "guarantees": [
       {
@@ -427,13 +430,14 @@
     "arrivalAlt": "Viajero con internet listo al llegar al aeropuerto",
     "step3": "Paso 03",
     "arrival": "Aterrizás y ya tenés internet",
-    "followUs": "Síguenos en redes",
+    "followUs": "Seguinos en redes",
     "followSub": "Consejos de viaje y novedades",
     "whatsappHours": "WhatsApp · L-S 8 a 21 h (ES)",
+    "emailSupport": "Escribinos desde el formulario",
     "madeWith": "Hecho con",
     "forTravelers": "para viajeros",
     "verifyMethod": "Método de verificación:",
-    "verifyBody": "Marca <code>*#06#</code> en tu móvil. Si aparece el código <eid>EID</eid> (Embedded Identity Document), es compatible con eSIM."
+    "verifyBody": "Marcá <code>*#06#</code> en tu celular. Si aparece el código <eid>EID</eid> (Embedded Identity Document), es compatible con eSIM."
   },
   "contact": {
     "title": "¿Dudas?",
@@ -458,6 +462,7 @@
     }
   },
   "checkoutForm": {
+    "substep": "Parte {n} de 3",
     "err": {
       "name": "Ingresá tu nombre",
       "lastname": "Ingresá tu apellido",
@@ -502,5 +507,13 @@
     "body": "Esta página solo muestra la confirmación de una compra realizada. Si ya pagaste, revisá tu email: ahí te enviamos la referencia del pedido. Si necesitás ayuda, escribinos con tu referencia.",
     "home": "Volver al inicio",
     "contact": "Escribir por WhatsApp"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "No encontramos esta página",
+    "body": "Puede que el enlace esté mal escrito o que la página ya no exista. Volvé al inicio y elegí tu plan desde ahí.",
+    "home": "Volver al inicio",
+    "plans": "Ver planes",
+    "help": "Centro de ayuda"
   }
 }

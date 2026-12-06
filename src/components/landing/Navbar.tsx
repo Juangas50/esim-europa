@@ -41,9 +41,10 @@ export default function Navbar() {
   useEffect(() => setOpen(false), [pathname]);
 
   const navLinks = [
-    { label: t("howItWorks"), href: "#como-funciona" },
-    { label: t("plans"), href: "#planes" },
-    { label: t("faq"), href: "#faq" },
+    { label: t("howItWorks"), href: `/${locale}#como-funciona` },
+    { label: t("plans"), href: `/${locale}#planes` },
+    { label: t("destinations"), href: `/${locale}/destinos` },
+    { label: t("faq"), href: `/${locale}#faq` },
   ];
 
   const otherLocale = locale === "es" ? "pt" : "es";
@@ -96,7 +97,7 @@ export default function Navbar() {
             </button>
 
             <a
-              href="#planes"
+              href={`/${locale}#planes`}
               className="inline-flex items-center bg-[var(--color-coral)] text-[var(--color-ink)] text-[13px] font-bold uppercase tracking-[0.06em] px-5 py-2.5 rounded-md hover:bg-[var(--color-coral-hover)] motion-safe:active:scale-[0.98] transition-colors"
             >
               {t("buyNow")}
@@ -163,7 +164,7 @@ export default function Navbar() {
             ))}
 
             <motion.a
-              href="#planes"
+              href={`/${locale}#planes`}
               onClick={() => setOpen(false)}
               initial={{ y: 16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}

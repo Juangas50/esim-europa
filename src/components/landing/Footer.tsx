@@ -52,10 +52,12 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { key: "about", href: `/${locale}/sobre` },
-                { key: "howItWorks", href: "#como-funciona" },
-                { key: "plans", href: "#planes" },
-                { key: "compatibility", href: "#compatibilidad" },
-                { key: "faq", href: "#faq" },
+                { key: "howItWorks", href: `/${locale}#como-funciona` },
+                { key: "plans", href: `/${locale}#planes` },
+                { key: "destinations", href: `/${locale}/destinos` },
+                { key: "compatibility", href: `/${locale}/compatibility` },
+                { key: "help", href: `/${locale}/help` },
+                { key: "faq", href: `/${locale}#faq` },
               ].map(({ key, href }) => (
                 <li key={key}>
                   <a
@@ -110,10 +112,10 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#contact"
+                  href={`/${locale}#contact`}
                   className="text-sm text-white/75 hover:text-white transition-colors"
                 >
-                  Email Support
+                  {tm("emailSupport")}
                 </a>
               </li>
             </ul>
@@ -127,9 +129,9 @@ export default function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
-          className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-8"
+          className="pt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-between gap-x-8 gap-y-5"
         >
-          <p className="text-xs text-white/70">
+          <p className="text-xs text-white/70 whitespace-nowrap">
             © {year} RUTA34 Telecom. {t("rights")}
           </p>
 
@@ -155,7 +157,7 @@ export default function Footer() {
             </a>
           </div>
 
-          <p className="text-xs text-white/70">
+          <p className="text-xs text-white/70 whitespace-nowrap">
             {tm("madeWith")}{" "}
             <span className="text-[var(--color-coral)]"><Glyph e="♥" size={20} /></span>
             {" "}{tm("forTravelers")}

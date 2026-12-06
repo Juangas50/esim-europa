@@ -3,7 +3,8 @@
     "plans": "Ver planos",
     "howItWorks": "Como funciona",
     "faq": "FAQ",
-    "buyNow": "Comprar eSIM"
+    "buyNow": "Comprar eSIM",
+    "destinations": "Destinos"
   },
   "hero": {
     "eyebrow": "O chip digital para viajar à Europa",
@@ -52,7 +53,7 @@
       "popular": "Populares",
       "noResults": "Não encontramos esse país. Tente outro.",
       "choosePlan": "Escolha seu plano",
-      "recommended": "RECOMENDADO",
+      "recommended": "MAIS ESCOLHIDO",
       "gbEu": "GB na UE",
       "afterPlan": "Depois: 1,33 €/GB conforme a norma europeia"
     }
@@ -263,7 +264,9 @@
     "links": {
       "howItWorks": "Como funciona",
       "plans": "Planos e preços",
+      "destinations": "Destinos",
       "compatibility": "Compatibilidade",
+      "help": "Ajuda",
       "faq": "Perguntas frequentes",
       "terms": "Termos e condições",
       "privacy": "Política de privacidade",
@@ -430,6 +433,7 @@
     "followUs": "Siga-nos nas redes",
     "followSub": "Dicas de viagem e novidades",
     "whatsappHours": "WhatsApp · seg-sáb 8h às 21h (ES)",
+    "emailSupport": "Fale conosco pelo formulário",
     "madeWith": "Feito com",
     "forTravelers": "para viajantes",
     "verifyMethod": "Como verificar:",
@@ -458,6 +462,7 @@
     }
   },
   "checkoutForm": {
+    "substep": "Parte {n} de 3",
     "err": {
       "name": "Informe seu nome",
       "lastname": "Informe seu sobrenome",
@@ -506,5 +511,13 @@
   "about": {
     "title": "Sobre a Ruta34",
     "description": "Conectividade para viajantes da América Latina"
+  },
+  "notFound": {
+    "eyebrow": "Erro 404",
+    "title": "Não encontramos esta página",
+    "body": "O link pode estar errado ou a página pode não existir mais. Volte ao início e escolha seu plano por lá.",
+    "home": "Voltar ao início",
+    "plans": "Ver planos",
+    "help": "Central de ajuda"
   }
 }

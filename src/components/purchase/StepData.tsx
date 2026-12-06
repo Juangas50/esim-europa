@@ -274,34 +274,11 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Form */}
       <form onSubmit={handleSubmit(onSubmit)} className="lg:col-span-2 space-y-6">
-        {/* Step Indicators */}
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: EASE_OUT }}
-          className="flex items-center gap-2"
-        >
-          {[1, 2, 3].map((step) => (
-            <div key={step} className="flex items-center gap-2">
-              <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all ${
-                  substep >= step
-                    ? "bg-[var(--color-coral)] text-[var(--color-ink)]"
-                    : "bg-[var(--color-cream)] text-[var(--color-ink-2)]"
-                }`}
-              >
-                {step}
-              </div>
-              {step < 3 && (
-                <div
-                  className={`w-8 h-0.5 transition-all ${
-                    substep > step ? "bg-[var(--color-coral)]" : "bg-[var(--color-border)]"
-                  }`}
-                />
-              )}
-            </div>
-          ))}
-        </motion.div>
+        {/* Un solo indicador de progreso: el stepper Plan → Datos → Pago vive en
+            PurchaseFlow. Acá solo se ubica la parte del formulario, en texto. */}
+        <p className="eyebrow" aria-live="polite">
+          {tv("substep", { n: substep })}
+        </p>
 
         {/* SUBSTEP 1: Cliente Básico */}
         {substep === 1 && (
@@ -493,6 +470,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                 onClick={() => setSubstep(1)}
                 whileHover={{ x: -2 }}
                 whileTap={{ scale: 0.98 }}
+                aria-label={t("form.back")}
                 className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-navy)] px-4 py-3 rounded-xl hover:bg-[var(--color-cream)] transition-colors"
               >
                 <ArrowLeft size={16} weight="bold" />
@@ -741,6 +719,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                 onClick={() => setSubstep(2)}
                 whileHover={{ x: -2 }}
                 whileTap={{ scale: 0.98 }}
+                aria-label={t("form.back")}
                 className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-navy)] px-4 py-3 rounded-xl hover:bg-[var(--color-cream)] transition-colors"
               >
                 <ArrowLeft size={16} weight="bold" />

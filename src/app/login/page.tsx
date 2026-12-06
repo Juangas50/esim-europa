@@ -106,10 +106,10 @@ export default function LoginPage() {
               </form>
 
               <div style={{ textAlign: 'center', marginTop: 18 }}>
-                <span onClick={() => setResetMode(true)}
-                  style={{ color: C.navyProfundo, fontSize: 13, cursor: 'pointer', fontWeight: 600, textDecoration: 'underline' }}>
+                <button type="button" onClick={() => setResetMode(true)}
+                  style={{ color: C.navyProfundo, fontSize: 13, cursor: 'pointer', fontWeight: 600, textDecoration: 'underline', background: 'none', border: 0, padding: 0, fontFamily: 'inherit' }}>
                   ¿Olvidaste tu contraseña?
-                </span>
+                </button>
               </div>
             </>
           ) : (
