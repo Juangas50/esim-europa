@@ -32,14 +32,14 @@ export default async function PartnerLayout({ children }: { children: React.Reac
   return (
     <div
       className="min-h-[100dvh] overflow-x-hidden"
-      style={{ background: '#FAF7F2', fontFamily: "'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif", color: '#1E293B' }}
+      style={{ background: '#FAF7F2', fontFamily: "var(--font-sans)", color: '#17202A' }}
     >
       <SidebarPartner agencyName={agencyName} showWallet={!!wallet} />
       {/* Contenido con margen izquierdo en desktop, pt en mobile */}
       <div className="flex flex-col min-w-0 pt-[52px] md:pt-0 md:ml-[210px]" style={{ minHeight: '100dvh' }}>
-        <div className="hidden md:block" style={{ background: '#1B2F4E', borderBottom: '1px solid #2D4A72', padding: '14px 24px', position: 'sticky', top: 0, zIndex: 40 }}>
+        <div className="hidden md:block" style={{ background: '#1B2F4E', borderBottom: '1px solid #364863', padding: '14px 24px', position: 'sticky', top: 0, zIndex: 40 }}>
           <div className="flex items-center justify-between gap-4">
-            <span style={{ fontSize: 17, fontWeight: 800, color: '#FAF7F2', fontFamily: "DM Serif, serif" }}>Portal Partner</span>
+            <span style={{ fontSize: 17, fontWeight: 800, color: '#FAF7F2', fontFamily: "var(--font-sans)" }}>Portal Partner</span>
             {wallet && <WalletChip agencyId={wallet.agencyId} initialBalance={wallet.balance} threshold={wallet.threshold} />}
           </div>
         </div>

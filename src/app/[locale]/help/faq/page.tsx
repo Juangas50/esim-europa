@@ -1,5 +1,7 @@
 "use client";
 
+import Glyph from "@/components/ui/Glyph";
+import Logo from "@/components/ui/Logo";
 import {
   HelpHero,
   Breadcrumb,
@@ -109,16 +111,11 @@ export default function FAQPage() {
   ];
 
   return (
-    <div className="bg-[var(--color-warm-white)] min-h-[100dvh]">
+    <div className="bg-[var(--color-cream)] min-h-[100dvh]">
       {/* Header */}
-      <header className="bg-white sticky top-0 z-40 border-b border-[#E9E2D8]">
+      <header className="bg-white sticky top-0 z-40 border-b border-[var(--color-line)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-          <div className="text-2xl font-black text-[var(--color-navy)]">
-            RUTA<span className="text-[var(--color-gold)]">34</span>
-            <div className="text-xs font-bold tracking-widest text-[var(--color-ink-2)]">
-              TELECOM
-            </div>
-          </div>
+          <Logo className="h-9" />
         </div>
       </header>
 
@@ -126,7 +123,7 @@ export default function FAQPage() {
       <HelpHero
         title="Preguntas frecuentes"
         subtitle="Respuestas a todo lo que quieras saber."
-        imageSrc="/images/confirmacion-hero.png"
+        imageSrc="/images/v2/estacion-senior.jpg"
         imageAlt="FAQ"
       />
 
@@ -152,7 +149,7 @@ export default function FAQPage() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h3 className="text-2xl font-black text-[var(--color-navy)] mb-8">
+            <h3 className="text-2xl font-extrabold text-[var(--color-navy)] mb-8">
               Todo sobre eSIM y planes
             </h3>
             <FAQAccordion items={faqItems.slice(0, 8)} />
@@ -165,7 +162,7 @@ export default function FAQPage() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h3 className="text-2xl font-black text-[var(--color-navy)] mb-8">
+            <h3 className="text-2xl font-extrabold text-[var(--color-navy)] mb-8">
               Datos y conectividad
             </h3>
             <FAQAccordion items={faqItems.slice(8, 15)} />
@@ -179,8 +176,8 @@ export default function FAQPage() {
           transition={{ duration: 0.5 }}
           className="mb-16"
         >
-          <div className="p-8 rounded-3xl bg-gradient-to-r from-[var(--color-navy)] to-[var(--color-navy)]/80 text-white text-center">
-            <h3 className="text-2xl font-black mb-4">¿No encontraste tu respuesta?</h3>
+          <div className="p-8 rounded-3xl bg-[var(--color-navy)] text-white text-center">
+            <h3 className="text-2xl font-extrabold mb-4">¿No encontraste tu respuesta?</h3>
             <p className="mb-6 text-white/90 max-w-2xl mx-auto">
               Nuestro equipo de soporte está aquí para ayudarte. Contactanos directamente por WhatsApp.
             </p>
@@ -188,9 +185,9 @@ export default function FAQPage() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] text-white font-bold px-8 py-3 rounded-2xl hover:shadow-lg transition-all"
+              className="inline-flex items-center gap-2 bg-[#25D366] text-white font-bold px-8 py-3 rounded-2xl transition-all"
             >
-              <span>💬</span>
+              <span><Glyph e="💬" size={20} /></span>
               Contactar por WhatsApp
             </a>
           </div>
@@ -200,13 +197,13 @@ export default function FAQPage() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-[#E9E2D8] bg-white py-6">
+      <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>🔒 Pago 100% seguro</span>
+          <span>Pago 100% seguro</span>
           <span>•</span>
-          <span>🛡️ Tus datos protegidos</span>
+          <span>Tus datos protegidos</span>
           <span>•</span>
-          <span>📞 Soporte 24/7</span>
+          <span>Soporte 24/7</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

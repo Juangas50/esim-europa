@@ -8,7 +8,7 @@ export default function AppleIcon() {
     (
       <div
         style={{
-          background: "#C9973A",
+          background: "#F26B4A",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -19,9 +19,9 @@ export default function AppleIcon() {
       >
         <span
           style={{
-            color: "white",
+            color: "#FFFFFF",
             fontSize: 80,
-            fontWeight: 900,
+            fontWeight: 800,
             fontFamily: "sans-serif",
             letterSpacing: "-2px",
           }}

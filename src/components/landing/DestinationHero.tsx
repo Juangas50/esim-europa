@@ -28,51 +28,51 @@ export default function DestinationHero({
   const t = useTranslations("landing");
 
   return (
-    <section className="min-h-[100dvh] flex items-center pt-24 pb-16 px-4 bg-[#FAF7F2]">
+    <section className="min-h-[100dvh] flex items-center pt-24 pb-16 px-4 bg-[var(--color-cream)]">
       <div className="w-full max-w-6xl mx-auto">
         <div className="space-y-8">
           {/* Country Badge */}
           <div className="flex items-center gap-3">
-            <Icon name="ubicacion" size="lg" color="dorado" />
-            <span className="text-lg font-bold text-[#1B2F4E] tracking-tight">
+            <Icon name="cobertura" size="lg" />
+            <span className="text-lg font-bold text-[var(--color-navy)] tracking-tight">
               {country}
             </span>
           </div>
 
           {/* Headline */}
-          <h1 className="text-5xl md:text-6xl font-black text-[#1B2F4E] tracking-tighter leading-tight max-w-3xl">
+          <h1 className="text-5xl md:text-6xl max-w-3xl">
             {headline}
           </h1>
 
           {/* Subheadline */}
-          <p className="text-xl text-[#64748B] leading-relaxed max-w-2xl">
+          <p className="text-xl text-[var(--color-ink-2)] leading-relaxed max-w-2xl">
             {subheadline}
           </p>
 
           {/* Coverage Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-2xl pt-8">
             {/* Coverage */}
-            <div className="rounded-2xl bg-white border border-black/[0.07] p-6">
-              <p className="text-sm font-bold text-[#94A3B8] uppercase tracking-wider mb-2">
+            <div className="border-t border-[var(--color-navy)] pt-4">
+              <p className="eyebrow !text-[var(--color-ink-2)] mb-2">
                 Cobertura
               </p>
-              <p className="text-3xl font-black text-[#1B2F4E]">{coverage}</p>
+              <p className="display-number text-3xl">{coverage}</p>
             </div>
 
             {/* Speed */}
-            <div className="rounded-2xl bg-white border border-black/[0.07] p-6">
-              <p className="text-sm font-bold text-[#94A3B8] uppercase tracking-wider mb-2">
+            <div className="border-t border-[var(--color-navy)] pt-4">
+              <p className="eyebrow !text-[var(--color-ink-2)] mb-2">
                 Velocidad
               </p>
-              <p className="text-3xl font-black text-[#1B2F4E]">{speed}</p>
+              <p className="display-number text-3xl">{speed}</p>
             </div>
 
             {/* Price */}
-            <div className="rounded-2xl bg-white border border-black/[0.07] p-6">
-              <p className="text-sm font-bold text-[#94A3B8] uppercase tracking-wider mb-2">
+            <div className="border-t border-[var(--color-navy)] pt-4">
+              <p className="eyebrow !text-[var(--color-ink-2)] mb-2">
                 Desde
               </p>
-              <p className="text-3xl font-black text-[#C9973A]">USD {priceUSD}</p>
+              <p className="display-number text-3xl !text-[var(--color-coral)]">USD {priceUSD}</p>
             </div>
           </div>
 

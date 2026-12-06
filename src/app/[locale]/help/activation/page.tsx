@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Logo from "@/components/ui/Logo";
 import {
   HelpHero,
   Breadcrumb,
@@ -15,16 +16,11 @@ export default function ActivationPage() {
   ];
 
   return (
-    <div className="bg-[var(--color-warm-white)] min-h-[100dvh]">
+    <div className="bg-[var(--color-cream)] min-h-[100dvh]">
       {/* Header */}
-      <header className="bg-white sticky top-0 z-40 border-b border-[#E9E2D8]">
+      <header className="bg-white sticky top-0 z-40 border-b border-[var(--color-line)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-          <div className="text-2xl font-black text-[var(--color-navy)]">
-            RUTA<span className="text-[var(--color-gold)]">34</span>
-            <div className="text-xs font-bold tracking-widest text-[var(--color-ink-2)]">
-              TELECOM
-            </div>
-          </div>
+          <Logo className="h-9" />
         </div>
       </header>
 
@@ -32,7 +28,7 @@ export default function ActivationPage() {
       <HelpHero
         title="Cuándo activar tu eSIM"
         subtitle="Maximiza tu conexión en el destino."
-        imageSrc="/images/confirmacion-hero.png"
+        imageSrc="/images/v2/estacion-senior.jpg"
         imageAlt="Activation guide"
       />
 
@@ -58,7 +54,7 @@ export default function ActivationPage() {
           transition={{ duration: 0.5 }}
           className="mb-16"
         >
-          <h3 className="text-3xl font-black text-[var(--color-navy)] mb-8">
+          <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
             Línea de tiempo recomendada
           </h3>
 
@@ -92,15 +88,15 @@ export default function ActivationPage() {
             ].map((item, index) => (
               <div
                 key={index}
-                className="flex gap-6 p-6 bg-white border border-[#E9E2D8] rounded-3xl"
+                className="flex gap-6 p-6 bg-white border border-[var(--color-line)] rounded-3xl"
               >
                 <div className="flex-shrink-0">
-                  <div className="w-12 h-12 rounded-full bg-[var(--color-gold)] text-white font-black flex items-center justify-center text-xl">
+                  <div className="w-12 h-12 rounded-full bg-[var(--color-coral)] text-[var(--color-navy)] font-extrabold flex items-center justify-center text-xl">
                     {index + 1}
                   </div>
                 </div>
                 <div className="flex-1">
-                  <p className="text-[var(--color-gold)] font-bold text-sm mb-1">
+                  <p className="text-[var(--color-coral)] font-bold text-sm mb-1">
                     {item.when}
                   </p>
                   <h4 className="text-lg font-bold text-[var(--color-navy)] mb-2">
@@ -120,14 +116,14 @@ export default function ActivationPage() {
           transition={{ duration: 0.5 }}
           className="mb-16"
         >
-          <h3 className="text-3xl font-black text-[var(--color-navy)] mb-8">
+          <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
             Configuraciones importantes
           </h3>
 
           <div className="space-y-6">
-            <div className="p-8 bg-white border border-[#E9E2D8] rounded-3xl">
+            <div className="p-8 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="text-xl font-bold text-[var(--color-navy)] mb-4">
-                📱 Datos móviles
+                Datos móviles
               </h4>
               <p className="text-[var(--color-ink-2)] mb-4">
                 Asegúrate de activar los datos móviles para tu eSIM:
@@ -138,27 +134,27 @@ export default function ActivationPage() {
               </ul>
             </div>
 
-            <div className="p-8 bg-white border border-[#E9E2D8] rounded-3xl">
+            <div className="p-8 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="text-xl font-bold text-[var(--color-navy)] mb-4">
-                🌍 Roaming internacional
+                Roaming internacional
               </h4>
               <p className="text-[var(--color-ink-2)] mb-4">
                 Con RUTA34, no necesitas activar roaming internacional en tu plan local. Tu eSIM funciona como una tarjeta local en el destino.
               </p>
             </div>
 
-            <div className="p-8 bg-white border border-[#E9E2D8] rounded-3xl">
+            <div className="p-8 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="text-xl font-bold text-[var(--color-navy)] mb-4">
-                ✈️ Modo Avión
+                Modo Avión
               </h4>
               <p className="text-[var(--color-ink-2)] mb-4">
                 Durante el vuelo, tu eSIM estará desconectada. Al aterrizar, desactiva modo avión y verás que recupera la señal automáticamente.
               </p>
             </div>
 
-            <div className="p-8 bg-white border border-[#E9E2D8] rounded-3xl">
+            <div className="p-8 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="text-xl font-bold text-[var(--color-navy)] mb-4">
-                🔄 Plan principal
+                Plan principal
               </h4>
               <p className="text-[var(--color-ink-2)] mb-4">
                 Si configuraste tu eSIM como plan principal, se usará automáticamente cuando tengas ambas conectadas. Puedes cambiar esto en Configuración.
@@ -174,7 +170,7 @@ export default function ActivationPage() {
           transition={{ duration: 0.5 }}
           className="mb-16"
         >
-          <h3 className="text-3xl font-black text-[var(--color-navy)] mb-8">
+          <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
             Consejos de activación
           </h3>
           <div className="space-y-4">
@@ -205,13 +201,13 @@ export default function ActivationPage() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-[#E9E2D8] bg-white py-6">
+      <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>🔒 Pago 100% seguro</span>
+          <span>Pago 100% seguro</span>
           <span>•</span>
-          <span>🛡️ Tus datos protegidos</span>
+          <span>Tus datos protegidos</span>
           <span>•</span>
-          <span>📞 Soporte 24/7</span>
+          <span>Soporte 24/7</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

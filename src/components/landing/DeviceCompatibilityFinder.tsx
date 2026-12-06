@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useMemo } from "react";
-import { MagnifyingGlass, Check, WarningCircle } from "@phosphor-icons/react";
+import { MagnifyingGlass, Check, WarningCircle, Info } from "@phosphor-icons/react";
 import devices from "@/data/esim-devices.json";
 import { WHATSAPP_URL } from "@/config/constants";
 import { getCompatiblePlanIds } from "@/lib/plan-compatibility";
@@ -79,7 +79,7 @@ export default function DeviceCompatibilityFinder() {
             setSearchQuery(e.target.value);
             setSelectedDevice(null);
           }}
-          className="w-full pl-12 pr-4 py-3.5 rounded-lg border-2 border-[var(--color-border)] bg-white text-sm text-[var(--color-navy)] placeholder:text-[var(--color-ink-2)] focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]/50 focus:border-[var(--color-gold)] transition-all"
+          className="w-full pl-12 pr-4 py-3.5 rounded-md border border-[var(--color-border)] bg-white text-sm text-[var(--color-navy)] placeholder:text-[var(--color-ink-2)] focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50 focus:border-[var(--color-coral)] transition-all"
         />
 
         {/* Resultados de búsqueda */}
@@ -89,7 +89,7 @@ export default function DeviceCompatibilityFinder() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="absolute top-full left-0 right-0 mt-2 bg-white border-2 border-[var(--color-border)] rounded-lg shadow-lg z-10 max-h-64 overflow-y-auto"
+              className="absolute top-full left-0 right-0 mt-2 bg-white border border-[var(--color-border)] rounded-md shadow-lg z-10 max-h-64 overflow-y-auto"
             >
               {searchResults.map((result, idx) => (
                 <motion.button
@@ -98,9 +98,9 @@ export default function DeviceCompatibilityFinder() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.03 }}
                   onClick={() => setSelectedDevice(result.model)}
-                  className="w-full text-left px-4 py-2.5 hover:bg-[var(--color-warm-white)] border-b border-[var(--color-border)] last:border-b-0 transition-colors group"
+                  className="w-full text-left px-4 py-2.5 hover:bg-[var(--color-cream)] border-b border-[var(--color-border)] last:border-b-0 transition-colors group"
                 >
-                  <p className="text-sm font-medium text-[var(--color-navy)] group-hover:text-[var(--color-gold)]">
+                  <p className="text-sm font-medium text-[var(--color-navy)] ">
                     {result.model}
                   </p>
                   <p className="text-xs text-[var(--color-ink-2)]">{result.manufacturer}</p>
@@ -129,45 +129,45 @@ export default function DeviceCompatibilityFinder() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className={`p-6 rounded-2xl border-2 ${
+            className={`p-6 rounded-lg border ${
               isCompatible.compatible
-                ? "border-emerald-300 bg-gradient-to-br from-emerald-50 to-transparent"
-                : "border-amber-300 bg-gradient-to-br from-amber-50 to-transparent"
+                ? "border-[var(--color-success)] bg-[var(--color-success-bg)]"
+                : "border-[var(--color-gold)] bg-[var(--color-warning-bg)]"
             }`}
           >
             {isCompatible.compatible ? (
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-full bg-[var(--color-success)] flex items-center justify-center flex-shrink-0">
                   <Check size={24} weight="bold" className="text-white" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-black text-[var(--color-navy)] mb-1">
-                    ✅ Compatible con RUTA34
+                  <h3 className="text-lg text-[var(--color-navy)] mb-1">
+                    Compatible con RUTA34
                   </h3>
                   <p className="text-base font-semibold text-[var(--color-navy)] mb-3">
                     {selectedDevice}
                   </p>
                   <ul className="space-y-2 text-sm text-[var(--color-ink)] mb-4">
                     <li className="flex items-center gap-2">
-                      <span className="text-emerald-500">✔</span>
+                      <Check size={14} weight="bold" className="text-[var(--color-success)] shrink-0" />
                       Compatible con eSIM
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="text-emerald-500">✔</span>
+                      <Check size={14} weight="bold" className="text-[var(--color-success)] shrink-0" />
                       Compatible con doble SIM
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="text-emerald-500">✔</span>
+                      <Check size={14} weight="bold" className="text-[var(--color-success)] shrink-0" />
                       Activación mediante código QR
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="text-emerald-500">✔</span>
+                      <Check size={14} weight="bold" className="text-[var(--color-success)] shrink-0" />
                       Funciona con RUTA34
                     </li>
                   </ul>
                   <button
                     onClick={() => window.location.href = "/es/compra"}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--color-gold)] hover:bg-amber-600 text-white font-bold text-sm transition-all duration-200 hover:shadow-lg active:scale-95"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[var(--color-coral)] hover:bg-[var(--color-coral-hover)] text-[var(--color-navy)] font-bold uppercase tracking-[0.06em] text-[13px] transition-colors duration-200 active:scale-95"
                   >
                     Comprar eSIM →
                   </button>
@@ -175,12 +175,12 @@ export default function DeviceCompatibilityFinder() {
               </div>
             ) : (
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-amber-500 flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-full bg-[var(--color-gold)] flex items-center justify-center flex-shrink-0">
                   <WarningCircle size={24} weight="bold" className="text-white" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-black text-[var(--color-navy)] mb-1">
-                    ⚠️ Compatibilidad no garantizada
+                  <h3 className="text-lg text-[var(--color-navy)] mb-1">
+                    Compatibilidad no garantizada
                   </h3>
                   <p className="text-base font-semibold text-[var(--color-navy)] mb-3">
                     {selectedDevice}
@@ -190,7 +190,7 @@ export default function DeviceCompatibilityFinder() {
                   </p>
                   <button
                     onClick={() => window.location.href = WHATSAPP_URL}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--color-navy)] hover:bg-[var(--color-navy)]/80 text-white font-bold text-sm transition-all duration-200 hover:shadow-lg active:scale-95"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[var(--color-navy)] hover:bg-[var(--color-navy-hover)] text-white font-bold uppercase tracking-[0.06em] text-[13px] transition-colors duration-200 active:scale-95"
                   >
                     Consultar por WhatsApp →
                   </button>
@@ -210,7 +210,7 @@ export default function DeviceCompatibilityFinder() {
             setSelectedDevice(null);
             setSearchQuery("");
           }}
-          className="text-sm text-[var(--color-ink-2)] hover:text-[var(--color-gold)] transition-colors"
+          className="text-sm text-[var(--color-ink-2)] hover:text-[var(--color-coral)] transition-colors"
         >
           ← Buscar otro modelo
         </motion.button>
@@ -222,10 +222,10 @@ export default function DeviceCompatibilityFinder() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, ease: EASE_OUT }}
-        className="p-4 rounded-xl bg-[var(--color-warm-white)] border border-[var(--color-border)]"
+        className="p-4 rounded-md bg-white border border-[var(--color-border)]"
       >
-        <p className="text-xs text-[var(--color-ink-2)] font-medium mb-2">
-          💡 <span className="font-bold">Método de verificación:</span>
+        <p className="flex items-center gap-1.5 text-xs text-[var(--color-ink-2)] font-medium mb-2">
+          <Info size={14} weight="bold" className="text-[var(--color-navy)]" /> <span className="font-bold">Método de verificación:</span>
         </p>
         <p className="text-xs text-[var(--color-ink)]">
           Marca <span className="font-mono font-bold">*#06#</span> en tu móvil. Si aparece el código <span className="font-bold">EID</span> (Embedded Identity Document), es compatible con eSIM.

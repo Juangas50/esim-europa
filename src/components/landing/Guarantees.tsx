@@ -1,27 +1,27 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle, Timer, CurrencyDollar } from "@phosphor-icons/react";
+import Icon, { type BrandIconName } from "@/components/ui/Icon";
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
-const GUARANTEES = [
+const GUARANTEES: ReadonlyArray<{ icon: BrandIconName; title: string; desc: string }> = [
   {
-    icon: CheckCircle,
+    icon: "compatibilidad",
     title: "Activación garantizada",
     desc: "Tu eSIM se activa correctamente o reembolso",
   },
   {
-    icon: Timer,
+    icon: "duracion",
     title: "30 días de garantía",
     desc: "Pruébalo sin riesgo. Si no funciona, devolvemos tu dinero",
   },
   {
-    icon: CurrencyDollar,
+    icon: "pago",
     title: "Sin cargos ocultos",
     desc: "Lo que ves en el precio es lo que pagas. Fin de la historia",
   },
-] as const;
+];
 
 export default function Guarantees() {
   return (
@@ -30,7 +30,7 @@ export default function Guarantees() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, ease: EASE_OUT }}
-      className="py-10 md:py-12 px-4 bg-white"
+      className="py-14 md:py-20 px-4 sm:px-6 bg-white border-y border-[var(--color-border)]"
     >
       <div className="max-w-7xl mx-auto">
 
@@ -39,28 +39,28 @@ export default function Guarantees() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: EASE_OUT }}
-          className="mb-8 text-center"
+          className="mb-10 max-w-2xl"
         >
-          <h2 className="font-display text-3xl sm:text-4xl text-[var(--color-navy)] mb-4 leading-tight">
+          <h2 className="mb-3">
             Compra con confianza
           </h2>
-          <p className="text-lg text-[var(--color-ink-2)] max-w-2xl mx-auto">
+          <p className="text-lg text-[var(--color-ink-2)]">
             Garantías que protegen tu inversión
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {GUARANTEES.map(({ icon: Icon, title, desc }, i) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {GUARANTEES.map(({ icon, title, desc }, i) => (
             <motion.div
               key={title}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.08, ease: EASE_OUT }}
-              className="p-6 rounded-2xl bg-[var(--color-warm-white)] border border-[var(--color-border)]"
+              className="border-t-2 border-[var(--color-navy)] pt-5"
             >
-              <Icon size={32} weight="duotone" className="text-[var(--color-gold)] mb-4" />
-              <h3 className="font-bold text-[var(--color-navy)] mb-2">
+              <Icon name={icon} size="lg" className="mb-4" />
+              <h3 className="text-base text-[var(--color-navy)] mb-2">
                 {title}
               </h3>
               <p className="text-sm text-[var(--color-ink-2)] leading-relaxed">

@@ -29,10 +29,10 @@ export default function SpainPage() {
       <section className="py-16 px-4 bg-white">
         <div className="max-w-4xl mx-auto space-y-12">
           <div>
-            <h2 className="text-3xl font-black text-[#1B2F4E] mb-4">
+            <h2 className="text-3xl font-extrabold text-[#1B2F4E] mb-4">
               Cobertura premium en España
             </h2>
-            <p className="text-lg text-[#64748B] leading-relaxed">
+            <p className="text-lg text-[var(--color-ink-2)] leading-relaxed">
               Tu eSIM RUTA34 funciona en todos los destinos principales: Madrid,
               Barcelona, Valencia, Sevilla, Bilbao y más. Conectate desde el
               aeropuerto, sin pasar por mostradores ni comprar tarjetas físicas.
@@ -42,18 +42,18 @@ export default function SpainPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="rounded-xl border border-black/[0.07] p-6 bg-[#FAF7F2]">
               <h3 className="font-bold text-[#1B2F4E] mb-2">Redes soportadas</h3>
-              <ul className="text-sm text-[#64748B] space-y-1">
-                <li>✓ Vodafone (referencia: ES)</li>
-                <li>✓ Movistar (referencia: Orange ES)</li>
-                <li>✓ Orange</li>
+              <ul className="text-sm text-[var(--color-ink-2)] space-y-1">
+                <li>Vodafone (referencia: ES)</li>
+                <li>Movistar (referencia: Orange ES)</li>
+                <li>Orange</li>
               </ul>
             </div>
             <div className="rounded-xl border border-black/[0.07] p-6 bg-[#FAF7F2]">
               <h3 className="font-bold text-[#1B2F4E] mb-2">Planes disponibles</h3>
-              <ul className="text-sm text-[#64748B] space-y-1">
-                <li>✓ Plan M: 270 GB por 28 días</li>
-                <li>✓ Plan L: 330 GB por 28 días</li>
-                <li>✓ DataOnly: 60 días para activar</li>
+              <ul className="text-sm text-[var(--color-ink-2)] space-y-1">
+                <li>Plan M: 270 GB por 28 días</li>
+                <li>Plan L: 330 GB por 28 días</li>
+                <li>DataOnly: 60 días para activar</li>
               </ul>
             </div>
           </div>

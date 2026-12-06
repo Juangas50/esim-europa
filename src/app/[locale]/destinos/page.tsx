@@ -35,10 +35,10 @@ export default function DestinationsPage() {
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-5xl md:text-6xl font-black text-[#1B2F4E] mb-4 tracking-tight">
+          <h1 className="text-5xl md:text-6xl font-extrabold text-[#1B2F4E] mb-4 tracking-tight">
             34+ Destinos en Europa
           </h1>
-          <p className="text-xl text-[#64748B] max-w-2xl mx-auto">
+          <p className="text-xl text-[var(--color-ink-2)] max-w-2xl mx-auto">
             Elige tu destino y obtén internet instantáneo sin roaming. La misma
             experiencia RUTA34 en todos lados.
           </p>
@@ -52,18 +52,18 @@ export default function DestinationsPage() {
               href={`/${locale}/destinos/${dest.slug}`}
               className="group"
             >
-              <div className="rounded-2xl bg-white border border-black/[0.07] p-8 h-full hover:border-[#C9973A] transition-all duration-300 cursor-pointer">
+              <div className="rounded-2xl bg-white border border-black/[0.07] p-8 h-full hover:border-[var(--color-coral)] transition-all duration-300 cursor-pointer">
                 <div className="text-5xl mb-4">{dest.flag}</div>
                 <h3 className="text-xl font-bold text-[#1B2F4E] mb-2">
                   {dest.name}
                 </h3>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-[#94A3B8]">Cobertura</span>
-                  <span className="text-lg font-bold text-[#C9973A]">
+                  <span className="text-sm text-[var(--color-ink-3)]">Cobertura</span>
+                  <span className="text-lg font-bold text-[var(--color-coral)]">
                     {dest.coverage}
                   </span>
                 </div>
-                <div className="mt-4 text-sm font-semibold text-[#C9973A] group-hover:translate-x-1 transition-transform">
+                <div className="mt-4 text-sm font-semibold text-[var(--color-coral)] group-hover:translate-x-1 transition-transform">
                   Ver detalles →
                 </div>
               </div>
@@ -76,14 +76,14 @@ export default function DestinationsPage() {
           <h2 className="text-2xl font-bold text-[#1B2F4E] mb-4">
             ¿Tu destino no está listado?
           </h2>
-          <p className="text-[#64748B] mb-4">
+          <p className="text-[var(--color-ink-2)] mb-4">
             RUTA34 cubre 34+ países en Europa. Si tu destino no aparece aquí,
             contactanos y lo agregamos. Cada semana sumamos nuevos países a
             nuestra red.
           </p>
           <a
             href="mailto:contacto@esimruta34.com"
-            className="text-[#C9973A] font-semibold hover:underline"
+            className="text-[var(--color-coral)] font-semibold hover:underline"
           >
             contacto@esimruta34.com
           </a>

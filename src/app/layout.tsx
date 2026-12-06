@@ -1,22 +1,26 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { DM_Serif_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, PT_Serif } from "next/font/google";
 import { GTMNoScript } from "@/components/analytics/GTM";
 import { MetaPixelNoScript } from "@/components/analytics/MetaPixel";
 import MaintenanceBanner from "@/components/landing/MaintenanceBanner";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const dmSerif = DM_Serif_Display({
-  variable: "--font-dm-serif",
-  weight: ["400"],
+// Inter Display = Inter con el eje óptico (opsz) en su rango alto; el navegador
+// lo aplica automáticamente en tamaños grandes (font-optical-sizing: auto).
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  weight: ["400", "500", "600", "700", "800"],
+// PT Serif: solo acento editorial (campañas, quotes). Nunca precios ni formularios.
+const ptSerif = PT_Serif({
+  variable: "--font-pt-serif",
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -56,8 +60,8 @@ export default async function RootLayout({
     // Para rutas /es/ y /pt/, el lang se actualiza dinámicamente via JavaScript
     // en el navegador basado en el pathname. Las señales de contenido + hreflang
     // en el sitemap refuerzan la información de idioma para Google.
-    <html lang="es" suppressHydrationWarning className={`${dmSerif.variable} ${jakarta.variable} h-full`}>
-      <body className="min-h-full">
+    <html lang="es" suppressHydrationWarning className={`${inter.variable} ${ptSerif.variable} h-full`}>
+      <body className="min-h-full font-sans">
         {/* Maintenance mode banner */}
         <MaintenanceBanner />
 

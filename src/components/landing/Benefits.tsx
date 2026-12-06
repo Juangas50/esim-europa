@@ -2,9 +2,11 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useMemo } from "react";
-import { DeviceMobile, Lightning, CurrencyDollar, Globe, MagnifyingGlass, Check } from "@phosphor-icons/react";
+import { MagnifyingGlass, Check } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { formatUSD } from "@/lib/utils";
+import Icon, { type BrandIconName } from "@/components/ui/Icon";
+import FlagIcon from "@/components/ui/FlagIcon";
 import { sortByPosition } from "@/lib/plans";
 import type { Plan } from "@/types";
 
@@ -20,12 +22,12 @@ const stagger = {
   show: { transition: { staggerChildren: 0.1 } },
 };
 
-const BENEFIT_ITEMS = [
-  { key: "apps", Icon: DeviceMobile },
-  { key: "instant", Icon: Lightning },
-  { key: "nopermanence", Icon: CurrencyDollar },
-  { key: "coverage", Icon: Globe },
-] as const;
+const BENEFIT_ITEMS: ReadonlyArray<{ key: "apps" | "instant" | "nopermanence" | "coverage"; icon: BrandIconName }> = [
+  { key: "apps", icon: "datos" },
+  { key: "instant", icon: "esim" },
+  { key: "nopermanence", icon: "duracion" },
+  { key: "coverage", icon: "europa" },
+];
 
 // Países con cobertura en planes UE
 // Estados Unidos está disponible en Plus, Total, Max, Premium (NO en Básico)
@@ -129,7 +131,7 @@ export default function Benefits({ plans }: BenefitsProps) {
   }, [plans, isSearchingUS]);
 
   return (
-    <section className="py-12 px-4 bg-[var(--color-warm-white)]">
+    <section className="py-16 sm:py-20 px-4 sm:px-6 bg-[var(--color-cream)]">
       <div className="max-w-7xl mx-auto">
         {/* Header - Ultra compacto */}
         <motion.div
@@ -137,34 +139,32 @@ export default function Benefits({ plans }: BenefitsProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5, ease: EASE_OUT }}
-          className="mb-8"
+          className="mb-12"
         >
-          <h2 className="font-display text-4xl sm:text-5xl text-[var(--color-navy)] mb-2 leading-tight">
+          <h2 className="max-w-2xl">
             {t("title")}
           </h2>
         </motion.div>
 
-        {/* Grid: 3 beneficios regulares + 1 cobertura amplia */}
+        {/* Qué comprás: lista con líneas, sin cards */}
         <motion.div
           variants={stagger}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"
+          className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10 mb-14"
         >
-          {BENEFIT_ITEMS.slice(0, 3).map(({ key, Icon }) => (
+          {BENEFIT_ITEMS.slice(0, 3).map(({ key, icon }) => (
             <motion.div
               key={key}
               variants={fadeUp}
-              className="rounded-2xl bg-white border-2 border-[var(--color-border)] p-6 hover:shadow-md hover:border-[var(--color-gold)]/50 transition-all duration-300"
+              className="border-t-2 border-[var(--color-navy)] pt-6"
             >
-              <div className="w-10 h-10 rounded-xl bg-[var(--color-gold)]/10 flex items-center justify-center mb-4">
-                <Icon size={20} weight="duotone" className="text-[var(--color-gold)]" />
-              </div>
-              <h3 className="text-lg font-black text-[var(--color-navy)] mb-2">
+              <Icon name={icon} size="lg" className="mb-5" />
+              <h3 className="text-xl text-[var(--color-navy)] mb-2">
                 {t(`items.${key}.title`)}
               </h3>
-              <p className="text-sm text-[var(--color-ink)] leading-relaxed">
+              <p className="text-[15px] text-[var(--color-ink-2)] leading-relaxed">
                 {t(`items.${key}.desc`)}
               </p>
             </motion.div>
@@ -177,16 +177,14 @@ export default function Benefits({ plans }: BenefitsProps) {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
-          className="rounded-2xl bg-white border-2 border-[var(--color-border)] p-5 space-y-6"
+          className="rounded-lg bg-white border border-[var(--color-border)] p-5 sm:p-7 space-y-6"
         >
           {/* Header Compacto */}
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-[var(--color-gold)]/10 flex items-center justify-center">
-                <Globe size={20} weight="duotone" className="text-[var(--color-gold)]" />
-              </div>
+              <Icon name="europa" size="lg" />
               <div>
-                <h3 className="text-lg font-black text-[var(--color-navy)]">
+                <h3 className="text-xl text-[var(--color-navy)]">
                   {t("items.coverage.title")}
                 </h3>
                 <p className="text-xs text-[var(--color-ink-2)]">
@@ -208,22 +206,21 @@ export default function Benefits({ plans }: BenefitsProps) {
               placeholder="Buscar país (ej: Polonia, Suiza, Turquía)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 rounded-lg border-2 border-[var(--color-border)] bg-white text-sm text-[var(--color-navy)] placeholder:text-[var(--color-ink-2)] focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]/50 focus:border-[var(--color-gold)]/80 transition-all"
+              className="w-full pl-12 pr-4 py-3 rounded-md border border-[var(--color-border)] bg-white text-sm text-[var(--color-navy)] placeholder:text-[var(--color-ink-2)] focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50 focus:border-[var(--color-coral)]/80 transition-all"
             />
           </div>
 
           {/* Países Populares - Chips elegantes */}
           <div>
-            <p className="text-xs font-semibold text-[var(--color-ink-2)] uppercase tracking-wide mb-2">Populares</p>
+            <p className="eyebrow !text-[var(--color-ink-2)] mb-3">Populares</p>
             <div className="flex flex-wrap gap-2">
               {COUNTRY_DATA.featured.map(({ name, flag, code }) => (
                 <motion.button
                   key={code}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--color-gold)]/8 border-2 border-[var(--color-gold)]/40 hover:border-[var(--color-gold)]/80 hover:bg-[var(--color-gold)]/12 transition-all text-xs font-medium text-[var(--color-navy)]"
+                  whileTap={{ scale: 0.97 }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border border-[var(--color-border)] hover:border-[var(--color-navy)] hover:bg-[var(--color-cream)]/12 transition-all text-xs font-medium text-[var(--color-navy)]"
                 >
-                  <span>{flag}</span>
+                  <FlagIcon code={code} size="sm" />
                   <span>{code}</span>
                 </motion.button>
               ))}
@@ -247,16 +244,16 @@ export default function Benefits({ plans }: BenefitsProps) {
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: idx * 0.03 }}
-                      className="flex items-center justify-between p-2.5 rounded-lg border border-[var(--color-border)] hover:bg-[var(--color-warm-white)] hover:border-[var(--color-gold)]/30 transition-all"
+                      className="flex items-center justify-between p-2.5 rounded-lg border border-[var(--color-border)] hover:bg-[var(--color-cream)] hover:border-[var(--color-coral)]/30 transition-all"
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="text-base">{country.flag}</span>
+                        <FlagIcon code={country.code} size="md" />
                         <div>
                           <p className="text-xs font-semibold text-[var(--color-navy)]">{country.name}</p>
                           <p className="text-[11px] text-[var(--color-ink-2)]">4G/5G</p>
                         </div>
                       </div>
-                      <Check size={16} weight="bold" className="text-emerald-500" />
+                      <Check size={16} weight="bold" className="text-[var(--color-success)]" />
                     </motion.div>
                   ))}
                 </div>
@@ -277,27 +274,26 @@ export default function Benefits({ plans }: BenefitsProps) {
 
           {/* Planes - Productos Premium */}
           <div className="border-t border-[var(--color-border)] pt-6">
-            <p className="text-xs font-semibold text-[var(--color-ink-2)] uppercase tracking-wide mb-3">Elige tu plan</p>
+            <p className="eyebrow !text-[var(--color-ink-2)] mb-3">Elige tu plan</p>
             <div className="grid grid-cols-5 gap-2">
               {displayPlans.map((plan) => (
                 <motion.a
                   key={plan.href}
                   href={`/es/compra?plan=${plan.href}`}
-                  whileHover={{ y: -4 }}
                   whileTap={{ scale: 0.98 }}
-                  className={`flex flex-col items-center justify-center p-3 rounded-lg border-2 transition-all group cursor-pointer relative ${
+                  className={`flex flex-col items-center justify-center p-3 rounded-md border transition-colors group cursor-pointer relative ${
                     plan.recommended
-                      ? "border-[var(--color-gold)]/40 bg-gradient-to-br from-[var(--color-gold)]/5 to-transparent hover:border-[var(--color-gold)]/70 hover:shadow-md"
-                      : "border-[var(--color-border)] bg-white hover:border-[var(--color-gold)] hover:shadow-md"
+                      ? "border-[var(--color-coral)] border-2 bg-white"
+                      : "border-[var(--color-border)] bg-white hover:border-[var(--color-navy)]"
                   }`}
                 >
                   {plan.recommended && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2 py-1 rounded-full bg-[var(--color-gold)] text-white text-[9px] font-bold whitespace-nowrap shadow-md">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2 py-1 rounded-sm bg-[var(--color-coral)] text-[var(--color-navy)] text-[9px] font-bold whitespace-nowrap">
                       RECOMENDADO
                     </div>
                   )}
-                  <p className={`text-xs font-bold text-[var(--color-navy)] group-hover:text-[var(--color-gold)] transition-colors text-center ${plan.recommended ? "mt-4" : ""}`}>{plan.name}</p>
-                  <p className="text-base font-black text-[var(--color-gold)] mt-1.5">{plan.gb}</p>
+                  <p className={`text-xs font-bold text-[var(--color-navy)] transition-colors text-center ${plan.recommended ? "mt-4" : ""}`}>{plan.name}</p>
+                  <p className="display-number text-xl mt-1.5">{plan.gb}</p>
                   <p className="text-[9px] text-[var(--color-ink-2)] mt-0.5">GB en UE</p>
                   <p className="text-[10px] font-semibold text-[var(--color-navy)] mt-1.5 text-center">{plan.price}</p>
                 </motion.a>

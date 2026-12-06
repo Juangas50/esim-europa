@@ -18,44 +18,32 @@ export function HelpHero({
   imageAlt,
 }: HelpHeroProps) {
   return (
-    <div className="relative w-full min-h-[60vh] sm:min-h-[70vh] overflow-hidden">
-      {/* Background Image */}
-      <img
-        src={imageSrc}
-        alt={imageAlt}
-        className="absolute inset-0 w-full h-full object-cover"
-      />
-
-      {/* Gradient Overlay - Dark left to transparent right */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[rgba(27,47,78,0.5)] via-[rgba(27,47,78,0.3)] to-transparent z-10" />
-
-      {/* Content Overlay */}
-      <div className="relative z-20 px-6 sm:px-12 py-12 sm:py-20 h-full flex flex-col justify-center max-w-3xl">
-        {/* White Gradient Background Behind Text */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/70 to-transparent z-0" />
-
-        <div className="relative z-10">
+    <div className="w-full bg-[var(--color-cream)] border-b border-[var(--color-line)]">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 lg:min-h-[460px]">
+        <div className="px-6 sm:px-10 py-12 sm:py-16 flex flex-col justify-center order-2 lg:order-1">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <h1 className="text-4xl sm:text-6xl font-black text-[var(--color-navy)] leading-tight mb-4">
+            {subtitle && <p className="eyebrow mb-4">{subtitle}</p>}
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-[var(--color-navy)] leading-tight mb-5">
               {title}
             </h1>
-
-            {subtitle && (
-              <p className="text-xl sm:text-2xl text-[var(--color-gold)] font-semibold mb-4">
-                {subtitle}
-              </p>
-            )}
-
             {description && (
-              <p className="text-base text-[var(--color-ink-2)] leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-[var(--color-ink-2)] leading-relaxed max-w-xl">
                 {description}
               </p>
             )}
           </motion.div>
+        </div>
+        <div className="relative h-64 sm:h-80 lg:h-auto order-1 lg:order-2 overflow-hidden lg:my-8 lg:mr-6 lg:rounded-lg">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            className="absolute inset-0 w-full h-full object-cover object-[35%_center]"
+          />
         </div>
       </div>
     </div>

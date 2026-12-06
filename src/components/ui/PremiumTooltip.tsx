@@ -71,7 +71,7 @@ export default function PremiumTooltip({
       <button
         ref={triggerRef}
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center justify-center w-5 h-5 text-sm font-bold text-[var(--color-gold)] hover:text-[var(--color-navy)] transition-colors cursor-help"
+        className="inline-flex items-center justify-center w-5 h-5 text-sm font-bold text-[var(--color-coral)] hover:text-[var(--color-navy)] transition-colors cursor-help"
         aria-label="More information"
         aria-expanded={isOpen}
         type="button"
@@ -88,7 +88,7 @@ export default function PremiumTooltip({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="absolute z-50 left-1/2 -translate-x-1/2 w-[90vw] sm:w-[340px] md:w-[380px] p-6 rounded-[20px] bg-[var(--color-warm-white)] border border-[var(--color-border)] shadow-lg mb-2"
+            className="absolute z-50 left-1/2 -translate-x-1/2 w-[90vw] sm:w-[340px] md:w-[380px] p-6 rounded-[20px] bg-[var(--color-cream)] border border-[var(--color-border)] shadow-lg mb-2"
             style={{
               boxShadow: "0 8px 24px rgba(27, 47, 78, 0.08)",
               bottom: "100%",
@@ -96,7 +96,7 @@ export default function PremiumTooltip({
           >
             {/* Title */}
             <div className="mb-4">
-              <h3 className="text-sm font-black text-[var(--color-navy)]">
+              <h3 className="text-sm font-extrabold text-[var(--color-navy)]">
                 {title}
               </h3>
             </div>
@@ -114,7 +114,7 @@ export default function PremiumTooltip({
 
             {/* Footer */}
             {footer && (
-              <div className="mb-4 p-3 rounded-lg bg-[var(--color-warm-white)]/50 border border-[var(--color-border)]/50">
+              <div className="mb-4 p-3 rounded-lg bg-[var(--color-cream)]/50 border border-[var(--color-border)]/50">
                 <p className="text-xs text-[var(--color-ink-2)]">{footer}</p>
               </div>
             )}
@@ -123,7 +123,7 @@ export default function PremiumTooltip({
             {cta && cta.href && (
               <a
                 href={cta.href}
-                className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-gold)] hover:text-[var(--color-navy)] transition-colors group"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-coral)] hover:text-[var(--color-navy)] transition-colors group"
               >
                 {cta.label}
                 <span className="group-hover:translate-x-1 transition-transform">
@@ -135,7 +135,7 @@ export default function PremiumTooltip({
               <button
                 onClick={cta.onClick}
                 type="button"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-gold)] hover:text-[var(--color-navy)] transition-colors group cursor-pointer"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-coral)] hover:text-[var(--color-navy)] transition-colors group cursor-pointer"
               >
                 {cta.label}
                 <span className="group-hover:translate-x-1 transition-transform">

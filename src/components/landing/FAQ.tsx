@@ -35,22 +35,22 @@ function FAQItem({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.05, ease: EASE_OUT }}
-      className="group rounded-2xl border border-[var(--color-border)] bg-white hover:shadow-md transition-shadow duration-300"
+      className="group border-b border-[var(--color-border)]"
       id={itemKey ? `faq-${itemKey}` : undefined}
     >
       <button
         onClick={onToggle}
-        className="w-full flex items-start justify-between gap-4 p-6 text-left"
+        className="w-full flex items-start justify-between gap-4 py-5 text-left"
         aria-expanded={isOpen}
       >
-        <span className="font-bold text-[var(--color-navy)] text-base leading-snug group-hover:text-[var(--color-gold)] transition-colors duration-200">
+        <span className="font-bold text-[var(--color-navy)] text-base leading-snug">
           {question}
         </span>
         <div
-          className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center mt-0.5 transition-all duration-300 ${
+          className={`shrink-0 w-7 h-7 rounded-sm flex items-center justify-center mt-0.5 transition-colors duration-200 ${
             isOpen
-              ? "bg-[var(--color-gold)] text-[var(--color-navy)]"
-              : "border-2 border-[var(--color-border)] text-[var(--color-ink-2)]"
+              ? "bg-[var(--color-coral)] text-[var(--color-navy)]"
+              : "border border-[var(--color-border)] text-[var(--color-navy)]"
           }`}
         >
           {isOpen ? <Minus size={16} weight="bold" /> : <Plus size={16} weight="bold" />}
@@ -67,29 +67,29 @@ function FAQItem({
             transition={{ duration: 0.3, ease: EASE_OUT }}
             className="overflow-hidden"
           >
-            <div className="px-6 pb-6 border-t border-[var(--color-border)] space-y-4">
+            <div className="pb-6 space-y-4">
               {itemKey === "international_calls" ? (
                 <div className="space-y-4">
                   <p className="text-[var(--color-ink)] leading-relaxed">
                     Todas las tarifas de RUTA34 incluyen minutos internacionales para que puedas llamar a Latinoamérica sin sorpresas. La cantidad de minutos varía según el destino y el plan que elijas.
                   </p>
-                  <div className="bg-[var(--color-warm-white)] p-4 rounded-lg">
-                    <p className="text-xs font-semibold text-[var(--color-navy)] mb-3">📞 MINUTOS INTERNACIONALES INCLUIDOS POR DESTINO:</p>
+                  <div className="bg-white border border-[var(--color-border)] p-4 rounded-md">
+                    <p className="text-xs font-semibold text-[var(--color-navy)] mb-3">MINUTOS INTERNACIONALES INCLUIDOS POR DESTINO:</p>
                     <InternationalCallsTable />
                   </div>
                   <div className="space-y-2">
-                    <p className="text-xs font-semibold text-[var(--color-navy)]">📌 CÓMO FUNCIONAN LOS MINUTOS:</p>
-                    <ul className="space-y-1 text-xs text-[var(--color-ink)] leading-relaxed">
-                      <li>✅ Los minutos se usan solo para LLAMADAS (no WhatsApp, no videollamadas)</li>
-                      <li>✅ Se deducen del total cada vez que llamás</li>
-                      <li>✅ El costo es 0 — los minutos están 100% incluidos en tu plan</li>
-                      <li>✅ Cuando se terminan los minutos, no podés hacer más llamadas a esos destinos</li>
-                      <li>✅ También incluye minutos limitados a otros destinos internacionales</li>
+                    <p className="text-xs font-semibold text-[var(--color-navy)]">CÓMO FUNCIONAN LOS MINUTOS:</p>
+                    <ul className="space-y-1 text-xs text-[var(--color-ink)] leading-relaxed list-disc pl-4">
+                      <li>Los minutos se usan solo para LLAMADAS (no WhatsApp, no videollamadas)</li>
+                      <li>Se deducen del total cada vez que llamás</li>
+                      <li>El costo es 0 — los minutos están 100% incluidos en tu plan</li>
+                      <li>Cuando se terminan los minutos, no podés hacer más llamadas a esos destinos</li>
+                      <li>También incluye minutos limitados a otros destinos internacionales</li>
                     </ul>
                   </div>
-                  <div className="bg-[var(--color-gold)]/5 p-3 rounded-lg border border-[var(--color-gold)]/20">
+                  <div className="p-3 rounded-md border-l-4 border-[var(--color-coral)] bg-white">
                     <p className="text-xs text-[var(--color-ink)] leading-relaxed">
-                      💡 <strong>CONSEJO:</strong> Si llamás mucho, elige un plan superior para más minutos. Si casi no llamás, el Básico te alcanza de sobra.
+                      <strong>CONSEJO:</strong> Si llamás mucho, elige un plan superior para más minutos. Si casi no llamás, el Básico te alcanza de sobra.
                     </p>
                   </div>
                 </div>
@@ -138,7 +138,7 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="py-12 px-4 bg-[var(--color-warm-white)]">
+    <section id="faq" className="py-16 sm:py-20 px-4 sm:px-6 bg-[var(--color-cream)]">
       <div className="max-w-7xl mx-auto">
 
         <motion.div
@@ -146,9 +146,9 @@ export default function FAQ() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5, ease: EASE_OUT }}
-          className="mb-8"
+          className="mb-10"
         >
-          <h2 className="font-display text-4xl sm:text-5xl text-[var(--color-navy)] mb-6 leading-tight">
+          <h2 className="mb-5">
             {t("title")}
           </h2>
           <p className="text-lg text-[var(--color-ink-2)] max-w-2xl">
@@ -157,14 +157,14 @@ export default function FAQ() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--color-gold)] font-semibold hover:text-[var(--color-gold)] transition-colors"
+              className="text-[var(--color-navy)] font-bold underline decoration-[var(--color-coral)] decoration-2 underline-offset-4 hover:text-[var(--color-coral)] transition-colors"
             >
               Escribinos por WhatsApp →
             </a>
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-12 border-t-2 border-[var(--color-navy)] md:[&>div:nth-child(2)]:border-t-0">
           {FAQ_KEYS.map((key, i) => (
             <div key={key}>
               <FAQItem

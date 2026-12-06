@@ -1,138 +1,172 @@
 @import "tailwindcss";
 
+/* ───────────────────────────────────────────────────────────────────────────
+   RUTA34 · Identidad V2 (Brandbook V2 + Asset Pack oficial)
+   Navy construye confianza · Cream aporta humanidad · Coral activa la ruta.
+   Tipografía: Inter Display (producto) + PT Serif (solo acento editorial).
+   Geometría: "Structured, not SaaS" → radios contenidos, líneas en vez de
+   sombras, jerarquía por tipografía y espacio.
+   ─────────────────────────────────────────────────────────────────────────── */
+
 @theme {
   /* Fuentes */
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-prata);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-pt-serif), Georgia, serif;
 
-  /* RUTA34 Brand — Navy + Gold (Legacy reds only for error states) */
+  /* Paleta oficial V2 */
   --color-navy: #1B2F4E;
-  --color-navy-medium: #2D4A72;
-  --color-gold: #C9973A;
-  --color-gold-light: #E8C56A;
-
-  /* Legacy — Error states only */
-  --color-ruta-red: #E60000;
-  --color-ruta-red-hover: #CC0000;
-  --color-ruta-red-light: #FEE2E2;
-
-  /* Legacy — Backward compatibility (deprecated) */
-  --color-amanecer: #C9973A;
-  --color-amanecer-dark: #B8860B;
-  --color-amanecer-light: #FEF3C7;
-  --color-viaje: #1B2F4E;
-  --color-viaje-dark: #2D4A72;
-  --color-viaje-light: #E0EEFF;
-
-  /* Dark Mode */
-  --color-ruta-dark: #0F172A;
-  --color-ruta-dark-alt: #1E293B;
-
-  /* Neutros Premium — Warm tones (Design Review) */
-  --color-warm-white: #FFFCF7;
   --color-cream: #FAF7F2;
-  --color-surface: #FFFFFF;
-  --color-surface-2: #F5F5F5;
-  --color-bg: var(--color-warm-white);
-  --color-border: rgba(27, 47, 78, 0.06);
-  --color-border-subtle: rgba(27, 47, 78, 0.03);
-  --color-ink: #1B2F4E;
-  --color-ink-2: #555555;
-  --color-ink-3: #999999;
-  --color-ink-4: #CCCCCC;
+  --color-coral: #F26B4A;
+  --color-ink: #17202A;
+  --color-white: #FFFFFF;
+  --color-gold: #C9973A; /* opcional · recurso secundario, nunca acento principal */
 
-  /* Legacy (compatibility) */
-  --color-ruta-blue: #06B6D4;
-  --color-ruta-blue-soft: #A5F3FC;
-  --color-ruta-blue-pale: #ECFDF5;
+  /* Derivados de la paleta (mezclas, no colores nuevos) */
+  --color-coral-hover: color-mix(in srgb, #F26B4A 88%, #1B2F4E);
+  --color-navy-hover: color-mix(in srgb, #1B2F4E 88%, #FFFFFF);
+  --color-ink-2: color-mix(in srgb, #1B2F4E 72%, #FAF7F2);
+  --color-ink-3: color-mix(in srgb, #1B2F4E 48%, #FAF7F2);
+  --color-line: #D8D2C7; /* borde oficial de marcadores y tickets */
+  --color-line-strong: #1B2F4E;
+
+  /* Superficies */
+  --color-bg: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-surface-2: color-mix(in srgb, #FAF7F2 70%, #D8D2C7);
+  --color-border: #D8D2C7;
+  --color-border-subtle: color-mix(in srgb, #D8D2C7 50%, #FAF7F2);
+
+  /* Estados semánticos — el color de marca nunca sustituye a un estado */
+  --color-success: #1F8A4C;
+  --color-success-bg: #E8F5EC;
+  --color-error: #C62828;
+  --color-error-bg: #FDECEA;
+  --color-warning-bg: #FEF3C7;
+
+  /* Radios contenidos */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
+  --radius-4xl: 14px;
 }
 
-/* Custom easing curves — Emil Kowalski */
 :root {
   --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* Spacing Scale (4-point system) */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 12px;
-  --space-base: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
-  --space-3xl: 64px;
-
-  /* Border Radius Scale */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
-
-  /* Shadow Scale (4 levels with navy tint) */
-  --shadow-xs: 0 1px 2px 0 rgba(27, 47, 78, 0.04);
-  --shadow-sm: 0 4px 12px 0 rgba(27, 47, 78, 0.06);
-  --shadow-md: 0 12px 24px -2px rgba(27, 47, 78, 0.08);
-  --shadow-lg: 0 24px 48px -4px rgba(27, 47, 78, 0.10);
+  /* Sombras: casi inexistentes. Solo flotantes (menús, modales) las usan. */
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 0 0 rgba(27, 47, 78, 0.04);
+  --shadow-md: 0 6px 16px -8px rgba(27, 47, 78, 0.16);
+  --shadow-lg: 0 16px 40px -16px rgba(27, 47, 78, 0.28);
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Tipografía: Inter Display (opsz automático en tamaños grandes). */
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    color: var(--color-navy);
+    text-wrap: balance;
+  }
+
+  h1, h2 {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    line-height: 1.1;
+  }
+
+  h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  /* Foco visible: coral = interacción */
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-coral);
+    color: var(--color-navy);
+  }
 }
 
-body {
-  background-color: var(--color-warm-white);
-  color: var(--color-ink);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ── Utilidades de marca ─────────────────────────────────────────────────── */
+
+/* Label / eyebrow: 11–13px, mayúsculas, tracking amplio */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-coral);
 }
 
-/* Display Typography — Prata Serif Audaz */
-h1, h2 {
-  font-family: var(--font-display);
+/* Acento editorial (PT Serif): campañas, quotes, storytelling. Nunca precios,
+   navegación ni formularios. */
+.editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
   font-weight: 400;
-  letter-spacing: 0.01em;
-  text-shadow: 0 2px 8px rgba(27, 47, 78, 0.08);
 }
 
-h1 {
-  font-size: clamp(2.25rem, 5vw, 4rem);
-  line-height: 1.1;
-  font-weight: 400;
-  font-style: normal;
+/* Los números son material gráfico */
+.display-number {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-navy);
 }
 
-h2 {
-  font-size: clamp(1.875rem, 4vw, 3rem);
-  line-height: 1.15;
+/* Etiqueta de ruta / ticket (EZE → 34 → MAD) */
+.route-label {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-h3, h4 {
-  font-family: var(--font-sans);
-  font-weight: 900;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
+/* Línea de ruta funcional: origen ● ──── ● destino */
+.route-line {
+  height: 2px;
+  background: var(--color-navy);
 }
 
-p {
-  line-height: 1.6;
-}
-
-/* Gradientes Reutilizables */
-.gradient-amanecer {
-  background: linear-gradient(135deg, #C9973A 0%, #E8C56A 100%);
-}
-
-.gradient-viaje {
-  background: linear-gradient(135deg, #1B2F4E 0%, #2D4A72 100%);
-}
-
-.gradient-hero {
-  background: linear-gradient(180deg, #1B2F4E 0%, #2D4A72 100%);
-}
-
-/* Animación de líneas de rutas (stroke-dasharray) */
+/* La línea de ruta se dibuja una vez y rápido */
 @keyframes draw-path {
   from {
     stroke-dashoffset: 1000;
@@ -143,11 +177,11 @@ p {
 }
 
 .animate-draw-path {
-  animation: draw-path 2s ease-in-out forwards;
+  animation: draw-path 0.9s var(--ease-out-expo) forwards;
   stroke-dasharray: 1000;
 }
 
-/* Shadow System (4-level, navy-tinted) */
+/* Sistema de sombras (reducido) */
 .shadow-xs {
   box-shadow: var(--shadow-xs);
 }
@@ -160,24 +194,17 @@ p {
   box-shadow: var(--shadow-md);
 }
 
-.shadow-lg {
-  box-shadow: var(--shadow-lg);
-}
-
-/* Backward compatibility */
-.shadow-premium {
-  box-shadow: var(--shadow-lg);
-}
-
-.shadow-premium-teal {
+.shadow-lg,
+.shadow-xl,
+.shadow-2xl {
   box-shadow: var(--shadow-lg);
 }
 
 /* Scrollbar sutil */
-::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(27, 47, 78, 0.12);
+  background: rgba(27, 47, 78, 0.18);
   border-radius: 3px;
 }
 
@@ -187,5 +214,6 @@ p {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

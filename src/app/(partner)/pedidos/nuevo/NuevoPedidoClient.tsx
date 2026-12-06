@@ -27,8 +27,8 @@ const maxActivation = () => { const d = new Date(); d.setFullYear(d.getFullYear(
 const maxDob = () => { const d = new Date(); d.setFullYear(d.getFullYear() - 18); return d.toISOString().slice(0, 10) }
 const blank = (): FormState => ({ nombre: '', apellido: '', pasaporte: '', nac: 'Argentina', dob: '', email: '', when: 'now', fecha: '' })
 
-const C = { navy: '#1B2F4E', navy2: '#2D4A72', gold: '#C9973A', cream: '#F6F2EA', line: '#E2DACB', line2: '#CFC5B2', muted: '#566377', ok: '#046C4E', bad: '#B42318' }
-const FONT_DISPLAY = 'DM Serif Display, DM Serif, serif'
+const C = { navy: '#1B2F4E', navy2: '#364863', gold: '#F26B4A', cream: '#F0ECE5', line: '#D8D2C7', line2: '#D8D2C7', muted: '#59677C', ok: '#1F8A4C', bad: '#C62828' }
+const FONT_DISPLAY = "var(--font-sans)"
 
 export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingModel, initialBalance, threshold, recent }: Props) {
   const router = useRouter()
@@ -125,7 +125,7 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
 
   const fieldErr = (k: string) => (touched[k] ? errorsNow[k] ?? '' : '')
   const inputStyle = (k: string): React.CSSProperties => ({
-    width: '100%', minHeight: 48, padding: '10px 12px', borderRadius: 10, background: '#fff', color: '#1B2433',
+    width: '100%', minHeight: 48, padding: '10px 12px', borderRadius: 10, background: '#fff', color: '#17202A',
     border: `1.5px solid ${fieldErr(k) ? C.bad : C.line2}`, fontSize: 15,
   })
   const field = ({ id, label, type = 'text', full, ac, inputMode, max, refEl }: { id: keyof FormState; label: string; type?: string; full?: boolean; ac?: string; inputMode?: 'email'; max?: string; refEl?: React.Ref<HTMLInputElement> }) => (
@@ -145,9 +145,9 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
   const showMissing = missing.length > 0 ? `Falta: ${missing.map(k => LABEL[k]).join(', ')}.` : ''
 
   return (
-    <div className="max-w-[1240px] mx-auto flex flex-col gap-5 pb-28 lg:pb-6" style={{ fontFamily: "'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif", color: '#1B2433' }}>
+    <div className="max-w-[1240px] mx-auto flex flex-col gap-5 pb-28 lg:pb-6" style={{ fontFamily: "var(--font-sans)", color: '#17202A' }}>
       <div>
-        <h1 className="m-0" style={{ fontFamily: FONT_DISPLAY, fontWeight: 400, color: C.navy, fontSize: 32, lineHeight: 1.15, letterSpacing: 0, textShadow: 'none' }}>Vender eSIM</h1>
+        <h1 className="m-0" style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, color: C.navy, fontSize: 32, lineHeight: 1.15, letterSpacing: 0, textShadow: 'none' }}>Vender eSIM</h1>
         <p className="m-0 mt-1 text-sm" style={{ color: C.muted }}>
           {prepaid ? <>Saldo disponible: <b className="tabular-nums">{usd(balance)}</b>. Se descuenta al crear el pedido.</> : 'Elige el plan, completa los datos del cliente y vende.'}
         </p>
@@ -187,7 +187,7 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
                           <label key={t.id} className="relative block cursor-pointer" style={{ opacity: ok ? 1 : 0.65 }}>
                             <input type="radio" name="plan" value={t.id} checked={checked} onChange={() => pickTariff(t)} className="peer absolute inset-0 w-full h-full opacity-0 cursor-pointer m-0" />
                             <div className="grid gap-x-3 gap-y-1 items-center rounded-xl px-3.5 py-3 min-h-[56px] grid-cols-3 sm:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(64px,0.6fr))] peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2"
-                              style={{ border: `1.5px solid ${checked ? C.gold : C.line}`, background: checked ? 'rgba(201,151,58,0.08)' : '#fff', boxShadow: checked ? '0 0 0 3px rgba(201,151,58,0.25)' : 'none', outlineColor: C.navy2 }}>
+                              style={{ border: `1.5px solid ${checked ? C.gold : C.line}`, background: checked ? 'rgba(242,107,74,0.08)' : '#fff', boxShadow: checked ? '0 0 0 3px rgba(242,107,74,0.25)' : 'none', outlineColor: C.navy2 }}>
                               <div className="col-span-3 sm:col-span-1 min-w-0">
                                 <strong className="block text-[15px]">{t.name}</strong>
                                 <span className="text-[13px]" style={{ color: C.muted }}>{t.data_gb} GB{t.validity_days ? ` · ${t.validity_days} días` : ''}</span>
@@ -262,9 +262,9 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
                   {prepaid ? `Se descontaron ${usd(lastSale.cost)}. ` : ''}Puedes cancelarla mientras esté pendiente.
                 </div>
               )}
-              {error && <div role="alert" className="rounded-xl p-3 mb-3 text-sm" style={{ background: '#FDE9E7', color: C.bad }}>{error}</div>}
+              {error && <div role="alert" className="rounded-xl p-3 mb-3 text-sm" style={{ background: '#FDECEA', color: C.bad }}>{error}</div>}
               <div className="flex justify-between text-[13px] font-bold"><span>Datos completos</span><span className="tabular-nums">{done} de {totalFields}</span></div>
-              <div className="h-1.5 rounded-full my-1 mb-3 overflow-hidden" style={{ background: '#F1ECE2' }} aria-hidden>
+              <div className="h-1.5 rounded-full my-1 mb-3 overflow-hidden" style={{ background: '#F0ECE5' }} aria-hidden>
                 <div className="h-full transition-[width] duration-200" style={{ width: `${Math.round(done / totalFields * 100)}%`, background: C.gold }} />
               </div>
               {tariff && (
@@ -272,14 +272,14 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
                   <div className="flex justify-between py-1.5"><span style={{ color: C.muted }}>{tariff.name}</span><b>{tariff.data_gb} GB</b></div>
                   <div className="flex justify-between py-1.5"><span style={{ color: C.muted }}>Tu PVP al cliente</span><b>{usd(pvp)}</b></div>
                   <div className="flex justify-between py-1.5"><span style={{ color: C.muted }}>Tu margen</span><b style={{ color: C.ok }}>{usd(pvp - cost)}</b></div>
-                  <div className="rounded-xl px-3.5 py-2 my-3" style={{ background: '#F1ECE2' }}>
+                  <div className="rounded-xl px-3.5 py-2 my-3" style={{ background: '#F0ECE5' }}>
                     {prepaid ? (
                       <>
                         <div className="flex justify-between py-1"><span style={{ color: C.muted }}>Saldo actual</span><b>{usd(balance)}</b></div>
                         <div className="flex justify-between py-1"><span style={{ color: C.muted }}>Se descuenta</span><b>{usd(-cost)}</b></div>
                         <div className="flex justify-between items-baseline pt-2 mt-1 font-extrabold" style={{ borderTop: `1px solid ${C.line2}` }}>
                           <span>Saldo después</span>
-                          <b className="text-2xl" style={{ fontFamily: FONT_DISPLAY, fontWeight: 400, color: balance - cost < 0 ? C.bad : undefined }}>{usd(balance - cost)}</b>
+                          <b className="text-2xl" style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, color: balance - cost < 0 ? C.bad : undefined }}>{usd(balance - cost)}</b>
                         </div>
                       </>
                     ) : (
@@ -294,7 +294,7 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
               {!affordable && <p role="alert" className="text-[13px] font-bold m-0 mb-2" style={{ color: C.bad }}>Saldo insuficiente para este plan. Elige uno más barato o recarga tu wallet.</p>}
               {showMissing && <p className="text-[13px] m-0 mb-3" style={{ color: C.muted }}>{showMissing}</p>}
               <button type="button" onClick={sell} disabled={!ready} className="hidden lg:flex w-full min-h-[56px] rounded-xl font-extrabold text-[17px] items-center justify-center gap-2 transition disabled:cursor-not-allowed"
-                style={{ background: ready ? C.gold : '#F1ECE2', color: ready ? C.navy : '#7A8699', border: 0 }}>
+                style={{ background: ready ? C.gold : '#F0ECE5', color: ready ? C.navy : '#8F97A3', border: 0 }}>
                 {busy ? 'Vendiendo…' : `Vender eSIM · ${usd(cost)}`}
               </button>
               <p className="hidden lg:block text-xs text-center mt-2 mb-0" style={{ color: C.muted }}>Enter en cualquier campo también vende cuando todo está completo.</p>
@@ -306,9 +306,9 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
       {/* Barra fija en móvil */}
       {available.length > 0 && (
         <div className="lg:hidden fixed left-0 right-0 bottom-0 z-40 flex items-center gap-3 bg-white px-4 pt-2.5" style={{ borderTop: `1px solid ${C.line2}`, paddingBottom: 'calc(10px + env(safe-area-inset-bottom, 0px))' }}>
-          <div className="text-xs leading-tight" style={{ color: C.muted }}>{prepaid ? 'Se descuenta' : 'Tu precio'}<b className="block text-2xl font-normal" style={{ fontFamily: FONT_DISPLAY, color: '#1B2433' }}>{usd(cost)}</b></div>
+          <div className="text-xs leading-tight" style={{ color: C.muted }}>{prepaid ? 'Se descuenta' : 'Tu precio'}<b className="block text-2xl font-normal" style={{ fontFamily: FONT_DISPLAY, color: '#17202A' }}>{usd(cost)}</b></div>
           <button type="button" onClick={sell} disabled={!ready} className="flex-1 min-h-[52px] rounded-xl font-extrabold text-base disabled:cursor-not-allowed"
-            style={{ background: ready ? C.gold : '#F1ECE2', color: ready ? C.navy : '#7A8699', border: 0 }}>{busy ? 'Vendiendo…' : 'Vender eSIM'}</button>
+            style={{ background: ready ? C.gold : '#F0ECE5', color: ready ? C.navy : '#8F97A3', border: 0 }}>{busy ? 'Vendiendo…' : 'Vender eSIM'}</button>
         </div>
       )}
 
@@ -316,13 +316,13 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
       {recent.length > 0 && (
         <section>
           <div className="flex items-baseline gap-3 mb-2">
-            <h2 className="m-0" style={{ fontFamily: FONT_DISPLAY, fontWeight: 400, fontSize: 20, lineHeight: 1.2, letterSpacing: 0, textShadow: 'none' }}>Últimas ventas</h2>
+            <h2 className="m-0" style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: 20, lineHeight: 1.2, letterSpacing: 0, textShadow: 'none' }}>Últimas ventas</h2>
             <p className="m-0 text-[13px]" style={{ color: C.muted }}>Puedes cancelar mientras el pedido esté pendiente.</p>
           </div>
           <div className="overflow-x-auto bg-white rounded-2xl" style={{ border: `1px solid ${C.line}` }}>
             <table className="w-full border-collapse" style={{ minWidth: 760 }}>
               <thead>
-                <tr style={{ background: '#F1ECE2' }}>
+                <tr style={{ background: '#F0ECE5' }}>
                   {['Pedido', 'Cliente', 'Plan', 'Tu precio', 'Tu PVP', 'Estado', 'Acción'].map((h, i) => (
                     <th key={h} className={`px-3 py-2.5 text-xs uppercase tracking-wide font-bold ${i === 3 || i === 4 ? 'text-right' : 'text-left'}`} style={{ color: C.muted }}>{h}</th>
                   ))}
@@ -358,8 +358,8 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" style={{ background: 'rgba(6,12,24,0.6)' }} onClick={e => { if (e.target === e.currentTarget) setNoFunds(null) }}
           onKeyDown={e => { if (e.key === 'Escape') setNoFunds(null) }}>
           <div role="dialog" aria-modal="true" aria-labelledby="nf-title" className="bg-white rounded-2xl p-6 w-full max-w-[460px] flex flex-col gap-4 shadow-2xl">
-            <h3 id="nf-title" className="m-0" style={{ fontFamily: FONT_DISPLAY, fontWeight: 400, color: C.navy, fontSize: 24, lineHeight: 1.2, letterSpacing: 0 }}>Saldo insuficiente</h3>
-            <div className="rounded-xl p-3 text-sm" style={{ background: '#FDE9E7', color: C.bad }}>
+            <h3 id="nf-title" className="m-0" style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, color: C.navy, fontSize: 24, lineHeight: 1.2, letterSpacing: 0 }}>Saldo insuficiente</h3>
+            <div className="rounded-xl p-3 text-sm" style={{ background: '#FDECEA', color: C.bad }}>
               <b className="block">No puedes iniciar esta venta</b>
               El {noFunds.name} cuesta {usd(noFunds.cost)} y tu saldo es {usd(balance)}. Faltan {usd(Math.max(noFunds.cost - balance, 0))}.
             </div>

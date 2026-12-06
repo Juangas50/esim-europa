@@ -33,7 +33,7 @@ ${premiumHeader()}
 <tr><td><div class="section" style="text-align:center;"><p class="eyebrow">Pedido recibido</p><p style="font-size:28px;font-weight:900;color:#1B2F4E;margin:0 0 12px;">${data.orderRef}</p><p class="p">Hola <strong style="color:#1B2F4E;">${data.sellerName}</strong>, tu pedido fue registrado correctamente.</p></div></td></tr>
 <tr><td><div class="divider"></div></td></tr>
 <tr><td><div class="section"><h2 class="h2">Detalle del pedido</h2>
-${row('Referencia', `<span style="font-family:monospace;color:#C9973A;">${data.orderRef}</span>`)}
+${row('Referencia', `<span style="font-family:monospace;color:#F26B4A;">${data.orderRef}</span>`)}
 ${row('Cliente', `${data.customerName} ${data.customerLastname}`)}
 ${row('Tarifa', data.tariffName)}
 ${row('Tipo', data.type === 'prepago' ? 'eSIM Prepago' : 'eSIM DataOnly')}
@@ -96,7 +96,7 @@ ${premiumHeader()}
 <tr><td><div class="section"><h2 class="h2">Tu plan</h2>
 ${row('Plan', data.tariffName)}
 ${row('Tipo', isLocal ? '28 días desde activación' : 'DataOnly • 60 días')}
-${row('Recibirás tu QR', `<span style="color:#C9973A;font-weight:800;">${data.activationDate}</span>`)}
+${row('Recibirás tu QR', `<span style="color:#F26B4A;font-weight:800;">${data.activationDate}</span>`)}
 </div></td></tr>
 <tr><td><div class="divider"></div></td></tr>
 <tr><td><div class="section"><h2 class="h2">Cronograma</h2>
@@ -146,7 +146,7 @@ ${data.scheduledToday.length > 0 ? `
 ${data.scheduledToday.map(o => orderListItem(
   `${o.customer_name} ${o.customer_lastname}`,
   `${o.order_ref} · ${o.tariffs?.name || ''} · ${o.customer_email}`,
-  badge('Hoy', '#C9973A'),
+  badge('Hoy', '#F26B4A'),
 )).join('')}
 </div></td></tr>` : ''}
 <tr><td><div class="divider"></div></td></tr>
@@ -187,7 +187,7 @@ ${premiumHeader()}
 <tr><td><div class="divider"></div></td></tr>
 <tr><td><div class="section"><h2 class="h2">Tu plan</h2>
 ${row('Plan', `${data.planName} · ${data.planGB} GB · ${data.planDays} días`)}
-${row('Total', `<span style="color:#C9973A;font-size:18px;">USD ${data.amountUSD.toFixed(2)}</span>`)}
+${row('Total', `<span style="color:#F26B4A;font-size:18px;">USD ${data.amountUSD.toFixed(2)}</span>`)}
 ${row('Referencia de pedido', `<span style="font-family:monospace;">${data.orderRef}</span>`)}
 </div></td></tr>
 <tr><td><div class="divider"></div></td></tr>
@@ -233,12 +233,12 @@ ${premiumHeader()}
 <tr><td><div class="section" style="text-align:center;">${badge('⚡ Nuevo pedido — tramitar', '#DC2626')}<p style="font-size:22px;font-weight:900;color:#1B2F4E;margin:14px 0 4px;">${data.customerName} ${data.customerLastname}</p><p class="muted">Recibido ahora · Canal web</p></div></td></tr>
 <tr><td><div class="divider"></div></td></tr>
 <tr><td><div class="section">
-${row('Referencia', `<span style="font-family:monospace;color:#C9973A;">${data.orderRef}</span>`)}
+${row('Referencia', `<span style="font-family:monospace;color:#F26B4A;">${data.orderRef}</span>`)}
 ${row('Email', `<a href="mailto:${data.customerEmail}" style="color:#1B2F4E;">${data.customerEmail}</a>`)}
 ${row('País', data.customerCountry)}
 ${row('Plan', `${data.planName} · ${data.planGB} GB`)}
 ${row('Importe', `<strong style="color:#16A34A;">USD ${data.amountUSD.toFixed(2)}</strong>`)}
-${row('Activación', isScheduled ? `<strong style="color:#C9973A;">Programada para el ${data.activationDate}</strong>` : 'Inmediata')}
+${row('Activación', isScheduled ? `<strong style="color:#F26B4A;">Programada para el ${data.activationDate}</strong>` : 'Inmediata')}
 </div></td></tr>
 ${isScheduled ? noticeBlock('📆', 'No es urgente.', 'Este pedido es de activación programada — no hace falta entregar el QR hoy, el cliente recibirá el recordatorio automático 24h antes de la fecha elegida.') : ''}
 <tr><td><div class="section" style="text-align:center;"><a class="button" href="${data.portalUrl}">Tramitar en el portal →</a></div></td></tr>
@@ -249,21 +249,21 @@ ${premiumFooter()}`,
 function step(n: number, text: string) {
   return `
   <div style="display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;">
-    <span style="flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#C9973A;color:#1B2F4E;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;">${n}</span>
-    <span style="font-size:14px;color:#555555;line-height:1.6;">${text}</span>
+    <span style="flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#F26B4A;color:#1B2F4E;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;">${n}</span>
+    <span style="font-size:14px;color:#59677C;line-height:1.6;">${text}</span>
   </div>`
 }
 
 function row(label: string, value: string) {
   return `
   <div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:10px;font-size:13px;">
-    <span style="color:#8A8A8A;">${label}</span>
+    <span style="color:#59677C;">${label}</span>
     <span style="font-weight:700;text-align:right;color:#1B2F4E;">${value}</span>
   </div>`
 }
 
 function noticeBlock(emoji: string, title: string, text: string) {
-  return `<tr><td><div class="section"><div style="background:rgba(201,151,58,0.06);border:1px solid rgba(201,151,58,0.2);border-radius:12px;padding:20px;font-size:14px;color:#555555;line-height:1.7;">${emoji} <strong style="color:#1B2F4E;display:block;margin-bottom:6px;">${title}</strong>${text}</div></div></td></tr>`
+  return `<tr><td><div class="section"><div style="background:rgba(201,151,58,0.06);border:1px solid rgba(201,151,58,0.2);border-radius:12px;padding:20px;font-size:14px;color:#59677C;line-height:1.7;">${emoji} <strong style="color:#1B2F4E;display:block;margin-bottom:6px;">${title}</strong>${text}</div></div></td></tr>`
 }
 
 function badge(text: string, color: string) {
@@ -271,13 +271,13 @@ function badge(text: string, color: string) {
 }
 
 function orderListItem(title: string, subtitle: string, badgeHtml: string) {
-  return `<div style="background:#FFFFFF;border:1px solid #E9E2D8;border-radius:12px;padding:14px 18px;margin-bottom:8px;"><table role="presentation" width="100%"><tr><td><div style="font-weight:700;font-size:13px;color:#1B2F4E;">${title}</div><div style="color:#8A8A8A;font-size:12px;margin-top:3px;">${subtitle}</div></td><td align="right" style="white-space:nowrap;">${badgeHtml}</td></tr></table></div>`
+  return `<div style="background:#FFFFFF;border:1px solid #D8D2C7;border-radius:12px;padding:14px 18px;margin-bottom:8px;"><table role="presentation" width="100%"><tr><td><div style="font-weight:700;font-size:13px;color:#1B2F4E;">${title}</div><div style="color:#59677C;font-size:12px;margin-top:3px;">${subtitle}</div></td><td align="right" style="white-space:nowrap;">${badgeHtml}</td></tr></table></div>`
 }
 
-// ── PREMIUM EMAIL HELPERS (for warm-white, Georgia serif, gold buttons) ────────
+// ── PREMIUM EMAIL HELPERS (for cream, Inter, coral buttons) ────────
 
 function premiumEmailStyles() {
-  return `<style>body{margin:0;padding:0;background:#FAF7F2;color:#1B2F4E;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;}table{border-collapse:collapse;}img{border:0;outline:none;text-decoration:none;display:block;}.container{width:100%;max-width:680px;margin:0 auto;}.card{background:#FFFFFF;border:1px solid #E9E2D8;border-radius:28px;overflow:hidden;}.section{padding:32px;}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C9973A;font-weight:700;}.h1{font-family:Georgia,'Times New Roman',serif;font-size:40px;line-height:1.08;font-weight:400;color:#1B2F4E;margin:10px 0 14px;}.h2{font-size:22px;line-height:1.25;font-weight:800;color:#1B2F4E;margin:0 0 12px;}.p{font-size:16px;line-height:1.65;color:#555555;margin:0;}.muted{color:#8A8A8A;font-size:14px;line-height:1.5;}.button{display:inline-block;background:#C9973A;color:#1B2F4E;text-decoration:none;padding:15px 22px;border-radius:14px;font-weight:800;font-size:15px;}.button-secondary{display:inline-block;background:#FFFFFF;color:#1B2F4E;text-decoration:none;padding:14px 20px;border-radius:14px;border:1px solid #E9E2D8;font-weight:700;font-size:15px;}.divider{height:1px;background:#E9E2D8;line-height:1px;font-size:1px;}.summary-row td{padding:8px 0;font-size:15px;}.summary-label{color:#8A8A8A;}.summary-value{color:#1B2F4E;font-weight:800;text-align:right;}@media only screen and (max-width:600px){.section{padding:24px!important;}.h1{font-size:32px!important;}.h2{font-size:20px!important;}.button,.button-secondary{display:block!important;text-align:center!important;}}</style>`
+  return `<style>body{margin:0;padding:0;background:#FAF7F2;color:#1B2F4E;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;}table{border-collapse:collapse;}img{border:0;outline:none;text-decoration:none;display:block;}.container{width:100%;max-width:680px;margin:0 auto;}.card{background:#FFFFFF;border:1px solid #D8D2C7;border-radius:12px;overflow:hidden;}.section{padding:32px;}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F26B4A;font-weight:700;}.h1{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:-.02em;font-size:40px;line-height:1.08;font-weight:800;color:#1B2F4E;margin:10px 0 14px;}.h2{font-size:22px;line-height:1.25;font-weight:800;color:#1B2F4E;margin:0 0 12px;}.p{font-size:16px;line-height:1.65;color:#59677C;margin:0;}.muted{color:#59677C;font-size:14px;line-height:1.5;}.button{display:inline-block;background:#F26B4A;color:#1B2F4E;text-decoration:none;padding:15px 22px;border-radius:8px;font-weight:800;font-size:15px;}.button-secondary{display:inline-block;background:#FFFFFF;color:#1B2F4E;text-decoration:none;padding:14px 20px;border-radius:8px;border:1px solid #D8D2C7;font-weight:700;font-size:15px;}.divider{height:1px;background:#D8D2C7;line-height:1px;font-size:1px;}.summary-row td{padding:8px 0;font-size:15px;}.summary-label{color:#59677C;}.summary-value{color:#1B2F4E;font-weight:800;text-align:right;}@media only screen and (max-width:600px){.section{padding:24px!important;}.h1{font-size:32px!important;}.h2{font-size:20px!important;}.button,.button-secondary{display:block!important;text-align:center!important;}}</style>`
 }
 
 function premiumHeader() {
@@ -289,14 +289,14 @@ function premiumFooter() {
 }
 
 function qrBlock(qrUrl: string, confirmationCode: string, activationString: string) {
-  return `<tr><td><div class="divider"></div></td></tr><tr><td><div class="section" style="text-align:center;"><div style="display:inline-block;background:#FFFFFF;border:1px solid #E9E2D8;border-radius:24px;padding:18px;"><img src="${qrUrl}" alt="QR de instalación eSIM" width="220" height="220" style="width:220px;height:220px;margin:0 auto;border-radius:8px;" /></div><div style="height:18px;"></div><p class="muted">Código: <strong style="color:#1B2F4E;">${confirmationCode}</strong></p><div style="height:8px;"></div><p class="muted" style="font-family:monospace;word-break:break-all;">${activationString}</p></div></td></tr>`
+  return `<tr><td><div class="divider"></div></td></tr><tr><td><div class="section" style="text-align:center;"><div style="display:inline-block;background:#FFFFFF;border:1px solid #D8D2C7;border-radius:24px;padding:18px;"><img src="${qrUrl}" alt="QR de instalación eSIM" width="220" height="220" style="width:220px;height:220px;margin:0 auto;border-radius:8px;" /></div><div style="height:18px;"></div><p class="muted">Código: <strong style="color:#1B2F4E;">${confirmationCode}</strong></p><div style="height:8px;"></div><p class="muted" style="font-family:monospace;word-break:break-all;">${activationString}</p></div></td></tr>`
 }
 
 function orderSummaryBlock(planName: string, planGB: number, planEUGB: number | undefined, planDays: number, amountUSD: number) {
   const dataRow = planEUGB && planEUGB > 0
     ? `<tr class="summary-row"><td class="summary-label">🇪🇸 Datos España</td><td class="summary-value">${planGB} GB</td></tr><tr class="summary-row"><td class="summary-label">🇪🇺 Datos UE Roaming</td><td class="summary-value">${planEUGB} GB</td></tr>`
     : `<tr class="summary-row"><td class="summary-label">📍 Datos</td><td class="summary-value">${planGB} GB</td></tr>`
-  return `<tr><td><div class="divider"></div></td></tr><tr><td><div class="section"><h2 class="h2">Resumen de tu compra</h2><table role="presentation" width="100%"><tr class="summary-row"><td class="summary-label">Plan</td><td class="summary-value">${planName}</td></tr>${dataRow}<tr class="summary-row"><td class="summary-label">Duración</td><td class="summary-value">${planDays} días</td></tr><tr><td colspan="2"><div class="divider" style="margin:10px 0;"></div></td></tr><tr class="summary-row"><td class="summary-label">Total</td><td class="summary-value" style="font-size:22px;color:#C9973A;">USD ${amountUSD.toFixed(2)}</td></tr></table></div></td></tr>`
+  return `<tr><td><div class="divider"></div></td></tr><tr><td><div class="section"><h2 class="h2">Resumen de tu compra</h2><table role="presentation" width="100%"><tr class="summary-row"><td class="summary-label">Plan</td><td class="summary-value">${planName}</td></tr>${dataRow}<tr class="summary-row"><td class="summary-label">Duración</td><td class="summary-value">${planDays} días</td></tr><tr><td colspan="2"><div class="divider" style="margin:10px 0;"></div></td></tr><tr class="summary-row"><td class="summary-label">Total</td><td class="summary-value" style="font-size:22px;color:#F26B4A;">USD ${amountUSD.toFixed(2)}</td></tr></table></div></td></tr>`
 }
 
 function supportBlock() {
@@ -447,7 +447,7 @@ ${premiumHeader()}
 <tr><td><div class="divider"></div></td></tr>
 <tr><td><div class="section">
 ${row('Referencia', `<span style="font-family:monospace;">${data.orderRef}</span>`)}
-${row('Recibirás tu QR', `<span style="color:#C9973A;font-weight:800;">${data.newActivationDate}</span>`)}
+${row('Recibirás tu QR', `<span style="color:#F26B4A;font-weight:800;">${data.newActivationDate}</span>`)}
 </div></td></tr>
 ${supportBlock()}
 ${premiumFooter()}`
@@ -484,18 +484,18 @@ export function emailNuevoAdmin(data: {
     </div>
 
     <!-- Body -->
-    <div style="background:#FFFFFF;border-radius:0 0 16px 16px;padding:32px;border:1px solid #E9E2D8;border-top:none;">
+    <div style="background:#FFFFFF;border-radius:0 0 16px 16px;padding:32px;border:1px solid #D8D2C7;border-top:none;">
 
       <h1 style="font-size:22px;font-weight:900;color:#1B2F4E;margin:0 0 8px;line-height:1.2;">
         ¡Bienvenido, ${data.adminName}!
       </h1>
-      <p style="color:#555555;font-size:15px;line-height:1.6;margin:0 0 24px;">
+      <p style="color:#59677C;font-size:15px;line-height:1.6;margin:0 0 24px;">
         Tu cuenta de administrador en el portal RUTA34 Telecom está lista. Usa las credenciales abajo para acceder por primera vez.
       </p>
 
       <!-- Credenciales -->
-      <div style="background:#FAF7F2;border-radius:12px;padding:20px;margin-bottom:24px;border-left:4px solid #C9973A;">
-        <p style="margin:0 0 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#8A8A8A;">
+      <div style="background:#FAF7F2;border-radius:12px;padding:20px;margin-bottom:24px;border-left:4px solid #F26B4A;">
+        <p style="margin:0 0 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#59677C;">
           Credenciales de acceso
         </p>
         <div style="margin-bottom:12px;">
@@ -514,7 +514,7 @@ export function emailNuevoAdmin(data: {
 
       <!-- Botón de acceso -->
       <div style="text-align:center;margin-bottom:24px;">
-        <a href="${data.loginUrl}" style="display:inline-block;background:#C9973A;color:#1B2F4E;padding:14px 32px;border-radius:10px;text-decoration:none;font-weight:800;font-size:15px;">
+        <a href="${data.loginUrl}" style="display:inline-block;background:#F26B4A;color:#1B2F4E;padding:14px 32px;border-radius:10px;text-decoration:none;font-weight:800;font-size:15px;">
           Acceder al portal →
         </a>
       </div>
@@ -528,7 +528,7 @@ export function emailNuevoAdmin(data: {
 
       <!-- Pasos -->
       <h2 style="font-size:15px;font-weight:700;color:#1B2F4E;margin:0 0 12px;">Qué hacer ahora:</h2>
-      <ol style="margin:0 0 24px;padding-left:20px;color:#555555;font-size:14px;line-height:1.8;">
+      <ol style="margin:0 0 24px;padding-left:20px;color:#59677C;font-size:14px;line-height:1.8;">
         <li>Haz clic en "Acceder al portal" arriba</li>
         <li>Inicia sesión con tu email y la contraseña temporal</li>
         <li>En el siguiente paso, se te pedirá que <strong>establezca una nueva contraseña personal</strong></li>
@@ -545,9 +545,9 @@ export function emailNuevoAdmin(data: {
 
     </div>
 
-    <p style="text-align:center;color:#8A8A8A;font-size:12px;margin:16px 0 0;">
+    <p style="text-align:center;color:#59677C;font-size:12px;margin:16px 0 0;">
       RUTA34 Telecom · Portal de Administración<br />
-      <a href="https://esimruta34.com" style="color:#8A8A8A;">esimruta34.com</a>
+      <a href="https://esimruta34.com" style="color:#59677C;">esimruta34.com</a>
     </p>
   </div>
 </body>

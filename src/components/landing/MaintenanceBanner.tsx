@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import Logo from "@/components/ui/Logo";
+import Glyph from "@/components/ui/Glyph";
 
 export default function MaintenanceBanner() {
   const isMaintenanceMode = process.env.NEXT_PUBLIC_MAINTENANCE_MODE === "true";
@@ -18,33 +20,31 @@ export default function MaintenanceBanner() {
   if (!isMaintenanceMode) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50">
       <div className="max-w-md text-center">
         {/* Card */}
         <div className="bg-white rounded-2xl shadow-2xl p-12">
           {/* Logo */}
           <div className="mb-6">
-            <div className="w-16 h-16 mx-auto rounded-lg bg-[#C9973A] flex items-center justify-center">
-              <span className="text-white text-2xl font-black">34</span>
-            </div>
+            <Logo variant="symbol" className="h-16 mx-auto" />
           </div>
 
           {/* Heading */}
-          <h1 className="text-3xl font-black text-[#1B2F4E] mb-3">
+          <h1 className="text-3xl font-extrabold text-[#1B2F4E] mb-3">
             ¡Muy pronto!
           </h1>
 
           {/* Description */}
-          <p className="text-[#555555] leading-relaxed mb-8">
+          <p className="text-[var(--color-ink-2)] leading-relaxed mb-8">
             Estamos preparando todo para que compres tu eSIM de forma segura. Volvemos este fin de semana.
           </p>
 
           {/* Emoji */}
-          <div className="text-5xl mb-6">⚡</div>
+          <div className="text-5xl mb-6"><Glyph e="⚡" size={20} /></div>
 
           {/* Sleep message */}
-          <p className="text-sm text-[#999999] italic">
-            (Mientras tanto, estamos tomando café ☕)
+          <p className="text-sm text-[var(--color-ink-3)] italic">
+            (Volvemos en breve)
           </p>
         </div>
       </div>

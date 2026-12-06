@@ -16,14 +16,14 @@ const CONTACTS = [
     label: "WhatsApp",
     value: `+${WHATSAPP_NUMBER}`,
     href: `https://wa.me/${WHATSAPP_NUMBER}`,
-    color: "text-emerald-600",
+    color: "text-[var(--color-success)]",
   },
   {
     icon: EnvelopeSimple,
     label: "Email",
     value: "contacto@esimruta34.com",
     href: "mailto:contacto@esimruta34.com",
-    color: "text-[var(--color-gold)]",
+    color: "text-[var(--color-navy)]",
   },
   {
     icon: Phone,
@@ -44,12 +44,12 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 const inputClass =
-  "w-full rounded-xl border border-[var(--color-border)] bg-white px-4 py-3 text-base text-[var(--color-navy)] placeholder:text-[var(--color-ink-2)] focus:outline-none focus:border-[var(--color-gold)] focus:ring-2 focus:ring-[var(--color-gold)]/20 transition-all duration-150";
+  "w-full rounded-md border border-[var(--color-border)] bg-white px-4 py-3 text-base text-[var(--color-navy)] placeholder:text-[var(--color-ink-2)] focus:outline-none focus:border-[var(--color-coral)] focus:ring-2 focus:ring-[var(--color-coral)]/20 transition-all duration-150";
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <p className="flex items-center gap-1.5 text-xs text-[#C1502F] mt-1.5">
+    <p className="flex items-center gap-1.5 text-xs text-[var(--color-error)] mt-1.5">
       <WarningCircle size={14} weight="fill" className="flex-shrink-0" />
       {message}
     </p>
@@ -96,7 +96,7 @@ function ContactForm() {
   if (status === "success") {
     return (
       <div className="flex flex-col items-center text-center gap-2 py-6">
-        <CheckCircle size={40} weight="fill" className="text-emerald-600" />
+        <CheckCircle size={40} weight="fill" className="text-[var(--color-success)]" />
         <p className="font-semibold text-[var(--color-navy)]">¡Mensaje enviado!</p>
         <p className="text-sm text-[var(--color-ink-2)]">
           Te respondemos a la brevedad. Si es urgente, escribinos por WhatsApp.
@@ -104,7 +104,7 @@ function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="text-sm text-[var(--color-gold)] font-semibold mt-2 hover:underline"
+          className="text-sm text-[var(--color-navy)] font-bold mt-2 underline decoration-[var(--color-coral)] decoration-2 underline-offset-4"
         >
           Enviar otro mensaje
         </button>
@@ -125,19 +125,19 @@ function ContactForm() {
       />
 
       <div className="mb-4">
-        <label className="block text-sm font-semibold text-[var(--color-navy)] mb-2">Nombre</label>
+        <label className="block text-sm font-bold text-[var(--color-navy)] mb-2">Nombre</label>
         <input type="text" className={inputClass} placeholder="Tu nombre" {...register("name")} />
         <FieldError message={errors.name?.message} />
       </div>
 
       <div className="mb-4">
-        <label className="block text-sm font-semibold text-[var(--color-navy)] mb-2">Email</label>
+        <label className="block text-sm font-bold text-[var(--color-navy)] mb-2">Email</label>
         <input type="email" className={inputClass} placeholder="tu@email.com" {...register("email")} />
         <FieldError message={errors.email?.message} />
       </div>
 
       <div className="mb-4">
-        <label className="block text-sm font-semibold text-[var(--color-navy)] mb-2">Mensaje</label>
+        <label className="block text-sm font-bold text-[var(--color-navy)] mb-2">Mensaje</label>
         <textarea
           rows={4}
           className={inputClass}
@@ -148,7 +148,7 @@ function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p className="flex items-center gap-1.5 text-sm text-[#C1502F] mb-4">
+        <p className="flex items-center gap-1.5 text-sm text-[var(--color-error)] mb-4">
           <WarningCircle size={16} weight="fill" className="flex-shrink-0" />
           {serverError}
         </p>
@@ -157,7 +157,7 @@ function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-xl bg-[var(--color-navy)] text-white font-semibold py-3 hover:bg-[var(--color-navy)]/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full rounded-md bg-[var(--color-coral)] text-[var(--color-navy)] font-bold uppercase tracking-[0.06em] text-[13px] py-3.5 hover:bg-[var(--color-coral-hover)] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {isSubmitting ? "Enviando..." : "Enviar mensaje"}
       </button>
@@ -167,7 +167,7 @@ function ContactForm() {
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-10 md:py-12 px-4 bg-[var(--color-warm-white)]">
+    <section id="contact" className="py-14 md:py-20 px-4 sm:px-6 bg-[var(--color-cream)]">
       <div className="max-w-7xl mx-auto">
 
         <motion.div
@@ -175,17 +175,17 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: EASE_OUT }}
-          className="mb-8 text-center"
+          className="mb-10 max-w-2xl"
         >
-          <h2 className="font-display text-3xl sm:text-4xl text-[var(--color-navy)] mb-4 leading-tight">
+          <h2 className="mb-3">
             ¿Dudas?
           </h2>
-          <p className="text-lg text-[var(--color-ink-2)] max-w-2xl mx-auto">
+          <p className="text-lg text-[var(--color-ink-2)]">
             Nuestro equipo está disponible para ayudarte
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
           {CONTACTS.map(({ icon: Icon, label, value, href, color }, i) => (
             <motion.a
               key={label}
@@ -196,14 +196,13 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.08, ease: EASE_OUT }}
-              whileHover={{ y: -4 }}
-              className="flex flex-col items-center p-6 rounded-2xl bg-white border border-[var(--color-border)] hover:shadow-md transition-shadow cursor-pointer"
+              className="group flex flex-col items-start border-t-2 border-[var(--color-navy)] pt-5 cursor-pointer"
             >
-              <Icon size={32} weight="duotone" className={`${color} mb-4`} />
-              <h3 className="font-bold text-[var(--color-navy)] mb-2 text-center">
+              <Icon size={28} weight="bold" className={`${color} mb-4`} />
+              <h3 className="text-base text-[var(--color-navy)] mb-1 group-hover:text-[var(--color-coral)] transition-colors">
                 {label}
               </h3>
-              <p className="text-sm text-[var(--color-ink-2)] text-center leading-relaxed">
+              <p className="text-sm text-[var(--color-ink-2)] leading-relaxed">
                 {value}
               </p>
             </motion.a>
@@ -215,7 +214,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.24, ease: EASE_OUT }}
-          className="mt-8 p-6 sm:p-8 rounded-2xl bg-white border border-[var(--color-border)]"
+          className="mt-12 p-6 sm:p-8 rounded-lg bg-white border border-[var(--color-border)]"
         >
           <ContactForm />
         </motion.div>

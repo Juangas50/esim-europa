@@ -221,7 +221,7 @@ export async function GET(request: Request) {
     .preview-header h1 { margin: 0; font-size: 18px; }
     .preview-header p { margin: 4px 0 0; font-size: 14px; opacity: 0.9; }
     .preview-links { margin-bottom: 20px; padding: 12px; background: #f9f9f9; border-radius: 6px; }
-    .preview-links a { display: inline-block; margin-right: 12px; padding: 8px 12px; background: #C9973A; color: white; text-decoration: none; border-radius: 4px; font-size: 13px; }
+    .preview-links a { display: inline-block; margin-right: 12px; padding: 8px 12px; background: #F26B4A; color: white; text-decoration: none; border-radius: 4px; font-size: 13px; }
     .email-container { border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
   </style>
 </head>

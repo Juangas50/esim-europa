@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 
 interface BadgeProps {
   children: React.ReactNode;
+  /** "red" se mantiene por compatibilidad: ahora es la variante coral (señal). */
   variant?: "red" | "blue" | "dark" | "outline";
   className?: string;
 }
@@ -12,16 +13,16 @@ export default function Badge({
   className,
 }: BadgeProps) {
   const variants = {
-    red: "bg-[var(--color-gold)] text-white",
-    blue: "bg-[#EBF6FC] text-[#2a7fa5]",
+    red: "bg-[var(--color-coral)] text-[var(--color-navy)]",
+    blue: "bg-[var(--color-surface-2)] text-[var(--color-navy)]",
     dark: "bg-[var(--color-navy)] text-white",
-    outline: "border border-[var(--color-navy)]/12 text-[var(--color-ink-2)] bg-white",
+    outline: "border border-[var(--color-border)] text-[var(--color-ink-2)] bg-transparent",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
+        "inline-flex items-center gap-1 rounded-sm px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em]",
         variants[variant],
         className
       )}

@@ -27,7 +27,7 @@ export default async function MisPedidosPage() {
   if (ordersError) {
     console.error('[pedidos] no se pudieron cargar los pedidos:', ordersError.message)
     return (
-      <div role="alert" style={{ background: '#FEF3F2', border: '1px solid #FECDCA', color: '#7A271A', borderRadius: 12, padding: 16, fontSize: 14 }}>
+      <div role="alert" style={{ background: '#FDECEA', border: '1px solid #F3B7B3', color: '#7A271A', borderRadius: 12, padding: 16, fontSize: 14 }}>
         No pudimos cargar tus pedidos. Recarga la página; si sigue igual, vuelve a iniciar sesión.
       </div>
     )

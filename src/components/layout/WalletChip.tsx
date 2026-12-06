@@ -23,7 +23,7 @@ export default function WalletChip({
         Saldo
         <span aria-hidden className="inline-block w-2 h-2 rounded-full" style={{ background: low ? '#7A5410' : '#4ADE9B' }} />
       </span>
-      <span className="text-2xl leading-none tabular-nums" style={{ fontFamily: 'DM Serif Display, DM Serif, serif' }}>{usd(value)}</span>
+      <span className="text-2xl leading-none tabular-nums" style={{ fontFamily: "var(--font-sans)", fontWeight: 800 }}>{usd(value)}</span>
     </Link>
   )
 }

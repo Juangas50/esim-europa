@@ -40,8 +40,8 @@ export default function InternationalCallsTable() {
             <tr
               key={`${dest.name}-${idx}`}
               className={`border-b border-[var(--color-border)] ${
-                idx % 2 === 0 ? "bg-white" : "bg-[var(--color-warm-white)]"
-              } hover:bg-[var(--color-gold)]/5 transition-colors`}
+                idx % 2 === 0 ? "bg-white" : "bg-[var(--color-cream)]"
+              } hover:bg-[var(--color-coral)]/5 transition-colors`}
             >
               {/* Destination */}
               <td className="p-3 font-semibold text-[var(--color-navy)] whitespace-nowrap">

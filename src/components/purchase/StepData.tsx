@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod/v4";
 import { useTranslations } from "next-intl";
-import { ArrowLeft, ArrowRight, WarningCircle, CheckCircle, Star } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, WarningCircle, CheckCircle } from "@phosphor-icons/react";
 import Button from "@/components/ui/Button";
 import PurchaseFAQ from "@/components/purchase/PurchaseFAQ";
 import ActivationTimeline from "@/components/purchase/ActivationTimeline";
@@ -91,7 +91,7 @@ interface StepDataProps {
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <p className="flex items-center gap-1.5 text-xs text-[#C1502F] mt-2.5">
+    <p className="flex items-center gap-1.5 text-xs text-[var(--color-error)] mt-2.5">
       <WarningCircle size={16} weight="fill" className="flex-shrink-0" />
       {message}
     </p>
@@ -102,13 +102,13 @@ function Label({ children, required }: { children: React.ReactNode; required?: b
   return (
     <label className="block text-sm font-semibold text-[var(--color-navy)] mb-2">
       {children}
-      {required && <span className="text-[var(--color-gold)] ml-0.5">*</span>}
+      {required && <span className="text-[var(--color-coral)] ml-0.5">*</span>}
     </label>
   );
 }
 
 const inputClass =
-  "w-full rounded-xl border border-[var(--color-border)] bg-white px-4 py-3 text-base text-[var(--color-navy)] placeholder:text-[var(--color-ink-2)] focus:outline-none focus:border-[var(--color-gold)] focus:ring-2 focus:ring-[var(--color-gold)]/20 transition-all duration-150";
+  "w-full rounded-xl border border-[var(--color-border)] bg-white px-4 py-3 text-base text-[var(--color-navy)] placeholder:text-[var(--color-ink-2)] focus:outline-none focus:border-[var(--color-coral)] focus:ring-2 focus:ring-[var(--color-coral)]/20 transition-all duration-150";
 
 const DAYS_BEFORE_TRIP_THRESHOLD = 5;
 const PLAN_DURATION_DAYS = 28;
@@ -279,8 +279,8 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all ${
                   substep >= step
-                    ? "bg-[var(--color-gold)] text-white"
-                    : "bg-[var(--color-warm-white)] text-[var(--color-ink-2)]"
+                    ? "bg-[var(--color-coral)] text-[var(--color-navy)]"
+                    : "bg-[var(--color-cream)] text-[var(--color-ink-2)]"
                 }`}
               >
                 {step}
@@ -288,7 +288,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
               {step < 3 && (
                 <div
                   className={`w-8 h-0.5 transition-all ${
-                    substep > step ? "bg-[var(--color-gold)]" : "bg-[var(--color-border)]"
+                    substep > step ? "bg-[var(--color-coral)]" : "bg-[var(--color-border)]"
                   }`}
                 />
               )}
@@ -315,10 +315,10 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                       setQuantity(n);
                       if (n !== quantity) analytics.quantitySelected(n, plan);
                     }}
-                    className={`w-11 h-11 rounded-lg font-black text-sm transition-all duration-150 ${
+                    className={`w-11 h-11 rounded-lg font-extrabold text-sm transition-all duration-150 ${
                       quantity === n
-                        ? "bg-[var(--color-gold)] text-white shadow-md"
-                        : "bg-[var(--color-warm-white)] text-[var(--color-navy)] hover:bg-[var(--color-gold)]/10 hover:text-[var(--color-gold)]"
+                        ? "bg-[var(--color-coral)] text-[var(--color-navy)]"
+                        : "bg-[var(--color-cream)] text-[var(--color-navy)] hover:bg-[var(--color-coral)]/10 hover:text-[var(--color-coral)]"
                     }`}
                   >
                     {n}
@@ -389,7 +389,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                 onClick={onBack}
                 whileHover={{ x: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-navy)] px-4 py-3 rounded-xl hover:bg-[var(--color-warm-white)] transition-colors"
+                className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-navy)] px-4 py-3 rounded-xl hover:bg-[var(--color-cream)] transition-colors"
               >
                 <ArrowLeft size={16} weight="bold" />
                 {t("form.back")}
@@ -400,9 +400,9 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                   const valid = await trigger(["customer_name", "customer_lastname", "customer_email", "confirm_email"]);
                   if (valid) setSubstep(2);
                 }}
-                whileHover={{ scale: 1.02 }}
+               
                 whileTap={{ scale: 0.98 }}
-                className="flex-1 flex items-center justify-center gap-2 text-sm font-semibold text-[var(--color-navy)] bg-[var(--color-gold)] hover:bg-[var(--color-gold)]/90 px-4 py-3 rounded-xl shadow-md transition-all"
+                className="flex-1 flex items-center justify-center gap-2 text-sm font-semibold text-[var(--color-navy)] bg-[var(--color-coral)] hover:bg-[var(--color-coral)]/90 px-4 py-3 rounded-xl transition-all"
               >
                 Continuar
                 <ArrowRight size={16} weight="bold" />
@@ -464,7 +464,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                 onClick={() => setSubstep(1)}
                 whileHover={{ x: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-navy)] px-4 py-3 rounded-xl hover:bg-[var(--color-warm-white)] transition-colors"
+                className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-navy)] px-4 py-3 rounded-xl hover:bg-[var(--color-cream)] transition-colors"
               >
                 <ArrowLeft size={16} weight="bold" />
               </motion.button>
@@ -474,9 +474,9 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                   const valid = await trigger(["customer_country", "customer_passport", "customer_dob"]);
                   if (valid) setSubstep(3);
                 }}
-                whileHover={{ scale: 1.02 }}
+               
                 whileTap={{ scale: 0.98 }}
-                className="flex-1 flex items-center justify-center gap-2 text-sm font-semibold text-[var(--color-navy)] bg-[var(--color-gold)] hover:bg-[var(--color-gold)]/90 px-4 py-3 rounded-xl shadow-md transition-all"
+                className="flex-1 flex items-center justify-center gap-2 text-sm font-semibold text-[var(--color-navy)] bg-[var(--color-coral)] hover:bg-[var(--color-coral)]/90 px-4 py-3 rounded-xl transition-all"
               >
                 Continuar
                 <ArrowRight size={16} weight="bold" />
@@ -527,25 +527,25 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                     transition={{ duration: 0.3, ease: EASE_OUT }}
                     className={`rounded-2xl border p-6 ${
                       getRecommendedActivationType(tripDate) === "schedule"
-                        ? "bg-[#f0fdf4] border-[#10b981]"
-                        : "bg-[#eff6ff] border-[#3b82f6]"
+                        ? "bg-[var(--color-success-bg)] border-[var(--color-success)]"
+                        : "bg-[var(--color-cream)] border-[var(--color-navy)]"
                     }`}
                   >
                     <div className="flex items-start gap-3">
                       {getRecommendedActivationType(tripDate) === "schedule" ? (
-                        <CheckCircle size={20} weight="fill" className="text-[#10b981] flex-shrink-0 mt-0.5" />
+                        <CheckCircle size={20} weight="fill" className="text-[var(--color-success)] flex-shrink-0 mt-0.5" />
                       ) : (
-                        <CheckCircle size={20} weight="fill" className="text-[#3b82f6] flex-shrink-0 mt-0.5" />
+                        <CheckCircle size={20} weight="fill" className="text-[var(--color-navy)] flex-shrink-0 mt-0.5" />
                       )}
                       <div>
                         <p className={`text-sm font-semibold ${
                           getRecommendedActivationType(tripDate) === "schedule"
-                            ? "text-[#10b981]"
-                            : "text-[#3b82f6]"
+                            ? "text-[var(--color-success)]"
+                            : "text-[var(--color-navy)]"
                         }`}>
                           {getRecommendedActivationType(tripDate) === "schedule"
-                            ? `✓ Recomendada: Activación programada`
-                            : `✓ Recomendada: Activación inmediata`}
+                            ? `Recomendada: Activación programada`
+                            : `Recomendada: Activación inmediata`}
                         </p>
                         <p className="text-sm text-[var(--color-ink)] mt-2">
                           {getRecommendedActivationType(tripDate) === "schedule"
@@ -563,7 +563,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, ease: EASE_OUT }}
-                    className="rounded-2xl bg-[var(--color-warm-white)] border border-[var(--color-gold)]/20 p-6"
+                    className="rounded-2xl bg-[var(--color-cream)] border border-[var(--color-coral)]/20 p-6"
                   >
                     <p className="text-sm font-bold text-[var(--color-navy)] mb-4">Elegí tu opción</p>
                     <div className="space-y-3">
@@ -571,9 +571,9 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                       <label
                         className={`flex items-start gap-3 cursor-pointer rounded-xl border-2 p-4 transition-all ${
                           watch("activation_type") === "now"
-                            ? "border-[var(--color-gold)] bg-white"
-                            : "border-[var(--color-border)] bg-[var(--color-warm-white)]"
-                        } ${getRecommendedActivationType(tripDate) === "now" ? "ring-2 ring-[#3b82f6]/30" : ""}`}
+                            ? "border-[var(--color-coral)] bg-white"
+                            : "border-[var(--color-border)] bg-[var(--color-cream)]"
+                        } ${getRecommendedActivationType(tripDate) === "now" ? "ring-2 ring-[var(--color-navy)]/30" : ""}`}
                       >
                         <input
                           type="radio"
@@ -582,13 +582,13 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                           onChange={() => {
                             analytics.activationOptionSelected("now", plan);
                           }}
-                          className="accent-[var(--color-gold)] w-4 h-4 mt-0.5 shrink-0"
+                          className="accent-[var(--color-coral)] w-4 h-4 mt-0.5 shrink-0"
                         />
                         <div>
                           <p className="text-sm font-semibold text-[var(--color-navy)]">
                             Activación inmediata
                             {getRecommendedActivationType(tripDate) === "now" && (
-                              <span className="ml-2 text-xs bg-[#dbeafe] text-[#1e40af] px-2 py-1 rounded">Recomendada</span>
+                              <span className="ml-2 text-xs bg-[var(--color-surface-2)] text-[var(--color-navy)] px-2 py-1 rounded">Recomendada</span>
                             )}
                           </p>
                           <p className="text-xs text-[var(--color-ink-2)] mt-1">
@@ -601,9 +601,9 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                       <label
                         className={`flex items-start gap-3 cursor-pointer rounded-xl border-2 p-4 transition-all ${
                           watch("activation_type") === "schedule"
-                            ? "border-[var(--color-gold)] bg-white"
-                            : "border-[var(--color-border)] bg-[var(--color-warm-white)]"
-                        } ${getRecommendedActivationType(tripDate) === "schedule" ? "ring-2 ring-[#10b981]/30" : ""}`}
+                            ? "border-[var(--color-coral)] bg-white"
+                            : "border-[var(--color-border)] bg-[var(--color-cream)]"
+                        } ${getRecommendedActivationType(tripDate) === "schedule" ? "ring-2 ring-[var(--color-success)]/30" : ""}`}
                       >
                         <input
                           type="radio"
@@ -612,13 +612,13 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                           onChange={() => {
                             analytics.activationOptionSelected("schedule", plan);
                           }}
-                          className="accent-[var(--color-gold)] w-4 h-4 mt-0.5 shrink-0"
+                          className="accent-[var(--color-coral)] w-4 h-4 mt-0.5 shrink-0"
                         />
                         <div className="flex-1">
                           <p className="text-sm font-semibold text-[var(--color-navy)]">
                             Programar fecha
                             {getRecommendedActivationType(tripDate) === "schedule" && (
-                              <span className="ml-2 text-xs bg-[#f0fdf4] text-[#15803d] px-2 py-1 rounded">Recomendada</span>
+                              <span className="ml-2 text-xs bg-[var(--color-success-bg)] text-[var(--color-success)] px-2 py-1 rounded">Recomendada</span>
                             )}
                           </p>
                           <p className="text-xs text-[var(--color-ink-2)] mt-1">
@@ -671,8 +671,8 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
             )}
 
             {!isLocal && (
-              <div className="rounded-2xl bg-[var(--color-warm-white)] border border-[var(--color-gold)]/20 p-6">
-                <p className="text-sm font-semibold text-[var(--color-gold)] mb-3">Cómo funciona DataOnly</p>
+              <div className="rounded-2xl bg-[var(--color-cream)] border border-[var(--color-coral)]/20 p-6">
+                <p className="text-sm font-semibold text-[var(--color-coral)] mb-3">Cómo funciona DataOnly</p>
                 <p className="text-sm text-[var(--color-ink)]">
                   Se envía el QR al email. Tenés <strong>60 días para escanearlo</strong>. El plan{" "}
                   <strong>no empieza hasta que lo actives</strong>.
@@ -683,18 +683,18 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
             {/* Device confirmation */}
             <div
               className={`rounded-2xl border p-6 transition-colors duration-150 ${
-                errors.device_confirmed ? "bg-[#FEE2E2] border-[#FECACA]" : "bg-[var(--color-warm-white)] border-[var(--color-border)]"
+                errors.device_confirmed ? "bg-[var(--color-error-bg)] border-[var(--color-error)]/30" : "bg-[var(--color-cream)] border-[var(--color-border)]"
               }`}
             >
               <label className="flex items-start gap-3 cursor-pointer">
                 <input
                   type="checkbox"
                   {...register("device_confirmed")}
-                  className="accent-[var(--color-gold)] w-4 h-4 mt-0.5 shrink-0"
+                  className="accent-[var(--color-coral)] w-4 h-4 mt-0.5 shrink-0"
                 />
                 <span className="text-sm text-[var(--color-ink)] leading-snug">
                   Confirmo que mi celular acepta eSIM y está desbloqueado para usar otra línea.{" "}
-                  <a href="/es/compatibility" target="_blank" rel="noopener noreferrer" className="text-[var(--color-gold)] font-semibold hover:underline">
+                  <a href="/es/compatibility" target="_blank" rel="noopener noreferrer" className="text-[var(--color-coral)] font-semibold hover:underline">
                     Ver celulares compatibles →
                   </a>
                 </span>
@@ -711,7 +711,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                 onClick={() => setSubstep(2)}
                 whileHover={{ x: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-navy)] px-4 py-3 rounded-xl hover:bg-[var(--color-warm-white)] transition-colors"
+                className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-navy)] px-4 py-3 rounded-xl hover:bg-[var(--color-cream)] transition-colors"
               >
                 <ArrowLeft size={16} weight="bold" />
               </motion.button>
@@ -767,7 +767,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
             {t("summary")}
           </p>
           <div className="border-b border-[var(--color-border)] pb-6 mb-6">
-            <p className="font-black text-xl text-[var(--color-navy)]">{plan.name}</p>
+            <p className="font-extrabold text-xl text-[var(--color-navy)]">{plan.name}</p>
             <p className="text-sm text-[var(--color-ink-2)] mt-1">{plan.data_gb} GB · {plan.duration_days} días</p>
           </div>
           {quantity > 1 && (
@@ -777,7 +777,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
           )}
           <div className="flex justify-between items-baseline mb-1">
             <span className="font-semibold text-[var(--color-ink)]">Total</span>
-            <span className="text-4xl font-black text-[var(--color-navy)]">{formatUSD(plan.price_usd * quantity)}</span>
+            <span className="text-4xl font-extrabold text-[var(--color-navy)]">{formatUSD(plan.price_usd * quantity)}</span>
           </div>
           <p className="text-xs text-[var(--color-ink-2)] text-right">USD · pago único</p>
         </motion.div>

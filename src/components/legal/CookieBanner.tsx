@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Logo from "@/components/ui/Logo";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocale } from "next-intl";
 
@@ -89,18 +90,16 @@ export default function CookieBanner() {
           className="fixed bottom-4 left-4 right-4 z-50 max-w-[560px] mx-auto"
         >
           {/* Double-bezel card — soft-skill */}
-          <div className="rounded-[1.5rem] p-1.5 bg-white/60 border border-white/70 shadow-[0_16px_48px_-8px_rgba(0,0,0,0.18)]">
-            <div className="rounded-[1.2rem] bg-white p-5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)]">
+          <div className="rounded-lg bg-white border border-[var(--color-border)] shadow-lg">
+            <div className="rounded-lg bg-white p-5">
               <div className="flex items-start gap-3 mb-4">
                 {/* Logo mini */}
-                <div className="w-8 h-8 rounded-lg bg-[#C9973A] flex items-center justify-center shrink-0 mt-0.5">
-                  <span className="text-white text-[11px] font-black">34</span>
-                </div>
-                <p className="text-sm text-[#444] leading-relaxed">
+                <Logo variant="symbol" className="h-8 shrink-0 mt-0.5" />
+                <p className="text-sm text-[var(--color-ink-2)] leading-relaxed">
                   {copy.text}{" "}
                   <a
                     href={`/${locale}/cookies`}
-                    className="text-[#C9973A] font-semibold hover:underline"
+                    className="text-[var(--color-coral)] font-semibold hover:underline"
                   >
                     {copy.more}
                   </a>
@@ -111,14 +110,14 @@ export default function CookieBanner() {
               <div className="flex flex-col sm:flex-row gap-2">
                 <button
                   onClick={() => handleConsent("accepted")}
-                  className="flex-1 py-2.5 px-5 rounded-xl bg-[#C9973A] text-white text-sm font-bold hover:bg-[#E8C56A] active:scale-[0.97] transition-all"
+                  className="flex-1 py-2.5 px-5 rounded-xl bg-[var(--color-coral)] text-[var(--color-navy)] text-sm font-bold hover:bg-[var(--color-coral-hover)] active:scale-[0.97] transition-all"
                   style={{ transition: "transform 150ms cubic-bezier(0.23,1,0.32,1), background-color 200ms ease" }}
                 >
                   {copy.accept}
                 </button>
                 <button
                   onClick={() => handleConsent("rejected")}
-                  className="flex-1 py-2.5 px-5 rounded-xl border border-[#1B2F4E]/12 text-[#555] text-sm font-semibold hover:bg-[#1B2F4E]/5 active:scale-[0.97] transition-all"
+                  className="flex-1 py-2.5 px-5 rounded-xl border border-[#1B2F4E]/12 text-[var(--color-ink-2)] text-sm font-semibold hover:bg-[#1B2F4E]/5 active:scale-[0.97] transition-all"
                   style={{ transition: "transform 150ms cubic-bezier(0.23,1,0.32,1), background-color 200ms ease" }}
                 >
                   {copy.reject}

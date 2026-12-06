@@ -28,10 +28,10 @@ export default function ItalyPage() {
       <section className="py-16 px-4 bg-white">
         <div className="max-w-4xl mx-auto space-y-12">
           <div>
-            <h2 className="text-3xl font-black text-[#1B2F4E] mb-4">
+            <h2 className="text-3xl font-extrabold text-[#1B2F4E] mb-4">
               Italia lista para tu viaje
             </h2>
-            <p className="text-lg text-[#64748B] leading-relaxed">
+            <p className="text-lg text-[var(--color-ink-2)] leading-relaxed">
               Desde Roma hasta Venecia, pasando por Milán y Florencia. Tu eSIM
               RUTA34 te conecta al llegar, sin pasos extra. 28 días de internet
               ilimitado en toda Italia.
@@ -41,18 +41,18 @@ export default function ItalyPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="rounded-xl border border-black/[0.07] p-6 bg-[#FAF7F2]">
               <h3 className="font-bold text-[#1B2F4E] mb-2">Operadores</h3>
-              <ul className="text-sm text-[#64748B] space-y-1">
-                <li>✓ Vodafone Italia</li>
-                <li>✓ TIM (Telecom Italia)</li>
-                <li>✓ Wind Tre</li>
+              <ul className="text-sm text-[var(--color-ink-2)] space-y-1">
+                <li>Vodafone Italia</li>
+                <li>TIM (Telecom Italia)</li>
+                <li>Wind Tre</li>
               </ul>
             </div>
             <div className="rounded-xl border border-black/[0.07] p-6 bg-[#FAF7F2]">
               <h3 className="font-bold text-[#1B2F4E] mb-2">Ciudades principales</h3>
-              <ul className="text-sm text-[#64748B] space-y-1">
-                <li>✓ Roma, Milán, Venecia</li>
-                <li>✓ Florencia, Nápoles, Turín</li>
-                <li>✓ Costa Amalfitana</li>
+              <ul className="text-sm text-[var(--color-ink-2)] space-y-1">
+                <li>Roma, Milán, Venecia</li>
+                <li>Florencia, Nápoles, Turín</li>
+                <li>Costa Amalfitana</li>
               </ul>
             </div>
           </div>

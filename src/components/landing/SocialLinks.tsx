@@ -26,7 +26,7 @@ export default function SocialLinks() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, ease: EASE_OUT }}
-      className="py-8 md:py-12 px-4 bg-gradient-to-b from-white to-[var(--color-navy)]/5 border-t border-[var(--color-border)]"
+      className="py-8 md:py-10 px-4 sm:px-6 bg-[var(--color-cream)] border-t border-[var(--color-border)]"
     >
       <div className="max-w-7xl mx-auto">
 
@@ -54,10 +54,9 @@ export default function SocialLinks() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.2 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ duration: 0.2, ease: EASE_OUT }}
-                className="w-10 h-10 rounded-full bg-[var(--color-warm-white)] flex items-center justify-center text-[var(--color-navy)] hover:text-[var(--color-gold)] transition-colors"
+                className="w-10 h-10 rounded-md border border-[var(--color-border)] bg-white flex items-center justify-center text-[var(--color-navy)] hover:text-[var(--color-coral)] transition-colors"
                 title={name}
               >
                 <Icon size={20} weight="fill" />

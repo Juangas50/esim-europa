@@ -47,34 +47,34 @@ export default async function WalletPage() {
   const fmt = fmtDateTime
 
   return (
-    <div className="max-w-[1100px] mx-auto flex flex-col gap-6" style={{ color: '#1B2433' }}>
+    <div className="max-w-[1100px] mx-auto flex flex-col gap-6" style={{ color: '#17202A' }}>
       <div>
-        <h1 className="m-0" style={{ fontFamily: 'DM Serif Display, DM Serif, serif', fontWeight: 400, color: '#1B2F4E', fontSize: 32, lineHeight: 1.15, letterSpacing: 0, textShadow: 'none' }}>Mi wallet</h1>
-        <p className="m-0 mt-1 text-sm" style={{ color: '#566377' }}>
+        <h1 className="m-0" style={{ fontFamily: "var(--font-sans)", fontWeight: 800, color: '#1B2F4E', fontSize: 32, lineHeight: 1.15, letterSpacing: 0, textShadow: 'none' }}>Mi wallet</h1>
+        <p className="m-0 mt-1 text-sm" style={{ color: '#59677C' }}>
           Saldo disponible: <b className="tabular-nums">{usd(Number(wallet?.balance ?? 0))}</b>. Te avisamos por correo cuando baje de {usd(Number(wallet?.low_balance_threshold ?? 100))}.
         </p>
       </div>
 
       <section>
-        <h2 className="m-0 mb-2" style={{ fontFamily: 'DM Serif Display, DM Serif, serif', fontWeight: 400, fontSize: 20, lineHeight: 1.2, letterSpacing: 0, textShadow: 'none' }}>Recargas y facturas</h2>
-        <div className="bg-white rounded-2xl overflow-x-auto" style={{ border: '1px solid #E2DACB' }}>
+        <h2 className="m-0 mb-2" style={{ fontFamily: "var(--font-sans)", fontWeight: 800, fontSize: 20, lineHeight: 1.2, letterSpacing: 0, textShadow: 'none' }}>Recargas y facturas</h2>
+        <div className="bg-white rounded-2xl overflow-x-auto" style={{ border: '1px solid #D8D2C7' }}>
           <table className="w-full border-collapse" style={{ minWidth: 560 }}>
-            <thead><tr style={{ background: '#F1ECE2' }}>
-              {['Fecha del pago', 'Referencia', 'Monto', 'Factura'].map((h, i) => <th key={h} className={`px-3 py-2.5 text-xs uppercase tracking-wide font-bold ${i === 2 ? 'text-right' : 'text-left'}`} style={{ color: '#566377' }}>{h}</th>)}
+            <thead><tr style={{ background: '#F0ECE5' }}>
+              {['Fecha del pago', 'Referencia', 'Monto', 'Factura'].map((h, i) => <th key={h} className={`px-3 py-2.5 text-xs uppercase tracking-wide font-bold ${i === 2 ? 'text-right' : 'text-left'}`} style={{ color: '#59677C' }}>{h}</th>)}
             </tr></thead>
             <tbody>
-              {(topups || []).length === 0 && <tr><td colSpan={4} className="px-3 py-6 text-center text-sm" style={{ color: '#566377' }}>Todavía no hay recargas.</td></tr>}
+              {(topups || []).length === 0 && <tr><td colSpan={4} className="px-3 py-6 text-center text-sm" style={{ color: '#59677C' }}>Todavía no hay recargas.</td></tr>}
               {(topups || []).map(t => (
-                <tr key={t.id} style={{ borderTop: '1px solid #E2DACB' }}>
+                <tr key={t.id} style={{ borderTop: '1px solid #D8D2C7' }}>
                   <td className="px-3 py-2.5 text-sm">{t.payment_date}</td>
                   <td className="px-3 py-2.5 text-sm font-mono">{t.payment_reference}</td>
                   <td className="px-3 py-2.5 text-sm text-right tabular-nums font-bold">{usd(Number(t.amount))}</td>
                   <td className="px-3 py-2.5 text-sm">
                     {t.invoice_number
                       ? (t.invoice_url
-                          ? <a href={t.invoice_url} target="_blank" rel="noopener noreferrer" className="font-bold underline" style={{ color: '#2F5086' }}>Factura {t.invoice_number}</a>
+                          ? <a href={t.invoice_url} target="_blank" rel="noopener noreferrer" className="font-bold underline" style={{ color: '#1B2F4E' }}>Factura {t.invoice_number}</a>
                           : <span className="font-bold">Factura {t.invoice_number}</span>)
-                      : <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: 'rgba(201,151,58,0.14)', color: '#92580A' }}>En preparación</span>}
+                      : <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: 'rgba(242,107,74,0.14)', color: '#92580A' }}>En preparación</span>}
                   </td>
                 </tr>
               ))}
@@ -84,24 +84,24 @@ export default async function WalletPage() {
       </section>
 
       <section>
-        <h2 className="m-0 mb-2" style={{ fontFamily: 'DM Serif Display, DM Serif, serif', fontWeight: 400, fontSize: 20, lineHeight: 1.2, letterSpacing: 0, textShadow: 'none' }}>Movimientos</h2>
-        <div className="bg-white rounded-2xl overflow-x-auto" style={{ border: '1px solid #E2DACB' }}>
+        <h2 className="m-0 mb-2" style={{ fontFamily: "var(--font-sans)", fontWeight: 800, fontSize: 20, lineHeight: 1.2, letterSpacing: 0, textShadow: 'none' }}>Movimientos</h2>
+        <div className="bg-white rounded-2xl overflow-x-auto" style={{ border: '1px solid #D8D2C7' }}>
           <table className="w-full border-collapse" style={{ minWidth: 640 }}>
-            <thead><tr style={{ background: '#F1ECE2' }}>
-              {['Fecha y hora', 'Concepto', 'Importe', 'Saldo resultante'].map((h, i) => <th key={h} className={`px-3 py-2.5 text-xs uppercase tracking-wide font-bold ${i > 1 ? 'text-right' : 'text-left'}`} style={{ color: '#566377' }}>{h}</th>)}
+            <thead><tr style={{ background: '#F0ECE5' }}>
+              {['Fecha y hora', 'Concepto', 'Importe', 'Saldo resultante'].map((h, i) => <th key={h} className={`px-3 py-2.5 text-xs uppercase tracking-wide font-bold ${i > 1 ? 'text-right' : 'text-left'}`} style={{ color: '#59677C' }}>{h}</th>)}
             </tr></thead>
             <tbody>
-              {(movements || []).length === 0 && <tr><td colSpan={4} className="px-3 py-6 text-center text-sm" style={{ color: '#566377' }}>Todavía no hay movimientos.</td></tr>}
+              {(movements || []).length === 0 && <tr><td colSpan={4} className="px-3 py-6 text-center text-sm" style={{ color: '#59677C' }}>Todavía no hay movimientos.</td></tr>}
               {((movements || []) as unknown as Movement[]).map(m => {
                 const amount = Number(m.amount)
                 return (
-                  <tr key={m.id} style={{ borderTop: '1px solid #E2DACB' }}>
+                  <tr key={m.id} style={{ borderTop: '1px solid #D8D2C7' }}>
                     <td className="px-3 py-2.5 text-sm" suppressHydrationWarning>{fmt(m.created_at)}</td>
                     <td className="px-3 py-2.5 text-sm">
                       {KIND[m.kind] ?? m.kind}
-                      {m.orders?.order_ref && <span className="block text-xs" style={{ color: '#566377' }}>{m.orders.order_ref} · {m.orders.customer_name} {m.orders.customer_lastname}</span>}
+                      {m.orders?.order_ref && <span className="block text-xs" style={{ color: '#59677C' }}>{m.orders.order_ref} · {m.orders.customer_name} {m.orders.customer_lastname}</span>}
                     </td>
-                    <td className="px-3 py-2.5 text-sm text-right tabular-nums font-bold" style={{ color: amount > 0 ? '#046C4E' : '#B42318' }}>{amount > 0 ? '+' : ''}{usd(amount)}</td>
+                    <td className="px-3 py-2.5 text-sm text-right tabular-nums font-bold" style={{ color: amount > 0 ? '#1F8A4C' : '#C62828' }}>{amount > 0 ? '+' : ''}{usd(amount)}</td>
                     <td className="px-3 py-2.5 text-sm text-right tabular-nums">{usd(Number(m.balance_after))}</td>
                   </tr>
                 )

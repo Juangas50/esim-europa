@@ -4,6 +4,8 @@ import { useState } from "react";
 import { WHATSAPP_URL } from "@/config/constants";
 import { motion, AnimatePresence } from "framer-motion";
 import { CaretDown } from "@phosphor-icons/react";
+import Glyph from "@/components/ui/Glyph";
+import Logo from "@/components/ui/Logo";
 import {
   HelpHero,
   Breadcrumb,
@@ -141,16 +143,11 @@ export default function TroubleshootingPage() {
   ];
 
   return (
-    <div className="bg-[var(--color-warm-white)] min-h-[100dvh]">
+    <div className="bg-[var(--color-cream)] min-h-[100dvh]">
       {/* Header */}
-      <header className="bg-white sticky top-0 z-40 border-b border-[#E9E2D8]">
+      <header className="bg-white sticky top-0 z-40 border-b border-[var(--color-line)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-          <div className="text-2xl font-black text-[var(--color-navy)]">
-            RUTA<span className="text-[var(--color-gold)]">34</span>
-            <div className="text-xs font-bold tracking-widest text-[var(--color-ink-2)]">
-              TELECOM
-            </div>
-          </div>
+          <Logo className="h-9" />
         </div>
       </header>
 
@@ -158,7 +155,7 @@ export default function TroubleshootingPage() {
       <HelpHero
         title="Problemas frecuentes"
         subtitle="Soluciones rápidas para los errores más comunes."
-        imageSrc="/images/confirmacion-hero.png"
+        imageSrc="/images/v2/estacion-senior.jpg"
         imageAlt="Troubleshooting"
       />
 
@@ -190,7 +187,7 @@ export default function TroubleshootingPage() {
                 onClick={() =>
                   setOpenId(openId === problem.id ? null : problem.id)
                 }
-                className="w-full text-left p-6 bg-white border border-[#E9E2D8] rounded-3xl hover:shadow-md transition-all duration-200"
+                className="w-full text-left p-6 bg-white border border-[var(--color-line)] rounded-3xl transition-all duration-200"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
@@ -211,7 +208,7 @@ export default function TroubleshootingPage() {
                     <CaretDown
                       size={20}
                       weight="bold"
-                      className="text-[var(--color-gold)]"
+                      className="text-[var(--color-coral)]"
                     />
                   </motion.div>
                 </div>
@@ -225,7 +222,7 @@ export default function TroubleshootingPage() {
                     exit={{ opacity: 0, height: 0 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <div className="px-6 py-6 bg-white/50 border-x border-b border-[#E9E2D8] rounded-b-3xl">
+                    <div className="px-6 py-6 bg-white/50 border-x border-b border-[var(--color-line)] rounded-b-3xl">
                       <h4 className="font-bold text-[var(--color-navy)] mb-4">
                         Soluciones:
                       </h4>
@@ -235,7 +232,7 @@ export default function TroubleshootingPage() {
                             key={idx}
                             className="flex gap-4 text-[var(--color-ink-2)]"
                           >
-                            <span className="font-bold text-[var(--color-gold)] flex-shrink-0">
+                            <span className="font-bold text-[var(--color-coral)] flex-shrink-0">
                               {idx + 1}.
                             </span>
                             <span>{solution}</span>
@@ -257,8 +254,8 @@ export default function TroubleshootingPage() {
           transition={{ duration: 0.5 }}
           className="mt-16"
         >
-          <div className="p-8 rounded-3xl bg-gradient-to-r from-[var(--color-navy)] to-[var(--color-navy)]/80 text-white">
-            <h3 className="text-2xl font-black mb-4">¿Aún tienes problemas?</h3>
+          <div className="p-8 rounded-3xl bg-[var(--color-navy)] text-white">
+            <h3 className="text-2xl font-extrabold mb-4">¿Aún tienes problemas?</h3>
             <p className="mb-6 text-white/90">
               Si probaste todas las soluciones y el problema persiste, nuestro equipo de soporte está disponible 24/7 para ayudarte.
             </p>
@@ -266,9 +263,9 @@ export default function TroubleshootingPage() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] text-white font-bold px-8 py-3 rounded-2xl hover:shadow-lg transition-all"
+              className="inline-flex items-center gap-2 bg-[#25D366] text-white font-bold px-8 py-3 rounded-2xl transition-all"
             >
-              <span>💬</span>
+              <span><Glyph e="💬" size={20} /></span>
               Contactar por WhatsApp
             </a>
           </div>
@@ -280,13 +277,13 @@ export default function TroubleshootingPage() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-[#E9E2D8] bg-white py-6">
+      <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>🔒 Pago 100% seguro</span>
+          <span>Pago 100% seguro</span>
           <span>•</span>
-          <span>🛡️ Tus datos protegidos</span>
+          <span>Tus datos protegidos</span>
           <span>•</span>
-          <span>📞 Soporte 24/7</span>
+          <span>Soporte 24/7</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>
