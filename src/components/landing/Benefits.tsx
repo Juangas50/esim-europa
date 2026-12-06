@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useMemo } from "react";
 import { MagnifyingGlass, Check } from "@phosphor-icons/react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { formatUSD } from "@/lib/utils";
 import Icon, { type BrandIconName } from "@/components/ui/Icon";
 import FlagIcon from "@/components/ui/FlagIcon";
@@ -83,6 +83,7 @@ interface BenefitsProps {
 
 export default function Benefits({ plans }: BenefitsProps) {
   const t = useTranslations("benefits");
+  const locale = useLocale();
   const [searchQuery, setSearchQuery] = useState("");
 
   const isSearchingUS = useMemo(() => {
@@ -115,7 +116,8 @@ export default function Benefits({ plans }: BenefitsProps) {
         return {
           name: plan.name,
           gb: (plan.eu_data_gb || plan.data_gb || 0).toString(),
-          href: plan.slug,
+          // El checkout matchea por `id` (StepPlan.tsx / plans-server.ts), no por slug.
+          href: plan.id,
           price: formatUSD(plan.price_usd),
           recommended: plan.is_popular || false,
           // El plan de entrada (Básico) es el único sin cobertura en EE.UU.
@@ -279,7 +281,7 @@ export default function Benefits({ plans }: BenefitsProps) {
               {displayPlans.map((plan) => (
                 <motion.a
                   key={plan.href}
-                  href={`/es/compra?plan=${plan.href}`}
+                  href={`/${locale}/compra?plan=${plan.href}`}
                   whileTap={{ scale: 0.98 }}
                   className={`flex flex-col items-center justify-center p-3 rounded-md border transition-colors group cursor-pointer relative ${
                     plan.recommended

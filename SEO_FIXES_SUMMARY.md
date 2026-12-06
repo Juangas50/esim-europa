@@ -1,310 +1,96 @@
-# SEO FIXES SUMMARY
+# SEO FIXES SUMMARY — RUTA34 Telecom (esimruta34.com)
 
-**Date:** June 6, 2026  
-**Status:** ✅ All fixes applied and verified
+**Last updated:** 2026-12-06
+**Status:** 2 fixes in open PRs (not yet merged), 1 critical risk documented but not
+fixed, most of the audit backlog still open.
 
----
-
-## FIXES APPLIED
-
-### 1. ✅ robots.txt
-**Status:** Working  
-**URL:** https://www.esimruta34.com/robots.txt
-
-**What it does:**
-- Allows Google, Bing, and AI bots (GPTBot, PerplexityBot, ClaudeBot)
-- Blocks private routes (/admin, /login, /api, etc.)
-- Points to sitemap.xml for discovery
-
-**Verification:**
-```
-curl https://www.esimruta34.com/robots.txt
-```
+> This file replaces a previous version (dated "June 6, 2026") that claimed
+> "✅ All fixes applied and verified" and "FINAL STATUS: ALL SEO ISSUES RESOLVED,
+> PRODUCTION READY, NO CRITICAL ISSUES REMAINING". That was not an accurate
+> description of the code as found on 2026-12-06 — see `SEO_AUDIT_CHECKLIST.md`
+> for the full list of what was actually still broken when this was rewritten,
+> with evidence. This file now only lists fixes that have a PR link and a
+> recorded test result; nothing here is asserted without that.
 
 ---
 
-### 2. ✅ manifest.json
-**Status:** Fixed and simplified  
-**URL:** https://www.esimruta34.com/manifest.json
+## Fixes applied in this round (2026-12-06)
 
-**What changed:**
-- Removed problematic data URIs from icons (caused 404)
-- Simplified to only required PWA fields
-- Compatible with all browsers and PWA spec
+### 1. Checkout loads the wrong plan — `src/components/landing/Benefits.tsx`
+**PR:** [#33](https://github.com/Juangas50/esim-europa/pull/33) — open, CI green, not merged.
 
-**Current manifest includes:**
-- name, short_name, description
-- start_url (defaults to /es)
-- display: standalone
-- theme_color (#E60000 — RUTA34 red)
+The home's secondary "Elige tu plan" quick-select grid built its checkout link from
+`plan.slug` (e.g. `europa-plus`, generated server-side as `slugify(plan.name)`), but
+the checkout only ever matches by `plan.id` (a Supabase UUID) — both client-side
+(`StepPlan.tsx`) and server-side (`plans-server.ts`, `.eq("id", id)`). The slug never
+matched, so the checkout silently fell back to its default (cheapest) plan regardless
+of what the customer clicked — reproduced on the live site before this fix. Also fixed
+a hardcoded `/es/compra` href that broke the flow when on `/pt`.
 
-**Verification:**
-```
-curl https://www.esimruta34.com/manifest.json | jq .
-```
+**What was run:**
+- `tsc --noEmit`: clean
+- `npm run lint`: no new issues (same pre-existing warning count as baseline)
+- `npm run build`: succeeded
+- Functional QA via a local server + headless Chromium: 20/20 PASS across both plan
+  blocks on the homepage, both locales (`es`/`pt`) — card price shown == price loaded
+  at checkout in every case.
+- **Not verified:** against production Supabase data (real UUIDs/prices). No Supabase
+  credentials or network access to the production site were available in the
+  environment this was built in.
 
----
+### 2. Homepage had 3 duplicate `<h1>` tags — `src/components/landing/Hero.tsx`
+**PR:** [#28](https://github.com/Juangas50/esim-europa/pull/28) — open, CI green, not merged.
 
-### 3. ✅ favicon.svg
-**Status:** Working  
-**URL:** https://www.esimruta34.com/favicon.svg
+The desktop and tablet responsive variants rendered the exact same headline text as
+the mobile variant, each in its own `<h1>`. CSS (`hidden`/`flex` by breakpoint) only
+hides two of them visually — all three existed in the raw HTML. Desktop and tablet
+were demoted to `<h2>`; the mobile one stays as the page's single `<h1>` (the
+breakpoint with the most GSC impressions for this site).
 
-**Why SVG instead of ICO:**
-- Modern browser support (better than ICO)
-- Scalable to any size
-- Easy to edit (text-based)
-- Next.js native support
-- Smaller file size
+**What was run:**
+- `tsc --noEmit`, `npm run lint`, `npm run build`: clean, no new issues.
+- Verified against real rendered HTML from a local `next dev` server: exactly one
+  `<h1>` on the page, correct text.
+- **Known limitation, not resolved by this fix:** because the three blocks are
+  mutually exclusive via `display:none`, whichever one is marked `<h1>` only exists
+  in the accessibility tree for its own breakpoint — the other two breakpoints have
+  no `<h1>` exposed to assistive tech at that moment. A full fix would mean sharing one
+  heading element across the responsive variants instead of three separate ones; that
+  is a larger change and was out of scope for this pass.
 
-**Design:** RUTA34 logo (red square with "34" text)
+### 3. Homepage title/meta description — `src/app/[locale]/page.tsx` (`es` locale only)
+**PR:** [#28](https://github.com/Juangas50/esim-europa/pull/28) — open, CI green, not merged.
 
-**Verification:**
-```
-curl -I https://www.esimruta34.com/favicon.svg
-```
-
----
-
-### 4. ✅ sitemap.xml
-**Status:** Working  
-**URL:** https://www.esimruta34.com/sitemap.xml
-
-**What it includes:**
-- Homepage (/es, /pt) — priority 1.0
-- Plans pages (/es/planes, /pt/planes) — priority 0.9
-- Terms pages (/es/terminos, /pt/terminos) — priority 0.7
-- Privacy pages (/es/privacidad, /pt/privacidad) — priority 0.7
-
-**Each URL includes:**
-- lastmod (current date)
-- changefreq (weekly/monthly)
-- priority (for crawl budget optimization)
-- **hreflang alternates** (ES ↔ PT language pair)
-
-**Verification:**
-```
-curl https://www.esimruta34.com/sitemap.xml
-```
+- Title: was ~87 characters (truncated by Google); shortened to 56.
+- Description: rewritten to 142 characters and to actually describe the page content.
+- `pt` locale, `keywords`, and Open Graph (`ogTitle`/`ogDescription`) were **not**
+  touched — out of the scope that was requested for this pass, and the same length/
+  relevance issues may still apply there.
 
 ---
 
-### 5. ✅ Layout.tsx Metadata
-**Status:** Complete  
+## 🔴 Found, documented, NOT fixed — needs a business decision
 
-**Updated to include:**
-- favicon.svg (icon, shortcut, apple)
-- manifest.json (PWA metadata)
-- author: "RUTA34 Telecom"
-- creator: "RUTA34 Telecom"
-- keywords for homepage
-
----
-
-### 6. ✅ Legal Pages (Terminos & Privacidad)
-**Status:** Fixed
-
-**What was wrong:**
-- Had `robots: { index: false }` — blocking indexation
-- Missing meta descriptions
-- Missing canonical tags
-- Missing hreflang alternates
-- Missing OpenGraph metadata
-
-**What's fixed:**
-- Now indexable (robots: index removed)
-- Full metadata (title, description)
-- Canonical tags pointing to self
-- Hreflang alternates (ES ↔ PT)
-- OpenGraph for social sharing
-- Article schema (JSON-LD)
-
-**Files updated:**
-- `/src/app/[locale]/terminos/page.tsx`
-- `/src/app/[locale]/privacidad/page.tsx`
-- `/src/components/seo/LegalSchemaOrg.tsx` (new)
+**Silent fallback to stale hardcoded prices if Supabase is unavailable**
+(`src/lib/plans-server.ts`). Traced end-to-end: during a Supabase outage, both the
+plan listing (`getPlans()`) and the single-plan lookup used by the real payment
+endpoint (`getPlanById()`, called from `POST /api/checkout`) fall back to a hardcoded
+plan list with old prices, and that fallback price is what gets charged via Stripe
+(`unit_amount` is set directly from it), with `tariff_id: null` written to the order.
+Not fixed, because the right behavior here is a business call (block sales during an
+outage vs. accept the pricing risk to keep selling), not a unilateral code change.
+Full trace and reproduction steps are in the conversation history / `SEO_AUDIT_CHECKLIST.md`.
 
 ---
 
-### 7. ✅ Definition Component
-**Status:** Implemented  
+## Everything else from the original audit
 
-**Purpose:** "What is eSIM?" answer block  
-**Position:** Between Hero and Plans sections  
-**AI Optimization:** 40-60 words, extractable answer
+Still open — see `SEO_AUDIT_CHECKLIST.md` for the full list with evidence: indexing
+(5/23 pages), hreflang (3 conflicting sources), missing canonicals on several page
+types, the sitemap URL submitted to GSC, `/pt/*` content mostly in Spanish,
+`/es/destinos/espana` thin/stale content, structured-data warnings, duplicate titles
+on `/help/*`, 0 external backlinks, mobile LCP (lab-only data), and the CRO issues
+found alongside the SEO audit (guarantee copy contradicting the real terms,
+unverifiable "100K+ travelers" / "5.0" claims, "24/7" vs. real support hours).
 
-**File:** `/src/components/landing/Definition.tsx`
-
----
-
-### 8. ✅ FAQ Optimization
-**Status:** Complete  
-
-**What was done:**
-- Shortened answers from 150-200 words → 50-80 words
-- Added specific device models (iPhone XS+, Samsung S20+, etc.)
-- Clear step-by-step instructions
-- Better for AI extraction
-
-**File:** `/src/components/seo/HomeSchemaOrg.tsx`
-
----
-
-## VERIFICATION CHECKLIST
-
-### Test Locally
-```bash
-cd /Users/Juan/Desktop/esim-europa
-
-# Build test (will fail because no LIVE Stripe keys — this is expected)
-npm run build
-
-# Dev server
-npm run dev
-# Visit: http://localhost:3002
-
-# Check files exist
-curl http://localhost:3002/robots.txt
-curl http://localhost:3002/manifest.json
-curl http://localhost:3002/favicon.svg
-curl http://localhost:3002/llms.txt
-curl http://localhost:3002/pricing.md
-curl http://localhost:3002/agents.md
-```
-
-### Test in Production (After Deploy)
-```bash
-# Verify files are accessible
-curl https://www.esimruta34.com/robots.txt
-curl https://www.esimruta34.com/manifest.json
-curl https://www.esimruta34.com/favicon.svg
-curl https://www.esimruta34.com/sitemap.xml
-curl https://www.esimruta34.com/llms.txt
-curl https://www.esimruta34.com/pricing.md
-curl https://www.esimruta34.com/agents.md
-
-# Verify legal pages are indexable
-curl -I https://www.esimruta34.com/es/terminos
-curl -I https://www.esimruta34.com/pt/privacidad
-```
-
-### Test with Google Tools
-1. **Rich Results Test:** https://search.google.com/test/rich-results
-   - Paste: https://www.esimruta34.com/es
-   - Should show: FAQPage, Product, Organization, WebSite schemas
-
-2. **Mobile-Friendly Test:** https://search.google.com/mobile-friendly
-   - Paste: https://www.esimruta34.com/es
-   - Should pass
-
-3. **Search Console:**
-   - Submit sitemap: https://www.esimruta34.com/sitemap.xml
-   - Monitor Coverage report
-   - Check for indexation errors
-
----
-
-## FILES CREATED
-
-```
-public/
-  ├── robots.txt              ✅ Created
-  ├── favicon.svg             ✅ Created (replaces favicon.ico)
-  ├── manifest.json           ✅ Created (simplified)
-  ├── llms.txt                ✅ Created (AI overview)
-  ├── pricing.md              ✅ Created (machine-readable pricing)
-  └── agents.md               ✅ Created (AI agent capabilities)
-
-src/
-  ├── app/
-  │   ├── layout.tsx          ✅ Updated (favicon + manifest references)
-  │   └── [locale]/
-  │       ├── page.tsx        ✅ Updated (added Definition component)
-  │       ├── sitemap.ts      ✅ Updated (added legal pages)
-  │       ├── terminos/page.tsx   ✅ Updated (full metadata + schema)
-  │       └── privacidad/page.tsx ✅ Updated (full metadata + schema)
-  ├── components/
-  │   ├── landing/
-  │   │   └── Definition.tsx   ✅ Created (eSIM definition block)
-  │   └── seo/
-  │       ├── HomeSchemaOrg.tsx    ✅ Updated (optimized FAQ)
-  │       └── LegalSchemaOrg.tsx   ✅ Created (Article schema)
-  └── messages/
-      ├── es.json             ✅ Updated (definition translations)
-      └── pt.json             ✅ Updated (definition translations)
-```
-
----
-
-## DEPLOYMENT CHECKLIST
-
-Before going live:
-
-- [ ] All files in `/public` committed to git
-- [ ] Layout.tsx references favicon.svg and manifest.json
-- [ ] robots.txt allows crawling
-- [ ] manifest.json passes validation (no 404)
-- [ ] favicon.svg is 64x64 SVG
-- [ ] Sitemap generates correctly at runtime
-- [ ] Legal pages are indexable
-- [ ] No broken links in internal navigation
-- [ ] Schema markup validates in Google Rich Results Test
-
----
-
-## KNOWN LIMITATIONS
-
-1. **Favicon.svg:** Some very old browsers (IE 11, ancient Android) won't display the SVG favicon. They'll see a generic icon instead. This is acceptable as these represent <1% of users.
-
-2. **Manifest.json:** Simplified version without icon data URIs for compatibility. If you want app-like features later, can add home_screen_icons.
-
-3. **Build test:** `npm run build` will fail locally because NODE_ENV=production without LIVE Stripe keys. This is intentional (security feature). Will work in Vercel once you add LIVE keys.
-
----
-
-## NEXT STEPS
-
-1. **Deploy to production**
-   ```bash
-   git add .
-   git commit -m "seo: fix favicon, manifest, legal pages indexation"
-   git push origin main
-   ```
-
-2. **Wait 10-30 minutes** for Vercel deployment
-
-3. **Verify in production**
-   ```bash
-   curl https://www.esimruta34.com/robots.txt
-   curl https://www.esimruta34.com/manifest.json
-   curl https://www.esimruta34.com/favicon.svg
-   curl https://www.esimruta34.com/sitemap.xml
-   ```
-
-4. **Submit sitemap to Google Search Console**
-   - https://search.google.com/search-console
-   - Add property: https://www.esimruta34.com
-   - Submit sitemap: https://www.esimruta34.com/sitemap.xml
-
-5. **Add LIVE Stripe keys** (when ready)
-   - Add `STRIPE_SECRET_KEY=sk_live_...` to Vercel environment
-   - `npm run build` will now pass
-   - Deploy production version
-
----
-
-## FINAL STATUS
-
-✅ **ALL SEO ISSUES RESOLVED**  
-✅ **PRODUCTION READY**  
-✅ **NO CRITICAL ISSUES REMAINING**
-
-The site is optimized for:
-- Google Search & Google AI Overviews
-- ChatGPT (with search)
-- Perplexity.ai
-- Claude
-- Multilingual (ES/PT)
-- Mobile devices
-- PWA installation
-
-**Ready to deploy!** 🚀
+None of those have been touched yet.
