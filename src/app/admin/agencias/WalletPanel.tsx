@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { getWalletOverview, configureWallet, topupWallet, attachTopupInvoice, adjustWallet, type WalletOverview } from './wallet-actions'
 import { toast } from '@/lib/toast'
 import { usd, withTimeout, TIMEOUT_MESSAGE, type BillingModel } from '@/lib/wallet'
+import { fmtDayTime } from '@/lib/format'
 
 const KIND: Record<string, string> = { topup: 'Recarga', sale: 'Venta', cancel_refund: 'Devolución (cancelación)', admin_void_refund: 'Devolución (anulación)', adjustment: 'Ajuste' }
 const inp: React.CSSProperties = { background: '#fff', border: '1px solid #CFC5B2', borderRadius: 8, padding: '10px 12px', color: '#1E293B', fontSize: 14, fontFamily: 'inherit', width: '100%', boxSizing: 'border-box', minHeight: 44 }
@@ -199,7 +200,7 @@ export default function WalletPanel({ agencyId }: { agencyId: string }) {
                 <tbody>
                   {data.movements.map(m => (
                     <tr key={m.id} style={{ borderTop: '1px solid #E2E8F0' }}>
-                      <td style={{ padding: '8px 12px' }}>{new Date(m.created_at).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</td>
+                      <td style={{ padding: '8px 12px' }}>{fmtDayTime(m.created_at)}</td>
                       <td style={{ padding: '8px 12px' }}>{KIND[m.kind] ?? m.kind}{m.order_ref && <span style={{ color: '#64748B' }}> · {m.order_ref}</span>}</td>
                       <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, color: m.amount > 0 ? '#046C4E' : '#B42318', fontVariantNumeric: 'tabular-nums' }}>{m.amount > 0 ? '+' : ''}{usd(m.amount)}</td>
                       <td style={{ padding: '8px 12px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{usd(m.balance_after)}</td>

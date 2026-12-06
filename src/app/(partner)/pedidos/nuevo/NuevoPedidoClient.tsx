@@ -6,6 +6,7 @@ import { createOrder } from './actions'
 import CancelOrderButton from '@/components/partner/CancelOrderButton'
 import { useWalletBalance } from '@/hooks/useWalletBalance'
 import { ORDER_STATUS_LABELS, usd, withTimeout, type BillingModel } from '@/lib/wallet'
+import { fmtDayTime } from '@/lib/format'
 
 export type Tariff = { id: string; name: string; type: 'prepago' | 'dataonly'; data_gb: number; validity_days: number | null }
 type Pricing = { tariff_id: string; cost_price: number; pvp: number }
@@ -332,7 +333,7 @@ export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingM
                   const st = ORDER_STATUS_LABELS[o.status] ?? ORDER_STATUS_LABELS.pending_review
                   return (
                     <tr key={o.id} style={{ borderTop: `1px solid ${C.line}` }}>
-                      <td className="px-3 py-2.5"><span className="font-mono text-[13px] font-semibold">{o.order_ref}</span><span className="block text-xs" style={{ color: C.muted }} suppressHydrationWarning>{new Date(o.created_at).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</span></td>
+                      <td className="px-3 py-2.5"><span className="font-mono text-[13px] font-semibold">{o.order_ref}</span><span className="block text-xs" style={{ color: C.muted }} suppressHydrationWarning>{fmtDayTime(o.created_at)}</span></td>
                       <td className="px-3 py-2.5">{o.customer_name} {o.customer_lastname}</td>
                       <td className="px-3 py-2.5">{o.tariffs?.name}</td>
                       <td className="px-3 py-2.5 text-right tabular-nums">{usd(o.cost_at_time)}</td>

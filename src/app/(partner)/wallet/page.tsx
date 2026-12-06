@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { usd } from '@/lib/wallet'
+import { fmtDateTime } from '@/lib/format'
 
 const KIND: Record<string, string> = {
   topup: 'Recarga',
@@ -43,7 +44,7 @@ export default async function WalletPage() {
       .limit(50),
   ])
 
-  const fmt = (d: string) => new Date(d).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+  const fmt = fmtDateTime
 
   return (
     <div className="max-w-[1100px] mx-auto flex flex-col gap-6" style={{ color: '#1B2433' }}>
