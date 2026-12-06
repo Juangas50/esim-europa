@@ -198,6 +198,13 @@ export async function getPlans(opts?: { webOnly?: boolean }): Promise<Plan[]> {
 /**
  * Returns a single plan by its ID.
  * webOnly: true → devuelve undefined si web_visible=false (bloquea checkout de planes ocultos).
+ *
+ * webOnly:true es también el modo que usa el checkout real (api/checkout/route.ts)
+ * para fijar el precio que se cobra en Stripe. Por eso, en ese modo, NUNCA cae al
+ * catálogo hardcodeado de `PLANS` (precios desactualizados) si Supabase falla o no
+ * encuentra el plan: se bloquea la compra (undefined → "Plan no disponible") en vez
+ * de arriesgar un cobro con un precio obsoleto y un pedido sin tariff_id real.
+ * El fallback para `webOnly:false` (admin/B2B, confirmación, emails) no cambia.
  */
 export async function getPlanById(id: string, opts?: { webOnly?: boolean }): Promise<Plan | undefined> {
   const webOnly = opts?.webOnly ?? false;
@@ -216,15 +223,13 @@ export async function getPlanById(id: string, opts?: { webOnly?: boolean }): Pro
     const { data, error } = await query.single();
 
     if (error || !data) {
-      const fallback = PLANS.find((p) => p.id === id);
-      if (fallback && webOnly && fallback.type === "dataonly") return undefined;
-      return fallback;
+      if (webOnly) return undefined;
+      return PLANS.find((p) => p.id === id);
     }
 
     return mapTariffToPlan(data as TariffRow);
   } catch {
-    const fallback = PLANS.find((p) => p.id === id);
-    if (fallback && webOnly && fallback.type === "dataonly") return undefined;
-    return fallback;
+    if (webOnly) return undefined;
+    return PLANS.find((p) => p.id === id);
   }
 }
