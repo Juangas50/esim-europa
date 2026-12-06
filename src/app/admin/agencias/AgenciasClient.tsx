@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react'
 import { createAgency, updateAgency, toggleAgencyActive, savePricing, getPricing, getAgencyOrders } from './actions'
 import { toast } from '@/lib/toast'
 import WalletPanel from './WalletPanel'
+import { usd } from '@/lib/wallet'
+import { fmtDateTime } from '@/lib/format'
 
 type Agency = { id: string; name: string; email: string; active: boolean }
 type Tariff = { id: string; name: string; type: string; data_gb: number; validity_days: number | null; badge: string }
@@ -226,6 +228,32 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
       {/* TAB PEDIDOS */}
       {tab === 'pedidos' && (
         <div>
+          {/* Resumen de la agencia (sin pedidos cancelados) */}
+          {(() => {
+            const valid = orders.filter(o => o.status !== 'cancelled')
+            const withCost = valid.filter(o => o.vodafone_cost != null)
+            const billed = valid.reduce((a, o) => a + Number(o.cost_at_time ?? 0), 0)
+            const vf = withCost.reduce((a, o) => a + Number(o.vodafone_cost), 0)
+            const margin = withCost.reduce((a, o) => a + Number(o.cost_at_time ?? 0) - Number(o.vodafone_cost), 0)
+            const cards: [string, string][] = [['Ventas', String(valid.length)], ['Facturado a la agencia', usd(billed)], ['Costo Vodafone', usd(vf)], ['Margen RUTA34', usd(margin)]]
+            return (
+              <div style={{ marginBottom: 16 }}>
+                <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
+                  {cards.map(([l, v]) => (
+                    <div key={l} style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 10, padding: '10px 14px' }}>
+                      <div style={{ fontSize: 10, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: 0.6 }}>{l}</div>
+                      <div style={{ fontSize: 20, fontWeight: 800, color: '#1B2F4E', fontVariantNumeric: 'tabular-nums' }}>{v}</div>
+                    </div>
+                  ))}
+                </div>
+                {valid.length > withCost.length && (
+                  <p style={{ fontSize: 11, color: '#64748B', margin: '6px 0 0' }}>
+                    {valid.length - withCost.length} pedido(s) sin costo de Vodafone guardado (vendidos antes de cargar los costos): no entran en el costo ni en el margen.
+                  </p>
+                )}
+              </div>
+            )
+          })()}
           {/* Filtros */}
           <div style={{ display: 'flex', gap: 10, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' }}>
             <div style={{ position: 'relative', flex: 1, maxWidth: 240 }}>
@@ -303,7 +331,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
                     <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 3 }}>{o.customer_name} {o.customer_lastname}</div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 6 }}>
                       <span style={{ fontSize: 12, color: '#64748B' }}>{o.tariffs?.name}</span>
-                      <span style={{ fontSize: 11, color: '#64748B' }}>{new Date(o.created_at).toLocaleDateString('es-AR')}</span>
+                      <span style={{ fontSize: 11, color: '#64748B' }} suppressHydrationWarning>{fmtDateTime(o.created_at)}</span>
                     </div>
                   </div>
                 )
@@ -311,11 +339,11 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
             </div>
           ) : (
             // Desktop: tabla
-            <div style={{ background: '#F8FAFC', borderRadius: 14, border: '1px solid #E2E8F0', overflow: 'hidden' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <div style={{ background: '#F8FAFC', borderRadius: 14, border: '1px solid #E2E8F0', overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 960 }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid #2D4A72' }}>
-                    {['Ref', 'Cliente', 'Tarifa', 'F. Compra', 'F. Activación', 'Estado'].map(h => (
+                    {['Ref', 'Cliente', 'Tarifa', 'Fecha y hora', 'Vendedor', 'Agencia paga', 'Vodafone', 'Margen', 'PVP ag.', 'F. Activación', 'Estado'].map(h => (
                       <th key={h} style={{ padding: '11px 16px', textAlign: 'left', fontSize: 10, color: '#64748B', fontWeight: 700, letterSpacing: 0.8, textTransform: 'uppercase' }}>{h}</th>
                     ))}
                   </tr>
@@ -328,7 +356,12 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
                         <td style={{ padding: '12px 16px', fontSize: 11, color: '#64748B', fontFamily: 'monospace' }}>{o.order_ref}</td>
                         <td style={{ padding: '12px 16px', fontSize: 13 }}>{o.customer_name} {o.customer_lastname}</td>
                         <td style={{ padding: '12px 16px', fontSize: 13 }}>{o.tariffs?.name}</td>
-                        <td style={{ padding: '12px 16px', fontSize: 12, color: '#64748B' }}>{new Date(o.created_at).toLocaleDateString('es-AR')}</td>
+                        <td style={{ padding: '12px 16px', fontSize: 12, color: '#64748B', whiteSpace: 'nowrap' }} suppressHydrationWarning>{fmtDateTime(o.created_at)}</td>
+                        <td style={{ padding: '12px 16px', fontSize: 12 }}>{o.seller_name ?? '—'}</td>
+                        <td style={{ padding: '12px 16px', fontSize: 12, fontVariantNumeric: 'tabular-nums' }}>{usd(Number(o.cost_at_time ?? 0))}</td>
+                        <td style={{ padding: '12px 16px', fontSize: 12, color: '#64748B', fontVariantNumeric: 'tabular-nums' }}>{o.vodafone_cost != null ? usd(Number(o.vodafone_cost)) : '—'}</td>
+                        <td style={{ padding: '12px 16px', fontSize: 12, fontWeight: 700, color: '#059669', fontVariantNumeric: 'tabular-nums' }}>{o.vodafone_cost != null ? usd(Number(o.cost_at_time ?? 0) - Number(o.vodafone_cost)) : '—'}</td>
+                        <td style={{ padding: '12px 16px', fontSize: 12, color: '#94A3B8', fontVariantNumeric: 'tabular-nums' }}>{usd(Number(o.pvp_at_time ?? 0))}</td>
                         <td style={{ padding: '12px 16px', fontSize: 12, color: '#64748B' }}>{o.activation_date || 'Inmediata'}</td>
                         <td style={{ padding: '12px 16px' }}>
                           <span style={{ background: st.bg, color: st.color, borderRadius: 6, padding: '3px 10px', fontSize: 11, fontWeight: 700 }}>{st.label}</span>

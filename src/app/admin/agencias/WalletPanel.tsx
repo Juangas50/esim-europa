@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { getWalletOverview, configureWallet, topupWallet, attachTopupInvoice, type WalletOverview } from './wallet-actions'
+import { getWalletOverview, configureWallet, topupWallet, attachTopupInvoice, adjustWallet, type WalletOverview } from './wallet-actions'
 import { toast } from '@/lib/toast'
 import { usd, withTimeout, TIMEOUT_MESSAGE, type BillingModel } from '@/lib/wallet'
 
@@ -18,6 +18,8 @@ export default function WalletPanel({ agencyId }: { agencyId: string }) {
   const [invoiceFor, setInvoiceFor] = useState<string | null>(null)
   const [inv, setInv] = useState({ number: '', date: todayStr(), url: '' })
   const [busy, setBusy] = useState(false)
+  const [adj, setAdj] = useState<{ mode: 'remove' | 'add'; amount: string; reason: string }>({ mode: 'remove', amount: '', reason: '' })
+  const [adjConfirm, setAdjConfirm] = useState(false)
 
   async function load() {
     const d = await getWalletOverview(agencyId)
@@ -109,6 +111,59 @@ export default function WalletPanel({ agencyId }: { agencyId: string }) {
               <button type="submit" disabled={busy} style={{ ...btn('#C9973A', '#1B2F4E'), opacity: busy ? 0.6 : 1 }}>{busy ? 'Registrando…' : 'Confirmar recarga'}</button>
             </form>
           </section>
+
+          {/* Ajustar saldo (corregir errores) */}
+          {(() => {
+            const amt = Number(adj.amount.replace(',', '.'))
+            const validAmt = Number.isFinite(amt) && amt > 0
+            const tooMuch = adj.mode === 'remove' && validAmt && amt > data.balance
+            const reasonOk = adj.reason.trim().length >= 10
+            const after = validAmt ? data.balance + (adj.mode === 'remove' ? -amt : amt) : data.balance
+            const ready = validAmt && reasonOk && !tooMuch
+            return (
+              <section style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: 16 }}>
+                <div style={{ fontWeight: 800, fontSize: 14 }}>Ajustar saldo (corregir un error)</div>
+                <p style={{ color: '#64748B', fontSize: 12, margin: '4px 0 12px' }}>
+                  Quita o añade saldo con un movimiento «Ajuste» en el libro. El motivo es obligatorio y queda solo en la auditoría de admin: la agencia ve el movimiento, no el motivo. El saldo nunca puede quedar en negativo.
+                  Si el saldo que quitas ya estaba facturado en Qonto, emite allí una nota de crédito.
+                </p>
+                <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
+                  {(['remove', 'add'] as const).map(m => (
+                    <button key={m} type="button" onClick={() => { setAdj({ ...adj, mode: m }); setAdjConfirm(false) }}
+                      style={{ ...btn(adj.mode === m ? '#1B2F4E' : '#fff', adj.mode === m ? '#fff' : '#1B2F4E'), border: '1.5px solid #1B2F4E' }}>
+                      {m === 'remove' ? 'Quitar saldo' : 'Añadir saldo'}
+                    </button>
+                  ))}
+                </div>
+                <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'minmax(120px, 1fr) minmax(200px, 3fr)' }}>
+                  <label style={{ fontSize: 12, fontWeight: 700, color: '#64748B' }}>Monto (USD)
+                    <input style={{ ...inp, marginTop: 4 }} inputMode="decimal" value={adj.amount} onChange={e => { setAdj({ ...adj, amount: e.target.value }); setAdjConfirm(false) }} />
+                  </label>
+                  <label style={{ fontSize: 12, fontWeight: 700, color: '#64748B' }}>Motivo (mínimo 10 caracteres)
+                    <input style={{ ...inp, marginTop: 4 }} placeholder="Ej.: se recargó de más por error" value={adj.reason} onChange={e => { setAdj({ ...adj, reason: e.target.value }); setAdjConfirm(false) }} />
+                  </label>
+                </div>
+                {tooMuch && <p role="alert" style={{ color: '#B42318', fontSize: 12, fontWeight: 700, margin: '8px 0 0' }}>No puedes quitar más que el saldo actual ({usd(data.balance)}).</p>}
+                {!adjConfirm ? (
+                  <button type="button" disabled={!ready || busy} onClick={() => setAdjConfirm(true)} style={{ ...btn('#1B2F4E', '#fff'), marginTop: 12, opacity: ready ? 1 : 0.5 }}>Revisar ajuste</button>
+                ) : (
+                  <div style={{ marginTop: 12, background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 10, padding: 12 }}>
+                    <div style={{ fontSize: 13, marginBottom: 10 }}>
+                      Vas a <b>{adj.mode === 'remove' ? 'quitar' : 'añadir'} {usd(amt)}</b>. El saldo pasará de <b>{usd(data.balance)}</b> a <b>{usd(after)}</b>.
+                    </div>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      <button type="button" disabled={busy} style={btn('#B42318', '#fff')}
+                        onClick={async () => {
+                          const ok = await run(() => adjustWallet(agencyId, adj.mode === 'remove' ? -amt : amt, adj.reason), `Ajuste registrado. Saldo: ${usd(after)}`)
+                          if (ok) { setAdj({ mode: 'remove', amount: '', reason: '' }); setAdjConfirm(false) }
+                        }}>{busy ? 'Registrando…' : 'Confirmar ajuste'}</button>
+                      <button type="button" disabled={busy} style={{ ...btn('#fff', '#1B2F4E'), border: '1.5px solid #CFC5B2' }} onClick={() => setAdjConfirm(false)}>Volver</button>
+                    </div>
+                  </div>
+                )}
+              </section>
+            )
+          })()}
 
           {/* Recargas y facturas de Qonto */}
           <section>

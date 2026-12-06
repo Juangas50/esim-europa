@@ -3,7 +3,9 @@
 import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/auth/require-role'
 import { revalidatePath } from 'next/cache'
-import { walletErrorMessage, type BillingModel } from '@/lib/wallet'
+import { walletErrorMessage, usd, type BillingModel } from '@/lib/wallet'
+import { sendEmail } from '@/lib/email/send'
+import { emailSaldoBajo } from '@/lib/email/templates'
 
 // IMPORTANTE: estas acciones llaman a las funciones SQL con el cliente de SESIÓN (no service_role):
 // las funciones validan auth.uid() y que el rol sea admin, y dejan al usuario en la auditoría.
@@ -83,6 +85,38 @@ export async function attachTopupInvoice(topupId: string, number: string, date: 
     p_topup_id: topupId, p_invoice_number: number, p_invoice_date: date, p_invoice_url: url,
   })
   if (error) return { ok: false, error: walletErrorMessage(error.message) }
+  revalidatePath('/admin/agencias')
+  return { ok: true }
+}
+
+/**
+ * Corrige el saldo de una agencia prepago (quitar o añadir) con un movimiento de tipo "Ajuste".
+ * amount < 0 quita saldo, amount > 0 lo añade. El motivo es obligatorio y queda solo en la auditoría.
+ * El saldo nunca puede quedar en negativo (lo garantiza la función SQL).
+ */
+export async function adjustWallet(agencyId: string, amount: number, reason: string): Promise<Res> {
+  await requireAdmin()
+  if (!UUID_RE.test(agencyId)) return { ok: false, error: 'Agencia inválida.' }
+  if (typeof amount !== 'number' || !Number.isFinite(amount) || amount === 0) return { ok: false, error: 'Indica un monto distinto de cero.' }
+  const supabase = await createClient()
+  const { data, error } = await supabase.rpc('admin_adjust_wallet', { p_agency_id: agencyId, p_amount: amount, p_reason: reason })
+  if (error) {
+    if (error.message.includes('INSUFFICIENT_BALANCE')) {
+      return { ok: false, error: 'El saldo no alcanza para quitar ese monto: el saldo nunca puede quedar en negativo.' }
+    }
+    return { ok: false, error: walletErrorMessage(error.message) }
+  }
+  const r = data as { balance_after: number; low_balance_alert: boolean; low_balance_threshold: number | null }
+  // Si el ajuste deja el saldo por debajo del umbral, se avisa a la agencia igual que tras una venta
+  if (r.low_balance_alert) {
+    try {
+      const { data: ag } = await supabase.from('agencies').select('name, email').eq('id', agencyId).maybeSingle()
+      if (ag?.email) {
+        const t = emailSaldoBajo({ agencyName: ag.name, balance: usd(r.balance_after), threshold: usd(r.low_balance_threshold) })
+        await sendEmail(ag.email, t.subject, t.html)
+      }
+    } catch (err) { console.error('[adjustWallet] aviso de saldo bajo falló:', err) }
+  }
   revalidatePath('/admin/agencias')
   return { ok: true }
 }
