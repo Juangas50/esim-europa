@@ -99,7 +99,7 @@ export default function CookieBanner() {
                   {copy.text}{" "}
                   <a
                     href={`/${locale}/cookies`}
-                    className="text-[var(--color-coral)] font-semibold hover:underline"
+                    className="text-[var(--color-navy)] font-semibold underline underline-offset-2"
                   >
                     {copy.more}
                   </a>
@@ -110,7 +110,7 @@ export default function CookieBanner() {
               <div className="flex flex-col sm:flex-row gap-2">
                 <button
                   onClick={() => handleConsent("accepted")}
-                  className="flex-1 py-2.5 px-5 rounded-xl bg-[var(--color-coral)] text-[var(--color-navy)] text-sm font-bold hover:bg-[var(--color-coral-hover)] active:scale-[0.97] transition-all"
+                  className="flex-1 py-2.5 px-5 rounded-xl bg-[var(--color-coral)] text-[var(--color-ink)] text-sm font-bold hover:bg-[var(--color-coral-hover)] active:scale-[0.97] transition-all"
                   style={{ transition: "transform 150ms cubic-bezier(0.23,1,0.32,1), background-color 200ms ease" }}
                 >
                   {copy.accept}

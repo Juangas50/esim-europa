@@ -40,8 +40,8 @@ export default function PlanCard({
     >
       {/* Etiqueta de plan destacado (solo si el plan viene marcado is_popular) */}
       {isPopular && (
-        <span className="absolute -top-3 left-5 rounded-sm bg-[var(--color-coral)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-navy)] whitespace-nowrap">
-          Más elegido
+        <span className="absolute -top-3 left-5 rounded-sm bg-[var(--color-coral)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-ink)] whitespace-nowrap">
+          {t('mostChosen')}
         </span>
       )}
 
@@ -54,7 +54,7 @@ export default function PlanCard({
           <span className="display-number text-6xl lg:text-[64px]">{plan.data_gb}</span>
           <span className="text-xl font-extrabold text-[var(--color-navy)]">GB</span>
         </div>
-        <p className="route-label text-[var(--color-ink-2)] mt-2">España</p>
+        <p className="route-label text-[var(--color-ink-2)] mt-2">{t('spain')}</p>
       </div>
 
       {/* Línea de jerarquía */}
@@ -68,29 +68,30 @@ export default function PlanCard({
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 mb-1">
                 <p className="text-[15px] font-bold text-[var(--color-navy)] leading-tight">
-                  {plan.eu_data_gb} GB en Europa
+                  {t('gbInEurope', { gb: plan.eu_data_gb })}
                 </p>
                 <PremiumTooltip
-                  title="Cómo funcionan tus datos en Europa"
+                  title={t('euTip.title')}
                   content={
                     <div className="space-y-3 text-sm text-[var(--color-ink)]">
                       <p className="leading-relaxed">
-                        Tu plan incluye <strong>{plan.data_gb} GB</strong> totales. Cuando viajes por los países
-                        incluidos fuera de España, podrás utilizar hasta <strong>{plan.eu_data_gb} GB</strong> de esos
-                        mismos <strong>{plan.data_gb} GB</strong>.
+                        {t.rich('euTip.body', {
+                          total: plan.data_gb,
+                          eu: plan.eu_data_gb,
+                          b: (chunks) => <strong>{chunks}</strong>,
+                        })}
                       </p>
                       <p className="leading-relaxed font-semibold text-[var(--color-navy)]">
-                        No son GB adicionales
+                        {t('euTip.notExtra')}
                       </p>
                       <p className="text-xs text-[var(--color-ink-2)]">
-                        Una vez que uses los {plan.eu_data_gb} GB en roaming, solo podrás seguir usando datos dentro de
-                        España.
+                        {t('euTip.afterRoaming', { eu: plan.eu_data_gb })}
                       </p>
                     </div>
                   }
-                  footer="Los datos se cuentan en forma conjunta desde cualquier país."
+                  footer={t('euTip.footer')}
                   cta={{
-                    label: 'Ver países incluidos',
+                    label: t('euTip.cta'),
                     onClick: () => {
                       window.location.hash = 'como-funciona'
                     },
@@ -99,7 +100,7 @@ export default function PlanCard({
                 >
                   <button
                     className="inline-flex items-center justify-center w-4 h-4 rounded-full text-[var(--color-navy)] hover:text-[var(--color-coral)] transition-colors"
-                    aria-label="Cómo funcionan los datos cuando viajo por Europa"
+                    aria-label={t('euTip.title')}
                     type="button"
                   >
                     <Info size={10} weight="bold" />
@@ -107,7 +108,7 @@ export default function PlanCard({
                 </PremiumTooltip>
               </div>
               <p className="text-[12px] text-[var(--color-ink-2)] leading-tight">
-                incluidos dentro de tus {plan.data_gb} GB
+                {t('includedWithin', { gb: plan.data_gb })}
               </p>
             </div>
           </div>
@@ -120,30 +121,30 @@ export default function PlanCard({
         <div className="flex items-center gap-3">
           <Icon name="llamadas" size="sm" />
           <span className="text-[13px] font-medium text-[var(--color-ink)] flex-1">
-            Llamadas España ↔ Latinoamérica
+            {t('callsLatam')}
           </span>
           <PremiumTooltip
-            title="Llamadas incluidas"
+            title={t('callsTip.title')}
             content={
               <div className="space-y-4">
                 <div>
                   <p className="text-xs text-[var(--color-ink)] leading-relaxed mb-3">
-                    Todas las tarifas incluyen:
+                    {t('callsTip.allInclude')}
                   </p>
                   <ul className="space-y-2">
                     <li className="flex items-start gap-2 text-xs text-[var(--color-ink)]">
                       <CheckCircle size={16} weight="fill" className="text-[var(--color-success)] shrink-0" />
-                      <span>Llamadas ilimitadas dentro de España</span>
+                      <span>{t('callsTip.unlimitedSpain')}</span>
                     </li>
                     <li className="flex items-start gap-2 text-xs text-[var(--color-ink)]">
                       <CheckCircle size={16} weight="fill" className="text-[var(--color-success)] shrink-0" />
-                      <span>Minutos internacionales incluidos</span>
+                      <span>{t('callsTip.intlMinutes')}</span>
                     </li>
                   </ul>
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-[var(--color-navy)] mb-2">
-                    Destinos destacados
+                    {t('callsTip.featured')}
                   </p>
                   <div className="grid grid-cols-3 gap-2">
                     {[
@@ -162,15 +163,12 @@ export default function PlanCard({
                       </div>
                     ))}
                   </div>
-                  <p className="text-xs text-[var(--color-ink-2)] mt-2">
-                    Más de 60 destinos internacionales.
-                  </p>
                 </div>
               </div>
             }
-            footer="Los minutos disponibles dependen de la tarifa contratada y del país de destino."
+            footer={t('callsTip.footer')}
             cta={{
-              label: 'Ver detalle completo',
+              label: t('callsTip.cta'),
               onClick: () => {
                 window.location.hash = 'faq-international_calls'
               },
@@ -188,7 +186,7 @@ export default function PlanCard({
           <div className="flex items-center gap-3">
             <Icon name="duracion" size="sm" />
             <span className="text-[13px] font-medium text-[var(--color-ink)]">
-              {plan.duration_days} días
+              {t('days', { days: plan.duration_days })}
             </span>
           </div>
         )}
@@ -200,7 +198,7 @@ export default function PlanCard({
           {formatUSD(plan.price_usd)}
         </p>
         <p className="route-label text-[var(--color-ink-2)]">
-          por {plan.duration_days} días
+          {t('perDays', { days: plan.duration_days })}
         </p>
       </div>
 
@@ -219,8 +217,8 @@ export default function PlanCard({
         }}
         className={`w-full inline-flex items-center justify-center gap-2 py-3 rounded-md font-bold uppercase tracking-[0.06em] text-[13px] text-center transition-colors motion-safe:active:scale-[0.98] ${
           isPopular
-            ? 'bg-[var(--color-coral)] text-[var(--color-navy)] hover:bg-[var(--color-coral-hover)]'
-            : 'border border-[var(--color-navy)] text-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-white'
+            ? 'bg-[var(--color-coral)] text-[var(--color-ink)] hover:bg-[var(--color-coral-hover)]'
+            : 'border border-[var(--color-navy)] text-[var(--color-ink)] hover:bg-[var(--color-navy)] hover:text-white'
         }`}
       >
         {t('buyPlan')} <ArrowRight size={14} weight="bold" />

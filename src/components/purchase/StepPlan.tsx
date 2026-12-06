@@ -206,8 +206,8 @@ export default function StepPlan({ plans, initialPlanId, onNext }: StepPlanProps
                 whileTap={{ scale: 0.95 }}
                 className={`w-11 h-11 rounded-md font-extrabold text-sm transition-colors duration-150 ${
                   quantity === n
-                    ? "bg-[var(--color-coral)] text-[var(--color-navy)]"
-                    : "bg-white border border-[var(--color-border)] text-[var(--color-navy)] hover:border-[var(--color-navy)]"
+                    ? "bg-[var(--color-coral)] text-[var(--color-ink)]"
+                    : "bg-white border border-[var(--color-border)] text-[var(--color-ink)] hover:border-[var(--color-navy)]"
                 }`}
               >
                 {n}

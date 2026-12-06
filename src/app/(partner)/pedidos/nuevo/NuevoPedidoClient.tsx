@@ -27,7 +27,7 @@ const maxActivation = () => { const d = new Date(); d.setFullYear(d.getFullYear(
 const maxDob = () => { const d = new Date(); d.setFullYear(d.getFullYear() - 18); return d.toISOString().slice(0, 10) }
 const blank = (): FormState => ({ nombre: '', apellido: '', pasaporte: '', nac: 'Argentina', dob: '', email: '', when: 'now', fecha: '' })
 
-const C = { navy: '#1B2F4E', navy2: '#364863', gold: '#F26B4A', cream: '#F0ECE5', line: '#D8D2C7', line2: '#D8D2C7', muted: '#59677C', ok: '#1F8A4C', bad: '#C62828' }
+const C = { navy: '#1B2F4E', navy2: '#364863', gold: '#F26B4A', cream: '#F0ECE5', line: '#D8D2C7', line2: '#D8D2C7', muted: '#59677C', ok: '#187A42', bad: '#C62828' }
 const FONT_DISPLAY = "var(--font-sans)"
 
 export default function NuevoPedidoClient({ tariffs, pricing, agencyId, billingModel, initialBalance, threshold, recent }: Props) {

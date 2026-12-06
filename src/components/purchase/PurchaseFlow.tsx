@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
+import Link from "next/link";
 import { Check } from "@phosphor-icons/react";
 import Logo from "@/components/ui/Logo";
 import { RouteProgress } from "@/components/ui/Markers";
@@ -24,6 +25,7 @@ interface PurchaseFlowProps {
 
 export default function PurchaseFlow({ plans, initialPlanId, compatibleWith }: PurchaseFlowProps) {
   const t = useTranslations("purchase");
+  const locale = useLocale();
 
   // If the user clicked "Buy plan" on the landing, skip the plan-picker entirely
   const initialPlan = initialPlanId
@@ -64,9 +66,9 @@ export default function PurchaseFlow({ plans, initialPlanId, compatibleWith }: P
 
         {/* Header */}
         <div className="mb-12">
-          <a href="/" className="inline-flex items-center mb-8" aria-label="RUTA34">
+          <Link href={`/${locale}`} className="inline-flex items-center mb-8" aria-label="RUTA34">
             <Logo variant="primary" className="h-9" />
-          </a>
+          </Link>
 
           <motion.div
             initial={{ opacity: 0, y: -8 }}

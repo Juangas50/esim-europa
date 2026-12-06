@@ -11,6 +11,7 @@ const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 export default function Footer() {
   const t = useTranslations("footer");
+  const tm = useTranslations("misc");
   const locale = useLocale();
   const year = new Date().getFullYear();
 
@@ -30,7 +31,7 @@ export default function Footer() {
           {/* Brand Section */}
           <div className="sm:col-span-2 lg:col-span-1">
             <Logo variant="negative" className="h-10 mb-6" />
-            <p className="text-white/60 text-sm leading-relaxed mb-6">
+            <p className="text-white/75 text-sm leading-relaxed mb-6">
               {t("tagline")}
             </p>
             <a
@@ -45,7 +46,7 @@ export default function Footer() {
 
           {/* Company Links */}
           <div>
-            <h4 className="eyebrow !text-white/50 mb-6">
+            <h4 className="eyebrow !text-white/70 mb-6">
               {t("company")}
             </h4>
             <ul className="space-y-3">
@@ -70,7 +71,7 @@ export default function Footer() {
 
           {/* Legal Links */}
           <div>
-            <h4 className="eyebrow !text-white/50 mb-6">
+            <h4 className="eyebrow !text-white/70 mb-6">
               {t("legal")}
             </h4>
             <ul className="space-y-3">
@@ -93,7 +94,7 @@ export default function Footer() {
 
           {/* Additional Info */}
           <div>
-            <h4 className="eyebrow !text-white/50 mb-6">
+            <h4 className="eyebrow !text-white/70 mb-6">
               {t("support")}
             </h4>
             <ul className="space-y-3">
@@ -102,15 +103,15 @@ export default function Footer() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-white/60 hover:text-white transition-colors"
+                  className="text-sm text-white/75 hover:text-white transition-colors"
                 >
-                  WhatsApp 24/7
+                  {tm("whatsappHours")}
                 </a>
               </li>
               <li>
                 <a
                   href="#contact"
-                  className="text-sm text-white/60 hover:text-white transition-colors"
+                  className="text-sm text-white/75 hover:text-white transition-colors"
                 >
                   Email Support
                 </a>
@@ -128,7 +129,7 @@ export default function Footer() {
           transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
           className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-8"
         >
-          <p className="text-xs text-white/50">
+          <p className="text-xs text-white/70">
             © {year} RUTA34 Telecom. {t("rights")}
           </p>
 
@@ -138,7 +139,7 @@ export default function Footer() {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/60 hover:text-[var(--color-coral)] transition-colors"
+              className="text-white/75 hover:text-[var(--color-coral)] transition-colors"
               aria-label="Instagram"
             >
               <InstagramLogo size={28} weight="bold" />
@@ -147,17 +148,17 @@ export default function Footer() {
               href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/60 hover:text-[var(--color-coral)] transition-colors"
+              className="text-white/75 hover:text-[var(--color-coral)] transition-colors"
               aria-label="Facebook"
             >
               <FacebookLogo size={28} weight="bold" />
             </a>
           </div>
 
-          <p className="text-xs text-white/50">
-            Hecho con {" "}
+          <p className="text-xs text-white/70">
+            {tm("madeWith")}{" "}
             <span className="text-[var(--color-coral)]"><Glyph e="♥" size={20} /></span>
-            {" "} para viajeros
+            {" "}{tm("forTravelers")}
           </p>
         </motion.div>
 

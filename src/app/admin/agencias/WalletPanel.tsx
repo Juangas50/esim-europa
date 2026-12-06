@@ -177,7 +177,7 @@ export default function WalletPanel({ agencyId }: { agencyId: string }) {
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
                   <div style={{ fontSize: 13 }}><b style={{ fontVariantNumeric: 'tabular-nums' }}>{usd(t.amount)}</b> · {t.payment_date} · <span style={{ fontFamily: 'monospace' }}>{t.payment_reference}</span></div>
                   {t.invoice_number
-                    ? <span style={{ fontSize: 12, fontWeight: 700, color: '#1F8A4C' }}>Factura {t.invoice_number}{t.invoice_url && <> · <a href={t.invoice_url} target="_blank" rel="noopener noreferrer" style={{ color: '#1B2F4E' }}>PDF</a></>}</span>
+                    ? <span style={{ fontSize: 12, fontWeight: 700, color: '#187A42' }}>Factura {t.invoice_number}{t.invoice_url && <> · <a href={t.invoice_url} target="_blank" rel="noopener noreferrer" style={{ color: '#1B2F4E' }}>PDF</a></>}</span>
                     : <button style={btn('#1B2F4E', '#fff')} onClick={() => { setInvoiceFor(invoiceFor === t.id ? null : t.id); setInv({ number: '', date: todayStr(), url: '' }) }}>Falta la factura de Qonto: adjuntar</button>}
                 </div>
                 {invoiceFor === t.id && (
@@ -204,7 +204,7 @@ export default function WalletPanel({ agencyId }: { agencyId: string }) {
                     <tr key={m.id} style={{ borderTop: '1px solid #D8D2C7' }}>
                       <td style={{ padding: '8px 12px' }}>{fmtDayTime(m.created_at)}</td>
                       <td style={{ padding: '8px 12px' }}>{KIND[m.kind] ?? m.kind}{m.order_ref && <span style={{ color: '#59677C' }}> · {m.order_ref}</span>}</td>
-                      <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, color: m.amount > 0 ? '#1F8A4C' : '#C62828', fontVariantNumeric: 'tabular-nums' }}>{m.amount > 0 ? '+' : ''}{usd(m.amount)}</td>
+                      <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, color: m.amount > 0 ? '#187A42' : '#C62828', fontVariantNumeric: 'tabular-nums' }}>{m.amount > 0 ? '+' : ''}{usd(m.amount)}</td>
                       <td style={{ padding: '8px 12px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{usd(m.balance_after)}</td>
                     </tr>
                   ))}

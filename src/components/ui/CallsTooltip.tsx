@@ -44,9 +44,6 @@ const CALLS_CONTENT = (
           </div>
         ))}
       </div>
-      <p className="text-xs text-[var(--color-ink-2)] mt-2">
-        Más de 60 destinos internacionales.
-      </p>
     </div>
   </div>
 );

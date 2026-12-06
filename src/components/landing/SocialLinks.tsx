@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { InstagramLogo, FacebookLogo } from "@phosphor-icons/react";
 import { INSTAGRAM_URL, FACEBOOK_URL } from "@/config/constants";
@@ -20,6 +21,7 @@ const SOCIALS = [
 ] as const;
 
 export default function SocialLinks() {
+  const tm = useTranslations("misc");
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -40,10 +42,10 @@ export default function SocialLinks() {
 
           <div>
             <p className="text-sm font-bold text-[var(--color-navy)] mb-2">
-              Síguenos en redes
+              {tm("followUs")}
             </p>
             <p className="text-xs text-[var(--color-ink-2)]">
-              Consejos de viaje y novedades
+              {tm("followSub")}
             </p>
           </div>
 

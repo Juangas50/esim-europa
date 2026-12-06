@@ -32,8 +32,8 @@ export function Marker34({
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center rounded-full font-extrabold text-white leading-none",
-        tone === "coral" ? "bg-[var(--color-coral)]" : "bg-[var(--color-navy)]",
+        "inline-flex items-center justify-center rounded-full font-extrabold leading-none",
+        tone === "coral" ? "bg-[var(--color-coral)] text-[var(--color-ink)]" : "bg-[var(--color-navy)] text-white",
         className
       )}
       aria-hidden

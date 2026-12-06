@@ -138,7 +138,7 @@ export default function FAQPage() {
           className="mb-16"
         >
           <p className="text-lg text-[var(--color-ink-2)] leading-relaxed max-w-2xl">
-            Si tu pregunta no está aquí, siempre puedes contactarnos por WhatsApp. Nuestro equipo está disponible 24/7 para ayudarte.
+            Si tu pregunta no está aquí, siempre puedes contactarnos por WhatsApp. Nuestro equipo te atiende de lunes a sábado, de 8 a 21 h (hora de España).
           </p>
         </motion.div>
 
@@ -203,7 +203,7 @@ export default function FAQPage() {
           <span>•</span>
           <span>Tus datos protegidos</span>
           <span>•</span>
-          <span>Soporte 24/7</span>
+          <span>Soporte L-S 8 a 21 h (ES)</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

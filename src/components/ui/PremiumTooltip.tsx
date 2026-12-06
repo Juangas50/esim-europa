@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef, useEffect, useLayoutEffect, useCallback, useId } from "react";
+import { createPortal } from "react-dom";
 
 interface PremiumTooltipProps {
   title: string;
@@ -27,6 +27,41 @@ export default function PremiumTooltip({
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
+  const tooltipId = useId();
+  const [pos, setPos] = useState<{ top: number; left: number; width: number } | null>(null);
+
+  // Posición en coordenadas de viewport (portal + fixed): no la recorta ningún
+  // overflow de las tarjetas y nunca se sale de la pantalla. Se coloca arriba
+  // del disparador y se invierte hacia abajo si no hay espacio.
+  const updatePosition = useCallback(() => {
+    const trigger = triggerRef.current;
+    const tip = tooltipRef.current;
+    if (!trigger || !tip) return;
+    const margin = 8;
+    const rect = trigger.getBoundingClientRect();
+    const width = Math.min(380, window.innerWidth - margin * 2);
+    const height = tip.offsetHeight;
+    const left = Math.min(
+      Math.max(rect.left + rect.width / 2 - width / 2, margin),
+      window.innerWidth - width - margin
+    );
+    const above = rect.top - height - margin >= margin;
+    const top = above
+      ? rect.top - height - margin
+      : Math.min(rect.bottom + margin, Math.max(margin, window.innerHeight - height - margin));
+    setPos({ top, left, width });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [isOpen, updatePosition]);
 
   // Close tooltip when clicking outside
   useEffect(() => {
@@ -71,27 +106,29 @@ export default function PremiumTooltip({
       <button
         ref={triggerRef}
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center justify-center w-5 h-5 text-sm font-bold text-[var(--color-coral)] hover:text-[var(--color-navy)] transition-colors cursor-help"
-        aria-label="More information"
+        className="inline-flex items-center justify-center w-6 h-6 text-sm font-bold text-[var(--color-navy)] hover:text-[var(--color-ink-2)] transition-colors cursor-help rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-navy)]"
+        aria-label={title}
         aria-expanded={isOpen}
+        aria-describedby={isOpen ? tooltipId : undefined}
         type="button"
       >
         {icon}
       </button>
 
-      {/* Tooltip - Opens upward */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
+      {isOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
             ref={tooltipRef}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="absolute z-50 left-1/2 -translate-x-1/2 w-[90vw] sm:w-[340px] md:w-[380px] p-6 rounded-[20px] bg-[var(--color-cream)] border border-[var(--color-border)] shadow-lg mb-2"
+            id={tooltipId}
+            role="tooltip"
+            className="fixed z-[1000] p-5 rounded-lg bg-[var(--color-cream)] border border-[var(--color-line)] max-h-[calc(100vh-16px)] overflow-y-auto"
             style={{
-              boxShadow: "0 8px 24px rgba(27, 47, 78, 0.08)",
-              bottom: "100%",
+              top: pos?.top ?? 0,
+              left: pos?.left ?? 0,
+              width: pos?.width ?? "min(380px, calc(100vw - 16px))",
+              visibility: isOpen && pos ? "visible" : "hidden",
+              boxShadow: "0 4px 12px rgba(27, 47, 78, 0.10)",
             }}
           >
             {/* Title */}
@@ -123,7 +160,7 @@ export default function PremiumTooltip({
             {cta && cta.href && (
               <a
                 href={cta.href}
-                className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-coral)] hover:text-[var(--color-navy)] transition-colors group"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-navy)] underline underline-offset-4 hover:text-[var(--color-ink-2)] transition-colors group"
               >
                 {cta.label}
                 <span className="group-hover:translate-x-1 transition-transform">
@@ -135,7 +172,7 @@ export default function PremiumTooltip({
               <button
                 onClick={cta.onClick}
                 type="button"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-coral)] hover:text-[var(--color-navy)] transition-colors group cursor-pointer"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-navy)] underline underline-offset-4 hover:text-[var(--color-ink-2)] transition-colors group cursor-pointer"
               >
                 {cta.label}
                 <span className="group-hover:translate-x-1 transition-transform">
@@ -143,9 +180,9 @@ export default function PremiumTooltip({
                 </span>
               </button>
             )}
-          </motion.div>
+          </div>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   );
 }

@@ -135,7 +135,7 @@ export default function UsuariosClient() {
                 borderRadius: 8,
                 padding: '12px 14px',
                 fontSize: 13,
-                color: message.type === 'success' ? '#1F8A4C' : '#C62828',
+                color: message.type === 'success' ? '#187A42' : '#C62828',
               }}
             >
               <Glyph e={message.type === "success" ? "✅" : "⚠️"} size={15} />{" "}

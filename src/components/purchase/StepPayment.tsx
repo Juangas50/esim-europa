@@ -238,7 +238,7 @@ export default function StepPayment({ plan, formData, onBack }: StepPaymentProps
 
         {/* Info Stripe */}
         <p className="text-xs text-[var(--color-ink-2)] text-center">
-          El pago se procesa de forma segura con Stripe. Podés pagar con tarjeta, Apple Pay o Link si están disponibles.
+          El pago se procesa de forma segura con Stripe. Podés pagar con tarjeta de crédito o débito.
         </p>
 
         {/* Checkbox de T&C */}

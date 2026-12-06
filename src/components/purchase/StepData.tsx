@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod/v4";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { ArrowLeft, ArrowRight, WarningCircle, CheckCircle } from "@phosphor-icons/react";
 import Button from "@/components/ui/Button";
 import PurchaseFAQ from "@/components/purchase/PurchaseFAQ";
@@ -51,23 +51,23 @@ const isValidActivationDate = (date: string) => {
   return d >= today && d <= maxDate;
 };
 
-const schema = z.object({
-  customer_name: z.string().min(2, "Ingresá tu nombre"),
-  customer_lastname: z.string().min(2, "Ingresá tu apellido"),
-  customer_email: z.string().email("Email inválido"),
-  confirm_email: z.string().email("Confirmá tu email"),
-  customer_country: z.string().min(1, "Seleccioná tu país"),
-  customer_passport: z.string().min(5, "Ingresá un número de pasaporte válido"),
+const makeSchema = (tv: (key: string) => string) => z.object({
+  customer_name: z.string().trim().min(2, tv("err.name")),
+  customer_lastname: z.string().trim().min(2, tv("err.lastname")),
+  customer_email: z.string().trim().email(tv("err.email")),
+  confirm_email: z.string().trim().email(tv("err.confirmEmail")),
+  customer_country: z.string().min(1, tv("err.country")),
+  customer_passport: z.string().trim().min(5, tv("err.passport")),
   customer_dob: z.string().refine((d) => isAdult(d), {
-    message: "Debes ser mayor de 18 años para contratar una eSIM",
+    message: tv("err.adult"),
   }),
   activation_type: z.enum(["now", "schedule"]),
   activation_date: z.string().optional(),
   device_confirmed: z.boolean().refine((v) => v === true, {
-    message: "Confirmá que tu celular es compatible antes de continuar",
+    message: tv("err.device"),
   }),
-}).refine((d) => d.customer_email === d.confirm_email, {
-  message: "Los emails no coinciden. Revisalos para que podamos enviarte los QR",
+}).refine((d) => d.customer_email.trim() === d.confirm_email.trim(), {
+  message: tv("err.emailMismatch"),
   path: ["confirm_email"],
 }).refine((d) => {
   if (d.activation_type === "schedule" && !isValidActivationDate(d.activation_date ?? "")) {
@@ -75,11 +75,11 @@ const schema = z.object({
   }
   return true;
 }, {
-  message: "La fecha de activación debe ser hoy o en el futuro (máximo 365 días)",
+  message: tv("err.date"),
   path: ["activation_date"],
 });
 
-type FormValues = z.infer<typeof schema>;
+type FormValues = z.infer<ReturnType<typeof makeSchema>>;
 
 interface StepDataProps {
   plan: Plan;
@@ -98,11 +98,11 @@ function FieldError({ message }: { message?: string }) {
   );
 }
 
-function Label({ children, required }: { children: React.ReactNode; required?: boolean }) {
+function Label({ children, required, htmlFor }: { children: React.ReactNode; required?: boolean; htmlFor?: string }) {
   return (
-    <label className="block text-sm font-semibold text-[var(--color-navy)] mb-2">
+    <label htmlFor={htmlFor} className="block text-sm font-semibold text-[var(--color-navy)] mb-2">
       {children}
-      {required && <span className="text-[var(--color-coral)] ml-0.5">*</span>}
+      {required && <span className="text-[var(--color-error)] ml-0.5" aria-hidden="true">*</span>}
     </label>
   );
 }
@@ -139,6 +139,9 @@ const calculateExpiryDate = (activationDate: string): string => {
 export default function StepData({ plan, initialData, onNext, onBack }: StepDataProps) {
   const t = useTranslations("purchase");
   const tCountries = useTranslations("purchase.countries");
+  const tv = useTranslations("checkoutForm");
+  const locale = useLocale();
+  const [attempted, setAttempted] = useState(false);
   const [quantity, setQuantity] = useState(initialData.quantity ?? 1);
   const [substep, setSubstep] = useState(1); // 1: básico, 2: validación, 3: activación
   const [tripDate, setTripDate] = useState<string>(""); // Fecha del viaje (para recomendación)
@@ -156,7 +159,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
     formState: { errors, isValid, touchedFields },
     trigger,
   } = useForm<FormValues>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(makeSchema(tv)),
     mode: "onChange",
     reValidateMode: "onChange",
     defaultValues: {
@@ -172,6 +175,10 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
       device_confirmed: initialData.device_confirmed ?? false,
     },
   });
+
+  // Muestra el error si el campo fue tocado o si el usuario ya intentó avanzar.
+  const err = (name: keyof FormValues) =>
+    touchedFields[name] || attempted ? errors[name]?.message : undefined;
 
   // Auto-focus en campo con error
   useEffect(() => {
@@ -279,7 +286,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all ${
                   substep >= step
-                    ? "bg-[var(--color-coral)] text-[var(--color-navy)]"
+                    ? "bg-[var(--color-coral)] text-[var(--color-ink)]"
                     : "bg-[var(--color-cream)] text-[var(--color-ink-2)]"
                 }`}
               >
@@ -317,8 +324,8 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                     }}
                     className={`w-11 h-11 rounded-lg font-extrabold text-sm transition-all duration-150 ${
                       quantity === n
-                        ? "bg-[var(--color-coral)] text-[var(--color-navy)]"
-                        : "bg-[var(--color-cream)] text-[var(--color-navy)] hover:bg-[var(--color-coral)]/10 hover:text-[var(--color-coral)]"
+                        ? "bg-[var(--color-coral)] text-[var(--color-ink)]"
+                        : "bg-[var(--color-cream)] text-[var(--color-ink)] hover:bg-[var(--color-coral)]/10 hover:text-[var(--color-coral)]"
                     }`}
                   >
                     {n}
@@ -334,52 +341,64 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <Label required>{t("form.name")}</Label>
+                <Label required htmlFor="f-customer_name">{t("form.name")}</Label>
                 <input
+                  id="f-customer_name"
+                  aria-invalid={!!err("customer_name")}
+                  aria-required="true"
                   {...register("customer_name")}
                   className={inputClass}
-                  placeholder="Juan"
+                  placeholder={tv("phName")}
                   autoComplete="given-name"
                 />
-                <FieldError message={touchedFields.customer_name ? errors.customer_name?.message : undefined} />
+                <FieldError message={err("customer_name")} />
               </div>
               <div>
-                <Label required>{t("form.lastname")}</Label>
+                <Label required htmlFor="f-customer_lastname">{t("form.lastname")}</Label>
                 <input
+                  id="f-customer_lastname"
+                  aria-invalid={!!err("customer_lastname")}
+                  aria-required="true"
                   {...register("customer_lastname")}
                   className={inputClass}
-                  placeholder="García"
+                  placeholder={tv("phLastname")}
                   autoComplete="family-name"
                 />
-                <FieldError message={touchedFields.customer_lastname ? errors.customer_lastname?.message : undefined} />
+                <FieldError message={err("customer_lastname")} />
               </div>
             </div>
 
             <div>
-              <Label required>{t("form.email")}</Label>
+              <Label required htmlFor="f-customer_email">{t("form.email")}</Label>
               <input
-                {...register("customer_email")}
+                id="f-customer_email"
+                  aria-invalid={!!err("customer_email")}
+                  aria-required="true"
+                  {...register("customer_email")}
                 type="email"
                 className={inputClass}
-                placeholder="juan@ejemplo.com"
+                placeholder={tv("phEmail")}
                 autoComplete="email"
               />
-              <FieldError message={touchedFields.customer_email ? errors.customer_email?.message : undefined} />
+              <FieldError message={err("customer_email")} />
             </div>
 
             <div>
-              <Label required>Confirmá tu email</Label>
+              <Label required htmlFor="f-confirm_email">{tv("confirmEmail")}</Label>
               <input
-                {...register("confirm_email")}
+                id="f-confirm_email"
+                  aria-invalid={!!err("confirm_email")}
+                  aria-required="true"
+                  {...register("confirm_email")}
                 type="email"
                 className={inputClass}
-                placeholder="juan@ejemplo.com"
+                placeholder={tv("phEmail")}
                 autoComplete="off"
                 onPaste={(e) => e.preventDefault()}
               />
-              <FieldError message={touchedFields.confirm_email ? errors.confirm_email?.message : undefined} />
+              <FieldError message={err("confirm_email")} />
               <p className="text-xs text-[var(--color-ink-2)] mt-1.5">
-                Te vamos a enviar los QR a este email. Revisalo antes de pagar.
+                {tv("emailHint")}
               </p>
             </div>
 
@@ -397,14 +416,15 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
               <motion.button
                 type="button"
                 onClick={async () => {
+                  setAttempted(true);
                   const valid = await trigger(["customer_name", "customer_lastname", "customer_email", "confirm_email"]);
                   if (valid) setSubstep(2);
                 }}
                
                 whileTap={{ scale: 0.98 }}
-                className="flex-1 flex items-center justify-center gap-2 text-sm font-semibold text-[var(--color-navy)] bg-[var(--color-coral)] hover:bg-[var(--color-coral)]/90 px-4 py-3 rounded-xl transition-all"
+                className="flex-1 flex items-center justify-center gap-2 text-sm font-semibold text-[var(--color-ink)] bg-[var(--color-coral)] hover:bg-[var(--color-coral)]/90 px-4 py-3 rounded-xl transition-all"
               >
-                Continuar
+                {tv("continue")}
                 <ArrowRight size={16} weight="bold" />
               </motion.button>
             </div>
@@ -415,47 +435,56 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
         {substep === 2 && (
           <div className="space-y-6">
             <div>
-              <h3 className="text-2xl font-bold text-[var(--color-navy)] mb-1">Validación de identidad</h3>
-              <p className="text-base text-[var(--color-ink)]">Requerido por regulaciones de telecomunicaciones</p>
+              <h3 className="text-2xl font-bold text-[var(--color-navy)] mb-1">{tv("identityTitle")}</h3>
+              <p className="text-base text-[var(--color-ink)]">{tv("identitySub")}</p>
             </div>
 
             <div>
-              <Label required>{t("form.country")}</Label>
-              <select {...register("customer_country")} className={inputClass}>
-                <option value="">Seleccioná tu país</option>
+              <Label required htmlFor="f-customer_country">{t("form.country")}</Label>
+              <select id="f-customer_country"
+                  aria-invalid={!!err("customer_country")}
+                  aria-required="true"
+                  {...register("customer_country")} className={inputClass}>
+                <option value="">{tv("selectCountry")}</option>
                 {COUNTRIES.map((code) => (
                   <option key={code} value={code}>
                     {tCountries(code)}
                   </option>
                 ))}
               </select>
-              <FieldError message={touchedFields.customer_country ? errors.customer_country?.message : undefined} />
+              <FieldError message={err("customer_country")} />
             </div>
 
             <div>
-              <Label required>N° Pasaporte</Label>
+              <Label required htmlFor="f-customer_passport">{tv("passport")}</Label>
               <input
-                {...register("customer_passport")}
+                id="f-customer_passport"
+                  aria-invalid={!!err("customer_passport")}
+                  aria-required="true"
+                  {...register("customer_passport")}
                 className={inputClass}
                 placeholder="ABC123456"
                 autoComplete="off"
               />
-              <FieldError message={touchedFields.customer_passport ? errors.customer_passport?.message : undefined} />
+              <FieldError message={err("customer_passport")} />
             </div>
 
             <div>
-              <Label required>Fecha de nacimiento (debes ser mayor de 18 años)</Label>
+              <Label required htmlFor="f-customer_dob">{tv("dob")}</Label>
               <input
                 type="date"
-                {...register("customer_dob")}
+                id="f-customer_dob"
+                  aria-invalid={!!err("customer_dob")}
+                  aria-required="true"
+                  {...register("customer_dob")}
                 max={maxDobStr()}
                 defaultValue={maxDobStr()}
                 className={inputClass}
               />
               <p className="text-xs text-[var(--color-ink-2)] mt-1.5">
-                Usamos esto para verificar que cumplís los requisitos de edad
+                {tv("dobHint")}
               </p>
-              <FieldError message={touchedFields.customer_dob ? errors.customer_dob?.message : undefined} />
+              <FieldError message={err("customer_dob")} />
             </div>
 
             <div className="flex gap-3 pt-6">
@@ -471,14 +500,15 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
               <motion.button
                 type="button"
                 onClick={async () => {
+                  setAttempted(true);
                   const valid = await trigger(["customer_country", "customer_passport", "customer_dob"]);
                   if (valid) setSubstep(3);
                 }}
                
                 whileTap={{ scale: 0.98 }}
-                className="flex-1 flex items-center justify-center gap-2 text-sm font-semibold text-[var(--color-navy)] bg-[var(--color-coral)] hover:bg-[var(--color-coral)]/90 px-4 py-3 rounded-xl transition-all"
+                className="flex-1 flex items-center justify-center gap-2 text-sm font-semibold text-[var(--color-ink)] bg-[var(--color-coral)] hover:bg-[var(--color-coral)]/90 px-4 py-3 rounded-xl transition-all"
               >
-                Continuar
+                {tv("continue")}
                 <ArrowRight size={16} weight="bold" />
               </motion.button>
             </div>
@@ -502,8 +532,9 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                   transition={{ duration: 0.3, ease: EASE_OUT }}
                   className="rounded-2xl bg-white border border-[var(--color-border)] p-6"
                 >
-                  <Label required>¿Cuándo es tu viaje o cuándo necesitás la eSIM?</Label>
+                  <Label required htmlFor="f-trip_date">{tv("tripQuestion")}</Label>
                   <input
+                    id="f-trip_date"
                     type="date"
                     value={tripDate}
                     onChange={(e) => {
@@ -515,7 +546,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                     max={todayDate ? new Date(new Date(todayDate).getTime() + 365 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] : ""}
                   />
                   <p className="text-xs text-[var(--color-ink-2)] mt-2">
-                    Esto nos ayuda a recomendarte la mejor opción de activación
+                    {tv("tripHint")}
                   </p>
                 </motion.div>
 
@@ -544,13 +575,13 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                             : "text-[var(--color-navy)]"
                         }`}>
                           {getRecommendedActivationType(tripDate) === "schedule"
-                            ? `Recomendada: Activación programada`
-                            : `Recomendada: Activación inmediata`}
+                            ? tv("recScheduled")
+                            : tv("recNow")}
                         </p>
                         <p className="text-sm text-[var(--color-ink)] mt-2">
                           {getRecommendedActivationType(tripDate) === "schedule"
-                            ? `Tu plan empieza exactamente el ${new Date(tripDate + "T00:00:00").toLocaleDateString("es-ES", { month: "long", day: "numeric" })}. No pierdes días de cobertura.`
-                            : `Quedan menos de 5 días. Es más seguro activar ahora para garantizar tu cobertura.`}
+                            ? tv("recScheduledBody", { date: new Date(tripDate + "T00:00:00").toLocaleDateString(locale === "pt" ? "pt-BR" : "es-ES", { month: "long", day: "numeric" }) })
+                            : tv("recNowBody")}
                         </p>
                       </div>
                     </div>
@@ -586,13 +617,13 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                         />
                         <div>
                           <p className="text-sm font-semibold text-[var(--color-navy)]">
-                            Activación inmediata
+                            {tv("nowTitle")}
                             {getRecommendedActivationType(tripDate) === "now" && (
-                              <span className="ml-2 text-xs bg-[var(--color-surface-2)] text-[var(--color-navy)] px-2 py-1 rounded">Recomendada</span>
+                              <span className="ml-2 text-xs bg-[var(--color-surface-2)] text-[var(--color-navy)] px-2 py-1 rounded">{tv("recommended")}</span>
                             )}
                           </p>
                           <p className="text-xs text-[var(--color-ink-2)] mt-1">
-                            Te enviamos el QR en menos de 24h y ahí arrancan tus 28 días.
+                            {tv("nowDesc")}
                           </p>
                         </div>
                       </label>
@@ -616,13 +647,13 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                         />
                         <div className="flex-1">
                           <p className="text-sm font-semibold text-[var(--color-navy)]">
-                            Programar fecha
+                            {tv("scheduleTitle")}
                             {getRecommendedActivationType(tripDate) === "schedule" && (
-                              <span className="ml-2 text-xs bg-[var(--color-success-bg)] text-[var(--color-success)] px-2 py-1 rounded">Recomendada</span>
+                              <span className="ml-2 text-xs bg-[var(--color-success-bg)] text-[var(--color-success)] px-2 py-1 rounded">{tv("recommended")}</span>
                             )}
                           </p>
                           <p className="text-xs text-[var(--color-ink-2)] mt-1">
-                            Elige cuándo empieza tu plan. Máximo 365 días.
+                            {tv("scheduleDesc")}
                           </p>
                           {watch("activation_type") === "schedule" && (
                             <input
@@ -674,8 +705,7 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
               <div className="rounded-2xl bg-[var(--color-cream)] border border-[var(--color-coral)]/20 p-6">
                 <p className="text-sm font-semibold text-[var(--color-coral)] mb-3">Cómo funciona DataOnly</p>
                 <p className="text-sm text-[var(--color-ink)]">
-                  Se envía el QR al email. Tenés <strong>60 días para escanearlo</strong>. El plan{" "}
-                  <strong>no empieza hasta que lo actives</strong>.
+                  {tv.rich("dataOnlyNote", { b: (c) => <strong>{c}</strong> })}
                 </p>
               </div>
             )}
@@ -693,13 +723,13 @@ export default function StepData({ plan, initialData, onNext, onBack }: StepData
                   className="accent-[var(--color-coral)] w-4 h-4 mt-0.5 shrink-0"
                 />
                 <span className="text-sm text-[var(--color-ink)] leading-snug">
-                  Confirmo que mi celular acepta eSIM y está desbloqueado para usar otra línea.{" "}
-                  <a href="/es/compatibility" target="_blank" rel="noopener noreferrer" className="text-[var(--color-coral)] font-semibold hover:underline">
-                    Ver celulares compatibles →
+                  {tv("deviceConfirm")}{" "}
+                  <a href={`/${locale}/compatibility`} target="_blank" rel="noopener noreferrer" className="text-[var(--color-coral)] font-semibold hover:underline">
+                    {tv("deviceLink")}
                   </a>
                 </span>
               </label>
-              <FieldError message={touchedFields.device_confirmed ? errors.device_confirmed?.message : undefined} />
+              <FieldError message={err("device_confirmed")} />
             </div>
 
             {/* FAQ inline */}

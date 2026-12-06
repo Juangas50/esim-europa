@@ -1,35 +1,26 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import Icon, { type BrandIconName } from "@/components/ui/Icon";
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
-const BADGES: ReadonlyArray<{ icon: BrandIconName; title: string; desc: string }> = [
-  {
-    icon: "esim",
-    title: "eSIM 100% original",
-    desc: "Fabricante verificado",
-  },
-  {
-    icon: "duracion",
-    title: "Garantía 30 días",
-    desc: "Satisfacción o dinero devuelto",
-  },
-  {
-    icon: "soporte",
-    title: "Soporte 24/7",
-    desc: "WhatsApp en tu idioma",
-  },
-];
+const BADGE_ICONS: ReadonlyArray<BrandIconName> = ["esim", "duracion", "soporte"];
 
 export default function TrustBadges() {
+  const t = useTranslations("trust");
+  const badges = BADGE_ICONS.map((icon, i) => ({
+    icon,
+    title: t(`badges.${i}.title`),
+    desc: t(`badges.${i}.desc`),
+  }));
   return (
     <section className="py-12 md:py-16 px-4 sm:px-6 bg-[var(--color-cream)]">
       <div className="max-w-7xl mx-auto">
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {BADGES.map(({ icon, title, desc }, i) => (
+          {badges.map(({ icon, title, desc }, i) => (
             <motion.div
               key={title}
               initial={{ opacity: 0, y: 16 }}

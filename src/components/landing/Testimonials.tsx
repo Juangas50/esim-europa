@@ -130,7 +130,7 @@ export default function Testimonials({ plans }: { plans: Plan[] }) {
                 />
               </div>
 
-              <figcaption className="route-label mt-4 text-[var(--color-coral)]">
+              <figcaption className="route-label mt-4 text-[var(--color-navy)]">
                 {item.destination} · {item.journey}
               </figcaption>
 

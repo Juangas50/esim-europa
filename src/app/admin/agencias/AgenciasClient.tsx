@@ -19,7 +19,7 @@ const STATUSES: Record<string, { label: string; color: string; bg: string }> = {
   scheduled:      { label: 'Programado', color: '#1B2F4E', bg: 'rgba(27,47,78,0.10)' },
   in_management:  { label: 'En gestión', color: '#FAF7F2', bg: '#1B2F4E' },
   qr_sent:        { label: 'QR Enviado', color: '#1B2F4E', bg: 'rgba(201,151,58,0.26)' },
-  activated:      { label: 'Activado',   color: '#1F8A4C', bg: 'rgba(31,138,76,0.14)'  },
+  activated:      { label: 'Activado',   color: '#187A42', bg: 'rgba(31,138,76,0.14)'  },
   cancelled:      { label: 'Cancelado',  color: '#59677C', bg: 'rgba(122,122,122,0.15)' },
 }
 
@@ -144,7 +144,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
           <div style={{ flex: 1, minWidth: 0 }}>
             <div className="flex items-center gap-2 flex-wrap">
               <h2 style={{ fontSize: 17, fontWeight: 800, margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{managing.name}</h2>
-              <span style={{ background: managing.active ? 'rgba(31,138,76,0.12)' : 'rgba(122,122,122,0.12)', color: managing.active ? '#1F8A4C' : '#59677C', border: `1px solid ${managing.active ? 'rgba(31,138,76,0.3)' : 'rgba(122,122,122,0.3)'}`, borderRadius: 6, padding: '2px 8px', fontSize: 10, fontWeight: 700, flexShrink: 0 }}>
+              <span style={{ background: managing.active ? 'rgba(31,138,76,0.12)' : 'rgba(122,122,122,0.12)', color: managing.active ? '#187A42' : '#59677C', border: `1px solid ${managing.active ? 'rgba(31,138,76,0.3)' : 'rgba(122,122,122,0.3)'}`, borderRadius: 6, padding: '2px 8px', fontSize: 10, fontWeight: 700, flexShrink: 0 }}>
                 {managing.active ? 'Activa' : 'Inactiva'}
               </span>
             </div>
@@ -157,7 +157,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
             <button onClick={() => setEditing(true)} className="flex-1 sm:flex-none" style={{ padding: '8px 14px', background: '#fff', border: '1px solid #D8D2C7', borderRadius: 8, color: '#59677C', cursor: 'pointer', fontSize: 12, fontFamily: 'inherit' }}>
               Editar
             </button>
-            <button onClick={handleToggleActive} className="flex-1 sm:flex-none" style={{ padding: '8px 14px', background: managing.active ? 'rgba(242,107,74,0.1)' : 'rgba(31,138,76,0.1)', border: `1px solid ${managing.active ? 'rgba(242,107,74,0.3)' : 'rgba(31,138,76,0.3)'}`, borderRadius: 8, color: managing.active ? '#F26B4A' : '#1F8A4C', cursor: 'pointer', fontSize: 12, fontFamily: 'inherit' }}>
+            <button onClick={handleToggleActive} className="flex-1 sm:flex-none" style={{ padding: '8px 14px', background: managing.active ? 'rgba(242,107,74,0.1)' : 'rgba(31,138,76,0.1)', border: `1px solid ${managing.active ? 'rgba(242,107,74,0.3)' : 'rgba(31,138,76,0.3)'}`, borderRadius: 8, color: managing.active ? '#F26B4A' : '#187A42', cursor: 'pointer', fontSize: 12, fontFamily: 'inherit' }}>
               {managing.active ? 'Desactivar' : 'Activar'}
             </button>
           </div>
@@ -214,7 +214,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
                       <PriceInput key={`${managing.id}-${t.id}-pvp-${pvp}`} label="PVP que ve la agencia" defaultValue={pvp} onSave={val => handleSavePrice(t.id, cost, val)} />
                       <div style={{ textAlign: 'center', minWidth: 56 }}>
                         <div style={{ fontSize: 10, color: '#59677C', fontWeight: 700, textTransform: 'uppercase', marginBottom: 5 }}>Margen</div>
-                        <div style={{ fontSize: 20, fontWeight: 800, color: margin > 0 ? '#1F8A4C' : '#F26B4A' }}>${margin.toFixed(0)}</div>
+                        <div style={{ fontSize: 20, fontWeight: 800, color: margin > 0 ? '#187A42' : '#F26B4A' }}>${margin.toFixed(0)}</div>
                       </div>
                     </div>
                   </div>
@@ -361,7 +361,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
                         <td style={{ padding: '12px 16px', fontSize: 12 }}>{o.seller_name ?? '—'}</td>
                         <td style={{ padding: '12px 16px', fontSize: 12, fontVariantNumeric: 'tabular-nums' }}>{usd(Number(o.cost_at_time ?? 0))}</td>
                         <td style={{ padding: '12px 16px', fontSize: 12, color: '#59677C', fontVariantNumeric: 'tabular-nums' }}>{o.vodafone_cost != null ? usd(Number(o.vodafone_cost)) : '—'}</td>
-                        <td style={{ padding: '12px 16px', fontSize: 12, fontWeight: 700, color: '#1F8A4C', fontVariantNumeric: 'tabular-nums' }}>{o.vodafone_cost != null ? usd(Number(o.cost_at_time ?? 0) - Number(o.vodafone_cost)) : '—'}</td>
+                        <td style={{ padding: '12px 16px', fontSize: 12, fontWeight: 700, color: '#187A42', fontVariantNumeric: 'tabular-nums' }}>{o.vodafone_cost != null ? usd(Number(o.cost_at_time ?? 0) - Number(o.vodafone_cost)) : '—'}</td>
                         <td style={{ padding: '12px 16px', fontSize: 12, color: '#8F97A3', fontVariantNumeric: 'tabular-nums' }}>{usd(Number(o.pvp_at_time ?? 0))}</td>
                         <td style={{ padding: '12px 16px', fontSize: 12, color: '#59677C' }}>{o.activation_date || 'Inmediata'}</td>
                         <td style={{ padding: '12px 16px' }}>
@@ -418,7 +418,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
                 <div style={{ fontWeight: 800, fontSize: 15, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.name}</div>
                 <div style={{ fontSize: 12, color: '#59677C', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.email}</div>
               </div>
-              <span style={{ background: a.active ? 'rgba(31,138,76,0.12)' : 'rgba(122,122,122,0.12)', color: a.active ? '#1F8A4C' : '#59677C', border: `1px solid ${a.active ? 'rgba(31,138,76,0.3)' : 'rgba(122,122,122,0.3)'}`, borderRadius: 6, padding: '3px 8px', fontSize: 10, fontWeight: 700, flexShrink: 0 }}>
+              <span style={{ background: a.active ? 'rgba(31,138,76,0.12)' : 'rgba(122,122,122,0.12)', color: a.active ? '#187A42' : '#59677C', border: `1px solid ${a.active ? 'rgba(31,138,76,0.3)' : 'rgba(122,122,122,0.3)'}`, borderRadius: 6, padding: '3px 8px', fontSize: 10, fontWeight: 700, flexShrink: 0 }}>
                 {a.active ? 'Activa' : 'Inactiva'}
               </span>
             </div>

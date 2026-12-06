@@ -97,7 +97,7 @@ export default function SobreRuta34() {
               <div className="flex flex-col sm:flex-row gap-4 pt-6">
                 <Link
                   href="/#planes"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-coral)] text-[var(--color-navy)] font-semibold rounded-lg hover:bg-[var(--color-coral-hover)] transition-all duration-300 transform hover:-translate-y-1"
+                  className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-coral)] text-[var(--color-ink)] font-semibold rounded-lg hover:bg-[var(--color-coral-hover)] transition-all duration-300 transform hover:-translate-y-1"
                 >
                   Ver planes
                 </Link>
@@ -216,7 +216,7 @@ export default function SobreRuta34() {
 
                 <Link
                   href="/#planes"
-                  className="inline-flex items-center gap-2 text-[var(--color-coral)] font-semibold hover:text-[var(--color-navy)] transition-colors group/link"
+                  className="inline-flex items-center gap-2 text-[var(--color-navy)] underline underline-offset-4 font-semibold hover:text-[var(--color-navy)] transition-colors group/link"
                 >
                   Ver planes eSIM
                   <span className="group-hover/link:translate-x-1 transition-transform">→</span>
@@ -237,7 +237,7 @@ export default function SobreRuta34() {
                   Para quienes prefieren una tarjeta tradicional o tienen un dispositivo no compatible con eSIM.
                 </p>
 
-                <button className="inline-flex items-center gap-2 text-[var(--color-coral)] font-semibold hover:text-[var(--color-navy)] transition-colors cursor-not-allowed opacity-70">
+                <button className="inline-flex items-center gap-2 text-[var(--color-navy)] underline underline-offset-4 font-semibold hover:text-[var(--color-navy)] transition-colors cursor-not-allowed opacity-70">
                   Notificarme cuando esté disponible
                   <span>→</span>
                 </button>
@@ -501,7 +501,7 @@ export default function SobreRuta34() {
               <div className="flex flex-col sm:flex-row gap-4 pt-6">
                 <Link
                   href="/#planes"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-coral)] text-[var(--color-navy)] font-semibold rounded-lg hover:bg-[var(--color-coral-hover)] transition-all duration-300 transform hover:-translate-y-1"
+                  className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-coral)] text-[var(--color-ink)] font-semibold rounded-lg hover:bg-[var(--color-coral-hover)] transition-all duration-300 transform hover:-translate-y-1"
                 >
                   Ver planes
                 </Link>

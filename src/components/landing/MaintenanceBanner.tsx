@@ -43,7 +43,7 @@ export default function MaintenanceBanner() {
           <div className="text-5xl mb-6"><Glyph e="⚡" size={20} /></div>
 
           {/* Sleep message */}
-          <p className="text-sm text-[var(--color-ink-3)] italic">
+          <p className="text-sm text-[var(--color-ink-2)] italic">
             (Volvemos en breve)
           </p>
         </div>

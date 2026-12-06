@@ -28,7 +28,7 @@ export default function Sidebar() {
       <div style={{ padding: '22px 20px 18px', borderBottom: '1px solid #364863', flexShrink: 0 }}>
         <Logo variant="negative" className="h-8" />
         <div style={{ marginTop: 10, background: 'rgba(242,107,74,0.15)', border: '1px solid rgba(242,107,74,0.4)', borderRadius: 5, padding: '3px 8px', display: 'inline-block' }}>
-          <span style={{ color: '#F26B4A', fontSize: 9, fontWeight: 800, letterSpacing: 1.5 }}>ADMINISTRADOR</span>
+          <span style={{ color: '#F26B4A', fontSize: 10, fontWeight: 800, letterSpacing: 1.5 }}>ADMINISTRADOR</span>
         </div>
       </div>
 
@@ -36,7 +36,7 @@ export default function Sidebar() {
         {NAV.map(({ href, icon, label }) => {
           const active = pathname === href
           return (
-            <button key={href} onClick={() => router.push(href)} style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '10px 12px', borderRadius: 9, cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', background: active ? 'rgba(242,107,74,0.15)' : 'transparent', border: active ? '1px solid rgba(242,107,74,0.3)' : '1px solid transparent', color: active ? '#fff' : 'rgba(250,247,242,0.72)', fontWeight: active ? 700 : 400, fontSize: 13 }}>
+            <button key={href} type="button" aria-current={active ? 'page' : undefined} onClick={() => router.push(href)} style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '10px 12px', borderRadius: 9, cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', background: active ? 'rgba(242,107,74,0.15)' : 'transparent', border: active ? '1px solid rgba(242,107,74,0.3)' : '1px solid transparent', color: active ? '#fff' : 'rgba(250,247,242,0.72)', fontWeight: active ? 700 : 400, fontSize: 13 }}>
               <span style={{ display: "inline-flex" }}><Glyph e={icon} size={17} /></span>
               {label}
             </button>
@@ -47,7 +47,7 @@ export default function Sidebar() {
       <div style={{ padding: '14px 18px', borderTop: '1px solid #364863', flexShrink: 0, background: '#1B2F4E', zIndex: 10, position: 'relative' }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#fff' }}>Admin RUTA34</div>
         <div style={{ fontSize: 11, color: 'rgba(250,247,242,0.72)', marginTop: 2 }}>Administrador</div>
-        <button onClick={handleLogout} style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 7, color: 'rgba(250,247,242,0.72)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, fontFamily: 'inherit', padding: 0, transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#F26B4A'} onMouseLeave={e => e.currentTarget.style.color = '#59677C'}>
+        <button onClick={handleLogout} style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 7, color: 'rgba(250,247,242,0.72)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, fontFamily: 'inherit', padding: 0, transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#F26B4A'} onMouseLeave={e => e.currentTarget.style.color = 'rgba(250,247,242,0.72)'}>
           ↩ Cerrar sesión
         </button>
       </div>

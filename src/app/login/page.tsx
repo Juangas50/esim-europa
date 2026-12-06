@@ -63,7 +63,7 @@ export default function LoginPage() {
 
           <div style={{ height: 2, background: "#F26B4A", margin: '16px 0' }} />
 
-          <p style={{ color: C.textoMedio, fontSize: 13, marginTop: 16, fontWeight: 500 }}>Acceso exclusivo a partners RUTA34</p>
+          <p style={{ color: "rgba(250,247,242,0.78)", fontSize: 13, marginTop: 16, fontWeight: 500 }}>Acceso exclusivo a partners RUTA34</p>
         </div>
 
         {/* Card */}
@@ -73,8 +73,8 @@ export default function LoginPage() {
             <>
               <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <label style={{ fontSize: 12, color: C.textoMedio, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' }}>Email</label>
-                  <input name="email" type="email" placeholder="tu@agencia.com" required
+                  <label htmlFor="login-email" style={{ fontSize: 12, color: C.textoMedio, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' }}>Email</label>
+                  <input id="login-email" name="email" type="email" placeholder="tu@agencia.com" required
                     style={{ background: '#fff', border: `1px solid ${C.cremaOscuro}`, borderRadius: 8, padding: '12px 14px', color: C.textoOscuro, fontSize: 14, outline: 'none', fontFamily: 'inherit', transition: 'all 0.2s ease' }}
                     onFocus={(e) => e.currentTarget.style.borderColor = C.dorado}
                     onBlur={(e) => e.currentTarget.style.borderColor = C.cremaOscuro}
@@ -82,8 +82,8 @@ export default function LoginPage() {
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <label style={{ fontSize: 12, color: C.textoMedio, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' }}>Contraseña</label>
-                  <input name="password" type="password" placeholder="••••••••" required
+                  <label htmlFor="login-password" style={{ fontSize: 12, color: C.textoMedio, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' }}>Contraseña</label>
+                  <input id="login-password" name="password" type="password" placeholder="••••••••" required
                     style={{ background: '#fff', border: `1px solid ${C.cremaOscuro}`, borderRadius: 8, padding: '12px 14px', color: C.textoOscuro, fontSize: 14, outline: 'none', fontFamily: 'inherit', transition: 'all 0.2s ease' }}
                     onFocus={(e) => e.currentTarget.style.borderColor = C.dorado}
                     onBlur={(e) => e.currentTarget.style.borderColor = C.cremaOscuro}
@@ -97,7 +97,7 @@ export default function LoginPage() {
                 )}
 
                 <button type="submit" disabled={loading}
-                  style={{ background: C.dorado, color: '#fff', border: 'none', borderRadius: 9, padding: '14px 28px', fontSize: 15, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, marginTop: 8, transition: 'all 0.2s ease', fontFamily: 'inherit' }}
+                  style={{ background: C.dorado, color: '#17202A', border: 'none', borderRadius: 9, padding: '14px 28px', fontSize: 15, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, marginTop: 8, transition: 'all 0.2s ease', fontFamily: 'inherit' }}
                   onMouseEnter={(e) => !loading && (e.currentTarget.style.background = '#D8644A')}
                   onMouseLeave={(e) => e.currentTarget.style.background = C.dorado}
                 >
@@ -107,7 +107,7 @@ export default function LoginPage() {
 
               <div style={{ textAlign: 'center', marginTop: 18 }}>
                 <span onClick={() => setResetMode(true)}
-                  style={{ color: C.dorado, fontSize: 13, cursor: 'pointer', fontWeight: 600, textDecoration: 'underline' }}>
+                  style={{ color: C.navyProfundo, fontSize: 13, cursor: 'pointer', fontWeight: 600, textDecoration: 'underline' }}>
                   ¿Olvidaste tu contraseña?
                 </span>
               </div>
@@ -121,15 +121,15 @@ export default function LoginPage() {
                     Ingresá tu email y te enviamos un link para crear una nueva contraseña.
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    <label style={{ fontSize: 12, color: C.textoMedio, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' }}>Email</label>
-                    <input name="email" type="email" placeholder="tu@agencia.com" required
+                    <label htmlFor="recover-email" style={{ fontSize: 12, color: C.textoMedio, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' }}>Email</label>
+                    <input id="recover-email" name="email" type="email" placeholder="tu@agencia.com" required
                       style={{ background: '#fff', border: `1px solid ${C.cremaOscuro}`, borderRadius: 8, padding: '12px 14px', color: C.textoOscuro, fontSize: 14, outline: 'none', fontFamily: 'inherit', transition: 'all 0.2s ease' }}
                       onFocus={(e) => e.currentTarget.style.borderColor = C.dorado}
                       onBlur={(e) => e.currentTarget.style.borderColor = C.cremaOscuro}
                     />
                   </div>
                   <button type="submit" disabled={loading}
-                    style={{ background: C.dorado, color: '#fff', border: 'none', borderRadius: 9, padding: '14px 28px', fontSize: 15, fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s ease', fontFamily: 'inherit' }}
+                    style={{ background: C.dorado, color: '#17202A', border: 'none', borderRadius: 9, padding: '14px 28px', fontSize: 15, fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s ease', fontFamily: 'inherit' }}
                     onMouseEnter={(e) => e.currentTarget.style.background = '#D8644A'}
                     onMouseLeave={(e) => e.currentTarget.style.background = C.dorado}
                   >
@@ -148,7 +148,7 @@ export default function LoginPage() {
 
               <div style={{ textAlign: 'center', marginTop: 20 }}>
                 <span onClick={() => { setResetMode(false); setResetSent(false) }}
-                  style={{ color: C.dorado, fontSize: 13, cursor: 'pointer', fontWeight: 600, textDecoration: 'underline' }}>
+                  style={{ color: C.navyProfundo, fontSize: 13, cursor: 'pointer', fontWeight: 600, textDecoration: 'underline' }}>
                   ← Volver al login
                 </span>
               </div>
@@ -156,7 +156,7 @@ export default function LoginPage() {
           )}
         </div>
 
-        <p style={{ textAlign: 'center', color: C.doradoClaro, fontSize: 12, marginTop: 28, letterSpacing: 0.5, fontWeight: 500 }}>
+        <p style={{ textAlign: 'center', color: "rgba(250,247,242,0.78)", fontSize: 12, marginTop: 28, letterSpacing: 0.5, fontWeight: 500 }}>
           ¿Sin acceso? Contactá a tu ejecutivo de cuenta RUTA34
         </p>
       </div>

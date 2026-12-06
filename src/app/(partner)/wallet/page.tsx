@@ -101,7 +101,7 @@ export default async function WalletPage() {
                       {KIND[m.kind] ?? m.kind}
                       {m.orders?.order_ref && <span className="block text-xs" style={{ color: '#59677C' }}>{m.orders.order_ref} · {m.orders.customer_name} {m.orders.customer_lastname}</span>}
                     </td>
-                    <td className="px-3 py-2.5 text-sm text-right tabular-nums font-bold" style={{ color: amount > 0 ? '#1F8A4C' : '#C62828' }}>{amount > 0 ? '+' : ''}{usd(amount)}</td>
+                    <td className="px-3 py-2.5 text-sm text-right tabular-nums font-bold" style={{ color: amount > 0 ? '#187A42' : '#C62828' }}>{amount > 0 ? '+' : ''}{usd(amount)}</td>
                     <td className="px-3 py-2.5 text-sm text-right tabular-nums">{usd(Number(m.balance_after))}</td>
                   </tr>
                 )

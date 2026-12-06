@@ -81,26 +81,63 @@ interface BenefitsProps {
   plans: Plan[];
 }
 
+function normalizeText(value: string) {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "");
+}
+
 export default function Benefits({ plans }: BenefitsProps) {
   const t = useTranslations("benefits");
   const locale = useLocale();
   const [searchQuery, setSearchQuery] = useState("");
 
-  const isSearchingUS = useMemo(() => {
-    const query = searchQuery.toLowerCase().trim();
-    // Detecta búsqueda de USA/Estados Unidos - incluye escritura parcial
-    return query.includes("usa") || query.includes("esta") || query.includes("eeuu") || query.includes("estado");
-  }, [searchQuery]);
+  const allCountries = useMemo(
+    () => [
+      ...COUNTRY_DATA.featured.map((c) => ({ ...c, allPlans: true })),
+      ...COUNTRY_DATA.all,
+    ],
+    []
+  );
+
+  // Nombre localizado (es/pt) a partir del código ISO; si el runtime no lo
+  // soporta, se usa el nombre en español de COUNTRY_DATA.
+  const localizedName = useMemo(() => {
+    let names: Intl.DisplayNames | null = null;
+    try {
+      names = new Intl.DisplayNames([locale], { type: "region" });
+    } catch {
+      names = null;
+    }
+    return (code: string, fallback: string) => {
+      try {
+        return names?.of(code) ?? fallback;
+      } catch {
+        return fallback;
+      }
+    };
+  }, [locale]);
 
   const filteredCountries = useMemo(() => {
-    if (!searchQuery.trim()) return [];
-    const query = searchQuery.toLowerCase();
-    return COUNTRY_DATA.all.filter(
-      (country) =>
-        country.name.toLowerCase().includes(query) ||
-        country.code.toLowerCase().includes(query)
-    );
-  }, [searchQuery]);
+    const query = normalizeText(searchQuery.trim());
+    if (!query) return [];
+    return allCountries
+      .map((country) => ({ ...country, label: localizedName(country.code, country.name) }))
+      .filter(
+        (country) =>
+          normalizeText(country.name).includes(query) ||
+          normalizeText(country.label).includes(query) ||
+          normalizeText(country.code) === query
+      );
+  }, [searchQuery, allCountries, localizedName]);
+
+  // EE.UU. no está cubierto por el plan de entrada: solo se filtran los planes
+  // cuando el resultado de la búsqueda es exactamente ese país.
+  const isSearchingUS = useMemo(
+    () => filteredCountries.length > 0 && filteredCountries.every((c) => c.code === "US"),
+    [filteredCountries]
+  );
 
   const displayPlans = useMemo(() => {
     // Mismos `plans` que recibe <Plans> en la Home (misma llamada a getPlans en
@@ -205,7 +242,8 @@ export default function Benefits({ plans }: BenefitsProps) {
             />
             <input
               type="text"
-              placeholder="Buscar país (ej: Polonia, Suiza, Turquía)..."
+              placeholder={t("search.placeholder")}
+              aria-label={t("search.label")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-12 pr-4 py-3 rounded-md border border-[var(--color-border)] bg-white text-sm text-[var(--color-navy)] placeholder:text-[var(--color-ink-2)] focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50 focus:border-[var(--color-coral)]/80 transition-all"
@@ -214,11 +252,14 @@ export default function Benefits({ plans }: BenefitsProps) {
 
           {/* Países Populares - Chips elegantes */}
           <div>
-            <p className="eyebrow !text-[var(--color-ink-2)] mb-3">Populares</p>
+            <p className="eyebrow !text-[var(--color-ink-2)] mb-3">{t("search.popular")}</p>
             <div className="flex flex-wrap gap-2">
               {COUNTRY_DATA.featured.map(({ name, flag, code }) => (
                 <motion.button
                   key={code}
+                  type="button"
+                  onClick={() => setSearchQuery(localizedName(code, name))}
+                  aria-label={localizedName(code, name)}
                   whileTap={{ scale: 0.97 }}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border border-[var(--color-border)] hover:border-[var(--color-navy)] hover:bg-[var(--color-cream)]/12 transition-all text-xs font-medium text-[var(--color-navy)]"
                 >
@@ -233,16 +274,16 @@ export default function Benefits({ plans }: BenefitsProps) {
           <AnimatePresence>
             {searchQuery.trim() && filteredCountries.length > 0 && (
               <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="overflow-hidden"
               >
-                <div className="space-y-2 max-h-[200px] overflow-y-auto">
+                <div className="space-y-2 max-h-[240px] overflow-y-auto p-0.5" role="list">
                   {filteredCountries.map((country, idx) => (
                     <motion.div
                       key={country.code}
+                      role="listitem"
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: idx * 0.03 }}
@@ -251,7 +292,7 @@ export default function Benefits({ plans }: BenefitsProps) {
                       <div className="flex items-center gap-2.5">
                         <FlagIcon code={country.code} size="md" />
                         <div>
-                          <p className="text-xs font-semibold text-[var(--color-navy)]">{country.name}</p>
+                          <p className="text-xs font-semibold text-[var(--color-navy)]">{country.label}</p>
                           <p className="text-[11px] text-[var(--color-ink-2)]">4G/5G</p>
                         </div>
                       </div>
@@ -270,13 +311,13 @@ export default function Benefits({ plans }: BenefitsProps) {
               animate={{ opacity: 1 }}
               className="text-center py-4"
             >
-              <p className="text-xs text-[var(--color-ink-2)]">No encontramos ese país. Intenta otro.</p>
+              <p className="text-xs text-[var(--color-ink-2)]">{t("search.noResults")}</p>
             </motion.div>
           )}
 
           {/* Planes - Productos Premium */}
           <div className="border-t border-[var(--color-border)] pt-6">
-            <p className="eyebrow !text-[var(--color-ink-2)] mb-3">Elige tu plan</p>
+            <p className="eyebrow !text-[var(--color-ink-2)] mb-3">{t("search.choosePlan")}</p>
             <div className="grid grid-cols-5 gap-2">
               {displayPlans.map((plan) => (
                 <motion.a
@@ -290,19 +331,19 @@ export default function Benefits({ plans }: BenefitsProps) {
                   }`}
                 >
                   {plan.recommended && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2 py-1 rounded-sm bg-[var(--color-coral)] text-[var(--color-navy)] text-[9px] font-bold whitespace-nowrap">
-                      RECOMENDADO
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2 py-1 rounded-sm bg-[var(--color-coral)] text-[var(--color-ink)] text-[9px] font-bold whitespace-nowrap">
+                      {t("search.recommended")}
                     </div>
                   )}
                   <p className={`text-xs font-bold text-[var(--color-navy)] transition-colors text-center ${plan.recommended ? "mt-4" : ""}`}>{plan.name}</p>
                   <p className="display-number text-xl mt-1.5">{plan.gb}</p>
-                  <p className="text-[9px] text-[var(--color-ink-2)] mt-0.5">GB en UE</p>
+                  <p className="text-[9px] text-[var(--color-ink-2)] mt-0.5">{t("search.gbEu")}</p>
                   <p className="text-[10px] font-semibold text-[var(--color-navy)] mt-1.5 text-center">{plan.price}</p>
                 </motion.a>
               ))}
             </div>
             <p className="text-xs text-[var(--color-ink-2)] text-center mt-3">
-              Después: 1,33 €/GB según normativa europea
+              {t("search.afterPlan")}
             </p>
           </div>
         </motion.div>

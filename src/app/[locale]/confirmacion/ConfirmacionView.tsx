@@ -67,7 +67,7 @@ export default function ConfirmacionView({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <Logo className="h-9" />
           <div className="flex items-center gap-2 text-sm">
-            <div className="w-2 h-2 rounded-full bg-[#1F8A4C]" />
+            <div className="w-2 h-2 rounded-full bg-[#187A42]" />
             <span className="text-[var(--color-ink-2)]">Pago seguro</span>
           </div>
         </div>
@@ -125,7 +125,7 @@ export default function ConfirmacionView({
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8">
             {/* Plan Info - Left */}
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-coral)] mb-3">Tu pedido</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-navy)] mb-3">Tu pedido</p>
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-14 h-14 rounded-2xl bg-[#F0ECE5] flex items-center justify-center flex-shrink-0">
                   <span className="text-2xl"><Glyph e="📱" size={20} /></span>
@@ -182,7 +182,7 @@ export default function ConfirmacionView({
           whileInView={{ opacity: 1, y: 0 }}
           className="mb-16"
         >
-          <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-coral)] text-center mb-4">¿QUÉ SUCEDE AHORA?</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-navy)] text-center mb-4">¿QUÉ SUCEDE AHORA?</p>
           <h3 className="text-3xl sm:text-4xl font-extrabold text-[var(--color-navy)] text-center mb-10">Tu eSIM en 4 simples pasos</h3>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 relative">
@@ -299,7 +299,7 @@ export default function ConfirmacionView({
                 <span className="text-3xl"><Glyph e="💬" size={20} /></span>
               </div>
               <h4 className="font-bold text-[var(--color-navy)] mb-2">Escribir por WhatsApp</h4>
-              <p className="text-xs text-[var(--color-ink-2)]">Estamos aquí para ayudarte las 24 horas.</p>
+              <p className="text-xs text-[var(--color-ink-2)]">Atención de lunes a sábado, de 8 a 21 h (hora de España).</p>
             </motion.a>
 
             {/* Guide */}
@@ -349,7 +349,7 @@ export default function ConfirmacionView({
           <span>•</span>
           <span>Tus datos protegidos</span>
           <span>•</span>
-          <span>Soporte 24/7</span>
+          <span>Soporte L-S 8 a 21 h (ES)</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

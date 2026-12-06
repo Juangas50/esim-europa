@@ -45,7 +45,7 @@ export function HelpStep({
         {/* Right: Content */}
         <div className={`order-1 ${imageSrc ? "md:order-2" : ""}`}>
           <div className="flex items-start gap-4 mb-6">
-            <div className="w-12 h-12 rounded-full bg-[var(--color-coral)] text-[var(--color-navy)] font-extrabold text-lg flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-full bg-[var(--color-coral)] text-[var(--color-ink)] font-extrabold text-lg flex items-center justify-center flex-shrink-0">
               {number}
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--color-navy)] leading-tight">

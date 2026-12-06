@@ -9,6 +9,7 @@ const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 export default function HowItWorks() {
   const t = useTranslations("howItWorks");
+  const tm = useTranslations("misc");
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -71,7 +72,7 @@ export default function HowItWorks() {
                       : "bg-[var(--color-cream)] border-[3px] border-[var(--color-navy)]"
                 }`}
               />
-              <p className="route-label mb-3 text-[var(--color-coral)]">{num}</p>
+              <p className="route-label mb-3 text-[var(--color-navy)]">{num}</p>
               <h3 className="mb-2 text-xl sm:text-2xl text-[var(--color-navy)]">
                 {t(`steps.${key}.title`)}
               </h3>
@@ -92,16 +93,16 @@ export default function HowItWorks() {
         >
           <Image
             src="/images/v2/pareja-aeropuerto.jpg"
-            alt="Viajero con internet listo al llegar al aeropuerto"
+            alt={tm("arrivalAlt")}
             fill
             className="object-cover object-[30%_center]"
             sizes="(max-width: 1200px) 100vw, 1200px"
             loading="lazy"
           />          <div className="absolute inset-0 flex items-end p-4 sm:p-6">
             <div className="bg-[var(--color-navy)] rounded-md px-5 py-4">
-              <p className="route-label mb-2 text-white/70">Paso 03</p>
+              <p className="route-label mb-2 text-white/70">{tm("step3")}</p>
               <p className="max-w-[20rem] text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight text-white">
-                Aterrizás y ya tenés internet
+                {tm("arrival")}
               </p>
             </div>
           </div>
@@ -117,7 +118,7 @@ export default function HowItWorks() {
         >
           <a
             href="#planes"
-            className="inline-flex items-center gap-3 rounded-md bg-[var(--color-coral)] px-8 py-4 text-sm font-bold uppercase tracking-[0.06em] text-[var(--color-navy)] transition-colors hover:bg-[var(--color-coral-hover)] motion-safe:active:scale-[0.98]"
+            className="inline-flex items-center gap-3 rounded-md bg-[var(--color-coral)] px-8 py-4 text-sm font-bold uppercase tracking-[0.06em] text-[var(--color-ink)] transition-colors hover:bg-[var(--color-coral-hover)] motion-safe:active:scale-[0.98]"
           >
             {t("cta")} →
           </a>

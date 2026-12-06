@@ -75,7 +75,7 @@ const FAQ_ES = [
   },
   {
     q: "¿Puedo cancelar mi plan y obtener un reembolso?",
-    a: "Ofrecemos garantía de satisfacción de 30 días. Si no funcionas correctamente, reembolsamos sin preguntas. Después de 30 días, los datos consumidos no son reembolsables, pero podés dejar de usar el plan cuando quieras.",
+    a: "Podés pedir la cancelación y el reembolso completo dentro de las 24 horas siguientes a la compra, siempre que el código QR no se haya instalado en ningún dispositivo. Una vez instalada la eSIM no procede reembolso. Las condiciones completas están en los Términos y Condiciones.",
   },
 ];
 
@@ -139,7 +139,7 @@ const FAQ_PT = [
   },
   {
     q: "Posso cancelar e obter reembolso?",
-    a: "Oferecemos garantia de satisfação de 30 dias. Se não funcionar corretamente, reembolsamos sem perguntas. Após 30 dias, os dados consumidos não são reembolsáveis, mas você pode parar de usar o plano quando quiser.",
+    a: "Você pode pedir o cancelamento e o reembolso integral dentro de 24 horas após a compra, desde que o código QR não tenha sido instalado em nenhum dispositivo. Depois de instalado o eSIM, não há reembolso. As condições completas estão nos Termos e Condições.",
   },
 ];
 

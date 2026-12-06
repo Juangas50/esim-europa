@@ -61,7 +61,7 @@ export default function Plans({ plans }: PlansProps) {
             {t("title")}
           </h2>
           <p className="text-base text-[var(--color-ink-2)]">
-            Internet para viajar por España y Europa, desde que llegás.
+            {t("intro")}
           </p>
         </motion.div>
 
@@ -76,19 +76,19 @@ export default function Plans({ plans }: PlansProps) {
           <div className="flex items-center gap-1.5">
             <Check size={14} weight="bold" className="text-[var(--color-coral)]" />
             <span className="text-xs md:text-sm text-[var(--color-ink)] font-medium">
-              Conexión 5G
+              {t("networkLabel")}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
             <Check size={14} weight="bold" className="text-[var(--color-coral)]" />
             <span className="text-xs md:text-sm text-[var(--color-ink)] font-medium">
-              Número español incluido
+              {t("spanishNumber")}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
             <Check size={14} weight="bold" className="text-[var(--color-coral)]" />
             <span className="text-xs md:text-sm text-[var(--color-ink)] font-medium">
-              Sin renovación automática
+              {t("noAutoRenew")}
             </span>
           </div>
         </motion.div>

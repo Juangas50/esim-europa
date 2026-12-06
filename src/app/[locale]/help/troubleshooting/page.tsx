@@ -232,7 +232,7 @@ export default function TroubleshootingPage() {
                             key={idx}
                             className="flex gap-4 text-[var(--color-ink-2)]"
                           >
-                            <span className="font-bold text-[var(--color-coral)] flex-shrink-0">
+                            <span className="font-bold text-[var(--color-navy)] flex-shrink-0">
                               {idx + 1}.
                             </span>
                             <span>{solution}</span>
@@ -257,7 +257,7 @@ export default function TroubleshootingPage() {
           <div className="p-8 rounded-3xl bg-[var(--color-navy)] text-white">
             <h3 className="text-2xl font-extrabold mb-4">¿Aún tienes problemas?</h3>
             <p className="mb-6 text-white/90">
-              Si probaste todas las soluciones y el problema persiste, nuestro equipo de soporte está disponible 24/7 para ayudarte.
+              Si probaste todas las soluciones y el problema persiste, nuestro equipo de soporte te atiende de lunes a sábado, de 8 a 21 h (hora de España).
             </p>
             <a
               href={WHATSAPP_URL}
@@ -283,7 +283,7 @@ export default function TroubleshootingPage() {
           <span>•</span>
           <span>Tus datos protegidos</span>
           <span>•</span>
-          <span>Soporte 24/7</span>
+          <span>Soporte L-S 8 a 21 h (ES)</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

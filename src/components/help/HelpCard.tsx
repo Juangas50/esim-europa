@@ -40,7 +40,7 @@ export function HelpCard({
           <p className="text-[var(--color-ink-2)] leading-relaxed">
             {description}
           </p>
-          <div className="mt-6 flex items-center gap-2 text-[var(--color-coral)] font-semibold">
+          <div className="mt-6 flex items-center gap-2 text-[var(--color-navy)] underline underline-offset-4 font-semibold">
             Ir →
           </div>
         </div>

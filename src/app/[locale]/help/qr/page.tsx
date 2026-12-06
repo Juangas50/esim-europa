@@ -123,7 +123,7 @@ export default function QRPage() {
                 key={step.number}
                 className="flex gap-6 items-start pb-6 border-b border-[var(--color-line)] last:border-0"
               >
-                <div className="w-10 h-10 rounded-full bg-[var(--color-coral)] text-[var(--color-navy)] font-extrabold flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[var(--color-coral)] text-[var(--color-ink)] font-extrabold flex items-center justify-center flex-shrink-0">
                   {step.number}
                 </div>
                 <div>
@@ -199,7 +199,7 @@ export default function QRPage() {
           <span>•</span>
           <span>Tus datos protegidos</span>
           <span>•</span>
-          <span>Soporte 24/7</span>
+          <span>Soporte L-S 8 a 21 h (ES)</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

@@ -61,7 +61,7 @@ export const ORDER_STATUS_LABELS: Record<string, { label: string; color: string;
   scheduled:      { label: 'Programado',  color: '#1B2F4E', bg: 'rgba(27,47,78,0.10)' },
   in_management:  { label: 'En gestión',  color: '#FAF7F2', bg: '#1B2F4E'  },
   qr_sent:        { label: 'QR enviado',  color: '#1B2F4E', bg: 'rgba(201,151,58,0.26)'  },
-  activated:      { label: 'Activado',    color: '#1F8A4C', bg: 'rgba(31,138,76,0.14)'  },
+  activated:      { label: 'Activado',    color: '#187A42', bg: 'rgba(31,138,76,0.14)'  },
   cancelled:      { label: 'Cancelado',   color: '#59677C', bg: 'rgba(89,103,124,0.14)' },
 }
 

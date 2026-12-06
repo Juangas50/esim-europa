@@ -97,7 +97,7 @@ export default function Navbar() {
 
             <a
               href="#planes"
-              className="inline-flex items-center bg-[var(--color-coral)] text-[var(--color-navy)] text-[13px] font-bold uppercase tracking-[0.06em] px-5 py-2.5 rounded-md hover:bg-[var(--color-coral-hover)] motion-safe:active:scale-[0.98] transition-colors"
+              className="inline-flex items-center bg-[var(--color-coral)] text-[var(--color-ink)] text-[13px] font-bold uppercase tracking-[0.06em] px-5 py-2.5 rounded-md hover:bg-[var(--color-coral-hover)] motion-safe:active:scale-[0.98] transition-colors"
             >
               {t("buyNow")}
             </a>
@@ -168,7 +168,7 @@ export default function Navbar() {
               initial={{ y: 16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.25, duration: 0.35, ease: EASE_OUT }}
-              className="mt-6 inline-flex items-center justify-center bg-[var(--color-coral)] text-[var(--color-navy)] text-sm font-bold uppercase tracking-[0.06em] px-8 py-4 rounded-md"
+              className="mt-6 inline-flex items-center justify-center bg-[var(--color-coral)] text-[var(--color-ink)] text-sm font-bold uppercase tracking-[0.06em] px-8 py-4 rounded-md"
             >
               {t("buyNow")}
             </motion.a>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { ShieldCheck } from "@phosphor-icons/react";
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
@@ -8,12 +9,11 @@ const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 const PAYMENT_METHODS = [
   { name: "Visa" },
   { name: "Mastercard" },
-  { name: "Apple Pay" },
-  { name: "Google Pay" },
-  { name: "PayPal" },
+  { name: "American Express" },
 ] as const;
 
 export default function PaymentMethods() {
+  const t = useTranslations("trust");
   return (
     <motion.section
       initial={{ opacity: 0, y: 20 }}
@@ -37,10 +37,10 @@ export default function PaymentMethods() {
             <ShieldCheck size={32} weight="bold" className="text-[var(--color-navy)] shrink-0" />
             <div>
               <p className="route-label !text-[var(--color-ink-2)]">
-                Pago 100% seguro
+                {t("securePayment")}
               </p>
               <p className="text-sm text-[var(--color-ink)] font-medium">
-                Tus datos protegidos
+                {t("dataProtected")}
               </p>
             </div>
           </motion.div>
@@ -54,7 +54,7 @@ export default function PaymentMethods() {
             className="flex items-center gap-4"
           >
             <p className="route-label !text-[var(--color-ink-2)]">
-              Métodos de pago
+              {t("paymentMethods")}
             </p>
             <div className="flex flex-wrap items-center gap-2 md:gap-3">
               {PAYMENT_METHODS.map(({ name }) => (

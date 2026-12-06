@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useMemo } from "react";
 import { MagnifyingGlass, Check, WarningCircle, Info } from "@phosphor-icons/react";
@@ -10,6 +11,7 @@ import { getCompatiblePlanIds } from "@/lib/plan-compatibility";
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 export default function DeviceCompatibilityFinder() {
+  const tm = useTranslations("misc");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDevice, setSelectedDevice] = useState<string | null>(null);
 
@@ -167,7 +169,7 @@ export default function DeviceCompatibilityFinder() {
                   </ul>
                   <button
                     onClick={() => window.location.href = "/es/compra"}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[var(--color-coral)] hover:bg-[var(--color-coral-hover)] text-[var(--color-navy)] font-bold uppercase tracking-[0.06em] text-[13px] transition-colors duration-200 active:scale-95"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[var(--color-coral)] hover:bg-[var(--color-coral-hover)] text-[var(--color-ink)] font-bold uppercase tracking-[0.06em] text-[13px] transition-colors duration-200 active:scale-95"
                   >
                     Comprar eSIM →
                   </button>
@@ -225,10 +227,13 @@ export default function DeviceCompatibilityFinder() {
         className="p-4 rounded-md bg-white border border-[var(--color-border)]"
       >
         <p className="flex items-center gap-1.5 text-xs text-[var(--color-ink-2)] font-medium mb-2">
-          <Info size={14} weight="bold" className="text-[var(--color-navy)]" /> <span className="font-bold">Método de verificación:</span>
+          <Info size={14} weight="bold" className="text-[var(--color-navy)]" /> <span className="font-bold">{tm("verifyMethod")}</span>
         </p>
         <p className="text-xs text-[var(--color-ink)]">
-          Marca <span className="font-mono font-bold">*#06#</span> en tu móvil. Si aparece el código <span className="font-bold">EID</span> (Embedded Identity Document), es compatible con eSIM.
+          {tm.rich("verifyBody", {
+            code: (c) => <span className="font-mono font-bold">{c}</span>,
+            eid: (c) => <span className="font-bold">{c}</span>,
+          })}
         </p>
       </motion.div>
     </div>

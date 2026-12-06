@@ -71,7 +71,7 @@ export default function Hero({ minPrice }: { minPrice?: number }) {
             <a
               href="#planes"
               onClick={() => analytics.viewPlansClicked()}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-[var(--color-coral)] px-7 py-4 text-sm font-bold uppercase tracking-[0.06em] text-[var(--color-navy)] transition-colors hover:bg-[var(--color-coral-hover)] motion-safe:active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[var(--color-coral)] px-7 py-4 text-sm font-bold uppercase tracking-[0.06em] text-[var(--color-ink)] transition-colors hover:bg-[var(--color-coral-hover)] motion-safe:active:scale-[0.98]"
             >
               {t("cta")} <ArrowRight size={16} weight="bold" />
             </a>
@@ -114,20 +114,17 @@ export default function Hero({ minPrice }: { minPrice?: number }) {
             animate="show"
             className="mt-8 grid max-w-[30rem] grid-cols-3 gap-6 border-t border-[var(--color-navy)] pt-5"
           >
-            <div>
-              <dt className="sr-only">{t("activation")}</dt>
+            <div className="flex flex-col-reverse">
+              <dt className="route-label mt-1.5 text-[var(--color-ink-2)]">{t("activation")}</dt>
               <dd className="display-number text-2xl">2 min</dd>
-              <p className="route-label mt-1.5 text-[var(--color-ink-2)]">{t("activation")}</p>
             </div>
-            <div>
-              <dt className="sr-only">{t("countries")}</dt>
+            <div className="flex flex-col-reverse">
+              <dt className="route-label mt-1.5 text-[var(--color-ink-2)]">{t("countries")}</dt>
               <dd className="display-number text-2xl">30+</dd>
-              <p className="route-label mt-1.5 text-[var(--color-ink-2)]">{t("countries")}</p>
             </div>
-            <div>
-              <dt className="sr-only">{t("support")}</dt>
-              <dd className="display-number text-2xl">24/7</dd>
-              <p className="route-label mt-1.5 text-[var(--color-ink-2)]">{t("support")}</p>
+            <div className="flex flex-col-reverse">
+              <dt className="route-label mt-1.5 text-[var(--color-ink-2)]">{t("support")}</dt>
+              <dd className="display-number text-2xl">8–21 h</dd>
             </div>
           </motion.dl>
         </div>

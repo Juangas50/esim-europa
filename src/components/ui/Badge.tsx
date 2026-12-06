@@ -13,7 +13,7 @@ export default function Badge({
   className,
 }: BadgeProps) {
   const variants = {
-    red: "bg-[var(--color-coral)] text-[var(--color-navy)]",
+    red: "bg-[var(--color-coral)] text-[var(--color-ink)]",
     blue: "bg-[var(--color-surface-2)] text-[var(--color-navy)]",
     dark: "bg-[var(--color-navy)] text-white",
     outline: "border border-[var(--color-border)] text-[var(--color-ink-2)] bg-transparent",

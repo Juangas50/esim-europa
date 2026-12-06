@@ -1,29 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import Icon, { type BrandIconName } from "@/components/ui/Icon";
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
-const GUARANTEES: ReadonlyArray<{ icon: BrandIconName; title: string; desc: string }> = [
-  {
-    icon: "compatibilidad",
-    title: "Activación garantizada",
-    desc: "Tu eSIM se activa correctamente o reembolso",
-  },
-  {
-    icon: "duracion",
-    title: "30 días de garantía",
-    desc: "Pruébalo sin riesgo. Si no funciona, devolvemos tu dinero",
-  },
-  {
-    icon: "pago",
-    title: "Sin cargos ocultos",
-    desc: "Lo que ves en el precio es lo que pagas. Fin de la historia",
-  },
-];
+const GUARANTEE_ICONS: ReadonlyArray<BrandIconName> = ["duracion", "pago", "compatibilidad"];
 
 export default function Guarantees() {
+  const t = useTranslations("trust");
+  const guarantees = GUARANTEE_ICONS.map((icon, i) => ({
+    icon,
+    title: t(`guarantees.${i}.title`),
+    desc: t(`guarantees.${i}.desc`),
+  }));
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -42,15 +33,15 @@ export default function Guarantees() {
           className="mb-10 max-w-2xl"
         >
           <h2 className="mb-3">
-            Compra con confianza
+            {t("guaranteesTitle")}
           </h2>
           <p className="text-lg text-[var(--color-ink-2)]">
-            Garantías que protegen tu inversión
+            {t("guaranteesSub")}
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {GUARANTEES.map(({ icon, title, desc }, i) => (
+          {guarantees.map(({ icon, title, desc }, i) => (
             <motion.div
               key={title}
               initial={{ opacity: 0, y: 12 }}

@@ -29,6 +29,7 @@ function FAQItem({
   index: number;
   itemKey?: string;
 }) {
+  const tc = useTranslations("faq.calls");
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -49,8 +50,8 @@ function FAQItem({
         <div
           className={`shrink-0 w-7 h-7 rounded-sm flex items-center justify-center mt-0.5 transition-colors duration-200 ${
             isOpen
-              ? "bg-[var(--color-coral)] text-[var(--color-navy)]"
-              : "border border-[var(--color-border)] text-[var(--color-navy)]"
+              ? "bg-[var(--color-coral)] text-[var(--color-ink)]"
+              : "border border-[var(--color-border)] text-[var(--color-ink)]"
           }`}
         >
           {isOpen ? <Minus size={16} weight="bold" /> : <Plus size={16} weight="bold" />}
@@ -71,25 +72,25 @@ function FAQItem({
               {itemKey === "international_calls" ? (
                 <div className="space-y-4">
                   <p className="text-[var(--color-ink)] leading-relaxed">
-                    Todas las tarifas de RUTA34 incluyen minutos internacionales para que puedas llamar a Latinoamérica sin sorpresas. La cantidad de minutos varía según el destino y el plan que elijas.
+                    {tc("intro")}
                   </p>
                   <div className="bg-white border border-[var(--color-border)] p-4 rounded-md">
-                    <p className="text-xs font-semibold text-[var(--color-navy)] mb-3">MINUTOS INTERNACIONALES INCLUIDOS POR DESTINO:</p>
+                    <p className="text-xs font-semibold text-[var(--color-navy)] mb-3">{tc("tableHeading")}</p>
                     <InternationalCallsTable />
                   </div>
                   <div className="space-y-2">
-                    <p className="text-xs font-semibold text-[var(--color-navy)]">CÓMO FUNCIONAN LOS MINUTOS:</p>
+                    <p className="text-xs font-semibold text-[var(--color-navy)]">{tc("howHeading")}</p>
                     <ul className="space-y-1 text-xs text-[var(--color-ink)] leading-relaxed list-disc pl-4">
-                      <li>Los minutos se usan solo para LLAMADAS (no WhatsApp, no videollamadas)</li>
-                      <li>Se deducen del total cada vez que llamás</li>
-                      <li>El costo es 0 — los minutos están 100% incluidos en tu plan</li>
-                      <li>Cuando se terminan los minutos, no podés hacer más llamadas a esos destinos</li>
-                      <li>También incluye minutos limitados a otros destinos internacionales</li>
+                      <li>{tc("how1")}</li>
+                      <li>{tc("how2")}</li>
+                      <li>{tc("how3")}</li>
+                      <li>{tc("how4")}</li>
+                      <li>{tc("how5")}</li>
                     </ul>
                   </div>
                   <div className="p-3 rounded-md border-l-4 border-[var(--color-coral)] bg-white">
                     <p className="text-xs text-[var(--color-ink)] leading-relaxed">
-                      <strong>CONSEJO:</strong> Si llamás mucho, elige un plan superior para más minutos. Si casi no llamás, el Básico te alcanza de sobra.
+                      <strong>{tc("tipLabel")}</strong> {tc("tip")}
                     </p>
                   </div>
                 </div>
@@ -152,14 +153,14 @@ export default function FAQ() {
             {t("title")}
           </h2>
           <p className="text-lg text-[var(--color-ink-2)] max-w-2xl">
-            ¿Otra duda?{" "}
+            {t("moreQuestion")}{" "}
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--color-navy)] font-bold underline decoration-[var(--color-coral)] decoration-2 underline-offset-4 hover:text-[var(--color-coral)] transition-colors"
+              className="text-[var(--color-navy)] font-bold underline decoration-[var(--color-coral)] decoration-2 underline-offset-4 hover:text-[var(--color-ink-2)] transition-colors"
             >
-              Escribinos por WhatsApp →
+              {t("moreCta")}
             </a>
           </p>
         </motion.div>

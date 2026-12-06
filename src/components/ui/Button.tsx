@@ -32,7 +32,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        "bg-[var(--color-coral)] text-[var(--color-navy)] hover:bg-[var(--color-coral-hover)]",
+        "bg-[var(--color-coral)] text-[var(--color-ink)] hover:bg-[var(--color-coral-hover)]",
       secondary:
         "bg-[var(--color-navy)] text-white hover:bg-[var(--color-navy-hover)]",
       outline:

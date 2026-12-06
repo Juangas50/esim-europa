@@ -55,7 +55,7 @@ export default function LegalLayout({ title, lastUpdated, children }: LegalLayou
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1B2F4E] tracking-tight mb-2">
             {title}
           </h1>
-          <p className="text-sm text-[var(--color-ink-3)]">
+          <p className="text-sm text-[var(--color-ink-2)]">
             {c.lastUpdated} {lastUpdated}
           </p>
         </div>
@@ -65,7 +65,7 @@ export default function LegalLayout({ title, lastUpdated, children }: LegalLayou
 
       {/* Footer minimal */}
       <footer className="border-t border-black/[0.06] py-6 px-4 mt-12">
-        <div className="max-w-[800px] mx-auto flex flex-col sm:flex-row justify-between gap-2 text-xs text-[var(--color-ink-3)]">
+        <div className="max-w-[800px] mx-auto flex flex-col sm:flex-row justify-between gap-2 text-xs text-[var(--color-ink-2)]">
           <span>© {new Date().getFullYear()} RUTA34 Telecom. {c.rights}</span>
           <div className="flex gap-4">
             <a href={`/${locale}/terminos`} className="hover:text-[#1B2F4E] transition-colors">

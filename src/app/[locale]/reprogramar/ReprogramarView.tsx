@@ -30,7 +30,7 @@ function WhatsappCta() {
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center justify-center gap-2 bg-[var(--color-coral)] text-[var(--color-navy)] font-bold rounded-2xl px-6 py-3 text-sm hover:opacity-90 transition-opacity"
+      className="inline-flex items-center justify-center gap-2 bg-[var(--color-coral)] text-[var(--color-ink)] font-bold rounded-2xl px-6 py-3 text-sm hover:opacity-90 transition-opacity"
     >
       Escribinos por WhatsApp
     </a>
@@ -123,7 +123,7 @@ export default function ReprogramarView({
   return (
     <Shell>
       <div className="bg-white rounded-3xl p-8 border border-[var(--color-line)]">
-        <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-coral)] mb-2">Cambiar fecha de activación</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-navy)] mb-2">Cambiar fecha de activación</p>
         <h1 className="text-2xl font-extrabold text-[var(--color-navy)] mb-1">{planName}</h1>
         <p className="text-sm text-[var(--color-ink-2)] mb-8">
           Referencia <span className="font-mono">{orderRef}</span>
@@ -163,7 +163,7 @@ export default function ReprogramarView({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-[var(--color-coral)] text-[var(--color-navy)] font-bold rounded-2xl px-6 py-3 text-sm disabled:opacity-60 hover:opacity-90 transition-opacity"
+            className="w-full bg-[var(--color-coral)] text-[var(--color-ink)] font-bold rounded-2xl px-6 py-3 text-sm disabled:opacity-60 hover:opacity-90 transition-opacity"
           >
             {submitting ? "Guardando…" : "Confirmar nueva fecha"}
           </button>

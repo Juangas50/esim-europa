@@ -91,12 +91,12 @@ export default function ActivationPage() {
                 className="flex gap-6 p-6 bg-white border border-[var(--color-line)] rounded-3xl"
               >
                 <div className="flex-shrink-0">
-                  <div className="w-12 h-12 rounded-full bg-[var(--color-coral)] text-[var(--color-navy)] font-extrabold flex items-center justify-center text-xl">
+                  <div className="w-12 h-12 rounded-full bg-[var(--color-coral)] text-[var(--color-ink)] font-extrabold flex items-center justify-center text-xl">
                     {index + 1}
                   </div>
                 </div>
                 <div className="flex-1">
-                  <p className="text-[var(--color-coral)] font-bold text-sm mb-1">
+                  <p className="text-[var(--color-navy)] font-bold text-sm mb-1">
                     {item.when}
                   </p>
                   <h4 className="text-lg font-bold text-[var(--color-navy)] mb-2">
@@ -207,7 +207,7 @@ export default function ActivationPage() {
           <span>•</span>
           <span>Tus datos protegidos</span>
           <span>•</span>
-          <span>Soporte 24/7</span>
+          <span>Soporte L-S 8 a 21 h (ES)</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

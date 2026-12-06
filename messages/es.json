@@ -23,7 +23,7 @@
     "countries": "Países",
     "heroAlt": "Viajero con teléfono usando eSIM en Europa",
     "noAutoRenew": "Sin renovación automática",
-    "support": "Soporte 24/7",
+    "support": "Soporte L-S · hora España",
     "travelers": "Viajeros satisfechos"
   },
   "benefits": {
@@ -45,6 +45,16 @@
         "title": "De Madrid a Berlín, seguís conectado",
         "desc": "Cobertura en España, Francia, Italia, Alemania, Portugal y 25 países más."
       }
+    },
+    "search": {
+      "placeholder": "Buscar país (ej: Polonia, Suiza, Turquía)...",
+      "label": "Buscar país",
+      "popular": "Populares",
+      "noResults": "No encontramos ese país. Probá con otro.",
+      "choosePlan": "Elegí tu plan",
+      "recommended": "RECOMENDADO",
+      "gbEu": "GB en UE",
+      "afterPlan": "Después: 1,33 €/GB según normativa europea"
     }
   },
   "plans": {
@@ -83,7 +93,34 @@
     "prepago": {
       "badge": "Línea española",
       "desc": "Número español incluido con llamadas y SMS. Los 28 días cuentan desde que te enviamos el QR, no desde que lo instalás."
-    }
+    },
+    "networkLabel": "Red 4G/5G",
+    "spanishNumber": "Número español incluido",
+    "mostChosen": "Más elegido",
+    "gbInEurope": "{gb} GB en Europa",
+    "includedWithin": "incluidos dentro de tus {gb} GB",
+    "spain": "España",
+    "callsLatam": "Llamadas España ↔ Latinoamérica",
+    "perDays": "por {days} días",
+    "days": "{days} días",
+    "euTip": {
+      "title": "Cómo funcionan tus datos en Europa",
+      "body": "Tu plan incluye <b>{total} GB</b> totales. Cuando viajes por los países incluidos fuera de España, podrás utilizar hasta <b>{eu} GB</b> de esos mismos <b>{total} GB</b>.",
+      "notExtra": "No son GB adicionales",
+      "afterRoaming": "Una vez que uses los {eu} GB en roaming, solo podrás seguir usando datos dentro de España.",
+      "footer": "Los datos se cuentan en forma conjunta desde cualquier país.",
+      "cta": "Ver países incluidos"
+    },
+    "callsTip": {
+      "title": "Llamadas incluidas",
+      "allInclude": "Todas las tarifas incluyen:",
+      "unlimitedSpain": "Llamadas ilimitadas dentro de España",
+      "intlMinutes": "Minutos internacionales incluidos",
+      "featured": "Destinos destacados",
+      "footer": "Los minutos disponibles dependen de la tarifa contratada y del país de destino.",
+      "cta": "Ver detalle completo"
+    },
+    "intro": "Internet para viajar por España y Europa, desde que llegás."
   },
   "howItWorks": {
     "eyebrow": "Simple como tiene que ser",
@@ -183,7 +220,32 @@
         "q": "¿Cuántos minutos incluye para llamadas internacionales?",
         "a": "Todas las tarifas de RUTA34 incluyen minutos internacionales para que puedas llamar a Latinoamérica sin sorpresas. La cantidad de minutos varía según el destino y el plan que elijas.\n\n📞 MINUTOS INTERNACIONALES INCLUIDOS POR DESTINO:\n\n| Destino                | Básico | Plus | Total | Max | Premium |\n| ---------------------- | -----: | ---: | ----: | ---: | ------: |\n| 🇦🇷 Argentina (fijo)  |    200 |  400 |   500 |  550 |     600 |\n| 🇦🇷 Argentina (móvil) |     50 |   75 |   100 |  150 |     200 |\n| 🇧🇷 Brasil            |    500 | 2000 |  3000 | 3000 |    3000 |\n| 🇺🇾 Uruguay (fijo)    |    200 |  300 |   400 |  450 |     500 |\n| 🇺🇾 Uruguay (móvil)   |     50 |   75 |   100 |  150 |     200 |\n| 🇵🇾 Paraguay          |    200 |  300 |   400 |  450 |     500 |\n| 🇨🇱 Chile             |    200 |  400 |   500 |  550 |     600 |\n\n📌 CÓMO FUNCIONAN LOS MINUTOS:\n\n✅ Los minutos se usan solo para LLAMADAS (no WhatsApp, no videollamadas)\n✅ Se deducen del total cada vez que llamás\n✅ El costo es 0 — los minutos están 100% incluidos en tu plan\n✅ Cuando se terminan los minutos, no podés hacer más llamadas a esos destinos\n✅ También incluye minutos limitados a otros destinos internacionales\n\n💡 CONSEJO: Si llamás mucho, elige un plan superior para más minutos. Si casi no llamás, el Básico te alcanza de sobra."
       }
-    }
+    },
+    "calls": {
+      "tableTitle": "Minutos internacionales incluidos por destino y plan",
+      "destination": "Destino",
+      "names": {
+        "arFixed": "Argentina (fijo)",
+        "arMobile": "Argentina (móvil)",
+        "br": "Brasil",
+        "uyFixed": "Uruguay (fijo)",
+        "uyMobile": "Uruguay (móvil)",
+        "py": "Paraguay",
+        "cl": "Chile"
+      },
+      "intro": "Todas las tarifas de RUTA34 incluyen minutos internacionales para que puedas llamar a Latinoamérica sin sorpresas. La cantidad de minutos varía según el destino y el plan que elijas.",
+      "tableHeading": "MINUTOS INTERNACIONALES INCLUIDOS POR DESTINO:",
+      "howHeading": "CÓMO FUNCIONAN LOS MINUTOS:",
+      "how1": "Los minutos se usan solo para LLAMADAS (no WhatsApp, no videollamadas)",
+      "how2": "Se deducen del total cada vez que llamás",
+      "how3": "El costo es 0 — los minutos están 100% incluidos en tu plan",
+      "how4": "Cuando se terminan los minutos, no podés hacer más llamadas a esos destinos",
+      "how5": "También incluye minutos limitados a otros destinos internacionales",
+      "tipLabel": "CONSEJO:",
+      "tip": "Si llamás mucho, elegí un plan superior para más minutos. Si casi no llamás, el Básico te alcanza de sobra."
+    },
+    "moreQuestion": "¿Otra duda?",
+    "moreCta": "Escribinos por WhatsApp →"
   },
   "testimonials": {
     "title": "Lo que dicen nuestros viajeros",
@@ -290,5 +352,155 @@
   "about": {
     "title": "Sobre Ruta34",
     "description": "Conectividad para viajeros LATAM"
+  },
+  "destinos": {
+    "metaTitle": "Destinos — eSIM para Europa | RUTA34 Telecom",
+    "metaDescription": "Elegí tu destino y conectate en Europa con tu eSIM RUTA34, sin roaming de tu operador.",
+    "title": "Destinos en Europa",
+    "subtitle": "Elegí tu destino y mirá qué incluye tu eSIM. La misma experiencia RUTA34 en todos lados.",
+    "viewDetails": "Ver detalles",
+    "moreTitle": "¿Tu destino no está en la lista?",
+    "moreBody": "Probá el buscador de países de la página de inicio o escribinos y te confirmamos si tu destino está incluido en el plan.",
+    "moreCta": "Ir al buscador de países",
+    "from": "Desde",
+    "validity": "Validez",
+    "validityDays": "{days} días",
+    "buyCta": "Comprar eSIM para {country}",
+    "plansTitle": "Planes disponibles",
+    "planLine": "{spain} GB en España · {eu} GB de roaming UE",
+    "planLineUe": "{eu} GB en la UE",
+    "plansEmpty": "Consultá los planes disponibles en la página de compra.",
+    "spain": {
+      "metaTitle": "eSIM para España — RUTA34 Telecom",
+      "metaDescription": "eSIM con número español y datos para tu viaje. Activala antes de salir y usala al llegar.",
+      "headline": "Llegás a España y ya tenés internet",
+      "sub": "eSIM con número español incluido, lista para usar al llegar. Sin filas ni tarjetas físicas.",
+      "sectionTitle": "Tu eSIM en España",
+      "sectionBody": "Instalás la eSIM antes de viajar y la usás apenas llegás: sin pasar por mostradores ni comprar una tarjeta física."
+    },
+    "italy": {
+      "metaTitle": "eSIM para Italia — RUTA34 Telecom",
+      "metaDescription": "eSIM con roaming UE incluido para tu viaje a Italia.",
+      "headline": "Conectate en Italia sin complicaciones",
+      "sub": "Tu eSIM RUTA34 incluye datos de roaming en la UE. Instalala antes de salir y usala al llegar.",
+      "sectionTitle": "Tu eSIM en Italia",
+      "sectionBody": "Italia forma parte de la zona de roaming UE de tu plan. Instalás la eSIM antes de viajar y la usás al llegar."
+    }
+  },
+  "trust": {
+    "badges": [
+      {
+        "title": "Sin renovación automática",
+        "desc": "Pagás una vez, sin suscripción"
+      },
+      {
+        "title": "Reembolso en 24 horas",
+        "desc": "Si todavía no instalaste el QR (ver términos)"
+      },
+      {
+        "title": "Atención por WhatsApp y email",
+        "desc": "Lunes a sábado, 8 a 21 h (hora de España)"
+      }
+    ],
+    "guaranteesTitle": "Compra con confianza",
+    "guaranteesSub": "Condiciones claras antes de pagar",
+    "guarantees": [
+      {
+        "title": "Reembolso en 24 horas",
+        "desc": "Podés pedirlo dentro de las 24 h de la compra, siempre que el QR no se haya instalado. Condiciones completas en los términos."
+      },
+      {
+        "title": "Sin cargos ocultos",
+        "desc": "El precio que ves es el que pagás, en dólares."
+      },
+      {
+        "title": "Pago seguro",
+        "desc": "El pago con tarjeta se procesa con Stripe."
+      }
+    ],
+    "securePayment": "Pago seguro",
+    "dataProtected": "Procesado con Stripe",
+    "paymentMethods": "Métodos de pago",
+    "cardNote": "Tarjeta de crédito o débito"
+  },
+  "misc": {
+    "arrivalAlt": "Viajero con internet listo al llegar al aeropuerto",
+    "step3": "Paso 03",
+    "arrival": "Aterrizás y ya tenés internet",
+    "followUs": "Síguenos en redes",
+    "followSub": "Consejos de viaje y novedades",
+    "whatsappHours": "WhatsApp · L-S 8 a 21 h (ES)",
+    "madeWith": "Hecho con",
+    "forTravelers": "para viajeros",
+    "verifyMethod": "Método de verificación:",
+    "verifyBody": "Marca <code>*#06#</code> en tu móvil. Si aparece el código <eid>EID</eid> (Embedded Identity Document), es compatible con eSIM."
+  },
+  "contact": {
+    "title": "¿Dudas?",
+    "subtitle": "Escribinos y te respondemos en el horario de atención",
+    "phone": "Horario de atención",
+    "hours": "Lunes a Sábado 8-21h (ES)",
+    "form": {
+      "errName": "Ingresá tu nombre",
+      "errEmail": "Email inválido",
+      "errMessage": "Contanos un poco más (mínimo 10 caracteres)",
+      "errSend": "No pudimos enviar tu mensaje. Probá de nuevo.",
+      "errSendWa": "No pudimos enviar tu mensaje. Probá de nuevo o escribinos por WhatsApp.",
+      "sentTitle": "¡Mensaje enviado!",
+      "sentBody": "Te respondemos a la brevedad. Si es urgente, escribinos por WhatsApp.",
+      "sendAnother": "Enviar otro mensaje",
+      "name": "Nombre",
+      "namePh": "Tu nombre",
+      "message": "Mensaje",
+      "messagePh": "¿En qué podemos ayudarte?",
+      "sending": "Enviando...",
+      "send": "Enviar mensaje"
+    }
+  },
+  "checkoutForm": {
+    "err": {
+      "name": "Ingresá tu nombre",
+      "lastname": "Ingresá tu apellido",
+      "email": "Email inválido",
+      "confirmEmail": "Confirmá tu email",
+      "country": "Seleccioná tu país",
+      "passport": "Ingresá un número de pasaporte válido",
+      "adult": "Debes ser mayor de 18 años para contratar una eSIM",
+      "device": "Confirmá que tu celular es compatible antes de continuar",
+      "emailMismatch": "Los emails no coinciden. Revisalos para que podamos enviarte los QR",
+      "date": "La fecha de activación debe ser hoy o en el futuro (máximo 365 días)"
+    },
+    "confirmEmail": "Confirmá tu email",
+    "emailHint": "Te vamos a enviar los QR a este email. Revisalo antes de pagar.",
+    "selectCountry": "Seleccioná tu país",
+    "passport": "N° Pasaporte",
+    "dob": "Fecha de nacimiento (debes ser mayor de 18 años)",
+    "dobHint": "Usamos esto para verificar que cumplís los requisitos de edad",
+    "tripQuestion": "¿Cuándo es tu viaje o cuándo necesitás la eSIM?",
+    "tripHint": "Esto nos ayuda a recomendarte la mejor opción de activación",
+    "nowTitle": "Activación inmediata",
+    "nowDesc": "Te enviamos el QR en menos de 24h y ahí arrancan tus 28 días.",
+    "scheduleTitle": "Programar fecha",
+    "scheduleDesc": "Elegí cuándo empieza tu plan. Máximo 365 días.",
+    "dataOnlyNote": "Se envía el QR al email. Tenés <b>60 días para escanearlo</b>. El plan <b>no empieza hasta que lo actives</b>.",
+    "deviceConfirm": "Confirmo que mi celular acepta eSIM y está desbloqueado para usar otra línea.",
+    "deviceLink": "Ver celulares compatibles →",
+    "continue": "Continuar",
+    "identityTitle": "Validación de identidad",
+    "identitySub": "Requerido por regulaciones de telecomunicaciones",
+    "phName": "Juan",
+    "phLastname": "García",
+    "phEmail": "juan@ejemplo.com",
+    "recScheduled": "Recomendada: activación programada",
+    "recNow": "Recomendada: activación inmediata",
+    "recScheduledBody": "Tu plan empieza exactamente el {date}. No perdés días de cobertura.",
+    "recNowBody": "Quedan menos de 5 días. Es más seguro activar ahora para garantizar tu cobertura.",
+    "recommended": "Recomendada"
+  },
+  "confirmationEmpty": {
+    "title": "No encontramos tu pedido",
+    "body": "Esta página solo muestra la confirmación de una compra realizada. Si ya pagaste, revisá tu email: ahí te enviamos la referencia del pedido. Si necesitás ayuda, escribinos con tu referencia.",
+    "home": "Volver al inicio",
+    "contact": "Escribir por WhatsApp"
   }
 }

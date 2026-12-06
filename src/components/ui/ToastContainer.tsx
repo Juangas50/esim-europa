@@ -9,7 +9,7 @@ type Toast = { id: number; message: string; type: 'success' | 'error' | 'info' }
 // Los toasts comunican estado: verde = confirmación real, rojo = error, navy = info.
 // El color de marca (coral) nunca sustituye a un estado semántico.
 const COLORS = {
-  success: { accent: '#1F8A4C', Icon: CheckCircle },
+  success: { accent: '#187A42', Icon: CheckCircle },
   error:   { accent: '#C62828', Icon: WarningCircle },
   info:    { accent: '#1B2F4E', Icon: Info },
 }

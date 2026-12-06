@@ -42,8 +42,11 @@ export default function MobileBottomNav() {
         return (
           <button
             key={href}
+            type="button"
+            aria-current={active ? 'page' : undefined}
             onClick={() => router.push(href)}
             style={{
+              position: 'relative',
               flex: 1,
               display: 'flex',
               flexDirection: 'column',
@@ -55,7 +58,7 @@ export default function MobileBottomNav() {
               border: 'none',
               cursor: 'pointer',
               fontFamily: 'inherit',
-              color: active ? '#F26B4A' : '#555',
+              color: active ? '#FAF7F2' : 'rgba(250,247,242,0.72)',
               transition: 'color 150ms ease',
             }}
           >

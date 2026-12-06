@@ -17,7 +17,7 @@ export default function TopBar() {
     <div className="flex items-center justify-between px-6 py-3.5 border-b border-[var(--color-border)]"
          style={{ background: 'var(--color-navy)' }}>
       <h1 className="text-base font-bold text-white m-0">{title}</h1>
-      <div className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--color-coral)] text-[var(--color-navy)] text-xs font-extrabold">
+      <div className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--color-coral)] text-[var(--color-ink)] text-xs font-extrabold">
         A
       </div>
     </div>

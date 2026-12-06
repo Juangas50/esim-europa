@@ -35,7 +35,7 @@ const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
   scheduled:      { bg: 'rgba(27,47,78,0.10)', color: '#1B2F4E' },
   in_management:  { bg: '#1B2F4E',  color: '#FAF7F2' },
   qr_sent:        { bg: 'rgba(201,151,58,0.26)', color: '#1B2F4E' },
-  activated:      { bg: 'rgba(31,138,76,0.14)',   color: '#1F8A4C' },
+  activated:      { bg: 'rgba(31,138,76,0.14)',   color: '#187A42' },
   expired:        { bg: 'rgba(89,103,124,0.14)', color: '#59677C' },
   cancelled:      { bg: 'rgba(198,40,40,0.15)',   color: '#C62828' },
 }
@@ -117,7 +117,7 @@ export default async function AdminDashboard() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
         {[
           { label: 'Pedidos este mes', value: thisMonth.length,      color: '#F26B4A' },
-          { label: 'eSIM activas',     value: activated.length,       color: '#1F8A4C' },
+          { label: 'eSIM activas',     value: activated.length,       color: '#187A42' },
           { label: 'Para tramitar', value: toTramitar.length,      color: '#F26B4A' },
           { label: 'Activaciones hoy', value: scheduledToday.length,  color: '#F26B4A' },
         ].map(s => (
