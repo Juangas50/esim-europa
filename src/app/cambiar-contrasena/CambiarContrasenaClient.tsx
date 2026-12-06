@@ -249,7 +249,7 @@ export default function CambiarContrasenaBienvenidaClient({ userName }: { userNa
             }}
             onMouseEnter={(e) => {
               if (!loading && newPassword && confirmPassword) {
-                e.currentTarget.style.background = '#C9973A'
+                e.currentTarget.style.background = '#D8644A'
               }
             }}
             onMouseLeave={(e) => {

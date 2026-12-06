@@ -39,7 +39,7 @@ export default function PedidosPartnerClient({ orders, prepaid }: { orders: any[
           onClick={() => router.push('/pedidos/nuevo')}
          
           whileTap={{ scale: 0.98 }}
-          className="bg-[var(--color-coral)] hover:bg-[#B8853D] text-[var(--color-navy)] font-bold text-sm px-5 py-2 rounded-lg transition-colors"
+          className="bg-[var(--color-coral)] hover:bg-[var(--color-coral-hover)] text-[var(--color-navy)] font-bold text-sm px-5 py-2 rounded-lg transition-colors"
         >
           + Nuevo pedido
         </motion.button>

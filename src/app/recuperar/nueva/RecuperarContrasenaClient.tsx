@@ -171,7 +171,7 @@ export default function RecuperarContrasenaBienvenidaClient() {
               cursor: 'pointer',
               transition: 'all 0.2s',
             }}
-            onMouseEnter={(e) => e.currentTarget.style.background = '#C9973A'}
+            onMouseEnter={(e) => e.currentTarget.style.background = '#D8644A'}
             onMouseLeave={(e) => e.currentTarget.style.background = '#F26B4A'}
           >
             Volver al login
@@ -359,7 +359,7 @@ export default function RecuperarContrasenaBienvenidaClient() {
             }}
             onMouseEnter={(e) => {
               if (!loading && newPassword && confirmPassword) {
-                e.currentTarget.style.background = '#C9973A'
+                e.currentTarget.style.background = '#D8644A'
               }
             }}
             onMouseLeave={(e) => {

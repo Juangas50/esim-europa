@@ -4,7 +4,8 @@ import {
   Coins, CreditCard, Envelope, Eye, EyeSlash, FileText, Globe, Hourglass,
   Laptop, Lightning, LinkSimple, List, Lock, LockOpen, MagnifyingGlass, Package,
   PencilSimple, Plus, Question, Receipt, ShieldCheck, Tag, Ticket, User, Users,
-  Warning, Wrench, X, XCircle, DeviceMobile, AndroidLogo, Phone, Heart,
+  Warning, Wrench, X, XCircle, DeviceMobile, AndroidLogo, Phone, Heart, SquaresFour,
+  TrendUp, CurrencyDollar, Clock, Info,
 } from "@phosphor-icons/react/ssr";
 
 /**
@@ -25,7 +26,7 @@ const MAP: Record<string, PhosphorIcon> = {
   "🔔": Bell, "💻": Laptop, "🏢": Buildings, "🔖": BookmarkSimple, "👤": User,
   "💳": CreditCard, "🏷": Tag, "🏷️": Tag, "👥": Users, "📄": FileText, "🎂": Cake,
   "➕": Plus, "✏️": PencilSimple, "✏": PencilSimple, "☰": List, "⏳": Hourglass,
-  "📞": Phone, "🛡️": ShieldCheck, "♥": Heart,
+  "▦": SquaresFour, "📈": TrendUp, "💵": CurrencyDollar, "⏰": Clock, "ℹ": Info, "ℹ️": Info, "📞": Phone, "🛡️": ShieldCheck, "♥": Heart,
 };
 
 interface GlyphProps {

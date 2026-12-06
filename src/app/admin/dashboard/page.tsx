@@ -30,13 +30,13 @@ const STATUS_LABELS: Record<string, string> = {
 }
 
 const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
-  pending_review: { bg: 'rgba(245,158,11,0.15)',  color: '#F59E0B' },
-  paid:           { bg: 'rgba(230,0,0,0.18)',      color: '#F26B4A' },
-  scheduled:      { bg: 'rgba(110,193,228,0.15)', color: '#F26B4A' },
-  in_management:  { bg: 'rgba(250,247,242,0.15)',  color: '#FAF7F2' },
-  qr_sent:        { bg: 'rgba(201,151,58,0.15)', color: '#C9973A' },
-  activated:      { bg: 'rgba(31,138,76,0.15)',   color: '#1F8A4C' },
-  expired:        { bg: 'rgba(122,122,122,0.15)', color: '#59677C' },
+  pending_review: { bg: 'rgba(146,88,10,0.12)',  color: '#92580A' },
+  paid:           { bg: 'rgba(242,107,74,0.24)',      color: '#1B2F4E' },
+  scheduled:      { bg: 'rgba(27,47,78,0.10)', color: '#1B2F4E' },
+  in_management:  { bg: '#1B2F4E',  color: '#FAF7F2' },
+  qr_sent:        { bg: 'rgba(201,151,58,0.26)', color: '#1B2F4E' },
+  activated:      { bg: 'rgba(31,138,76,0.14)',   color: '#1F8A4C' },
+  expired:        { bg: 'rgba(89,103,124,0.14)', color: '#59677C' },
   cancelled:      { bg: 'rgba(198,40,40,0.15)',   color: '#C62828' },
 }
 
@@ -89,7 +89,7 @@ export default async function AdminDashboard() {
       {/* ── Alerta urgente ──────────────────────────────────────────────── */}
       {urgentCount > 0 && (
         <Link href="/admin/pedidos" style={{ textDecoration: 'none', display: 'block', marginBottom: 18 }}>
-          <div style={{ background: 'rgba(230,0,0,0.08)', border: '1px solid rgba(230,0,0,0.25)', borderRadius: 13, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14, cursor: 'pointer' }}>
+          <div style={{ background: 'rgba(242,107,74,0.08)', border: '1px solid rgba(242,107,74,0.25)', borderRadius: 13, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14, cursor: 'pointer' }}>
             <span style={{ fontSize: 22, flexShrink: 0 }}><Glyph e="⚠️" size={20} /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontWeight: 800, fontSize: 14, marginBottom: 5 }}>
@@ -177,7 +177,7 @@ export default async function AdminDashboard() {
                         <td style={{ padding: '12px 16px', fontSize: 12, color: '#59677C', fontFamily: 'monospace' }}>{o.order_ref}</td>
                         <td style={{ padding: '12px 16px', fontSize: 13 }}>{o.customer_name} {o.customer_lastname}</td>
                         <td style={{ padding: '12px 16px' }}>
-                          <span style={{ background: o.source === 'b2c' ? 'rgba(201,151,58,0.15)' : 'rgba(230,0,0,0.15)', color: o.source === 'b2c' ? '#C9973A' : '#F26B4A', borderRadius: 6, padding: '3px 10px', fontSize: 10, fontWeight: 700 }}>
+                          <span style={{ background: o.source === 'b2c' ? 'rgba(201,151,58,0.15)' : 'rgba(242,107,74,0.15)', color: o.source === 'b2c' ? '#C9973A' : '#F26B4A', borderRadius: 6, padding: '3px 10px', fontSize: 10, fontWeight: 700 }}>
                             {o.source === 'b2c' ? 'Web' : 'Agencia'}
                           </span>
                         </td>

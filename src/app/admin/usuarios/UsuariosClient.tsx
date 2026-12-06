@@ -161,7 +161,7 @@ export default function UsuariosClient() {
             }}
             onMouseEnter={(e) => {
               if (!loading && email && fullName) {
-                e.currentTarget.style.background = '#C9973A'
+                e.currentTarget.style.background = '#D8644A'
               }
             }}
             onMouseLeave={(e) => {

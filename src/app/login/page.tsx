@@ -91,14 +91,14 @@ export default function LoginPage() {
                 </div>
 
                 {error && (
-                  <div style={{ background: `rgba(220,38,38,0.1)`, border: `1px solid ${C.error}`, borderRadius: 8, padding: '12px 14px', color: C.error, fontSize: 13, fontWeight: 500 }}>
+                  <div style={{ background: `rgba(198,40,40,0.1)`, border: `1px solid ${C.error}`, borderRadius: 8, padding: '12px 14px', color: C.error, fontSize: 13, fontWeight: 500 }}>
                     {error}
                   </div>
                 )}
 
                 <button type="submit" disabled={loading}
                   style={{ background: C.dorado, color: '#fff', border: 'none', borderRadius: 9, padding: '14px 28px', fontSize: 15, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, marginTop: 8, transition: 'all 0.2s ease', fontFamily: 'inherit' }}
-                  onMouseEnter={(e) => !loading && (e.currentTarget.style.background = '#C9973A')}
+                  onMouseEnter={(e) => !loading && (e.currentTarget.style.background = '#D8644A')}
                   onMouseLeave={(e) => e.currentTarget.style.background = C.dorado}
                 >
                   {loading ? 'Ingresando...' : 'Ingresar al portal'}
@@ -130,7 +130,7 @@ export default function LoginPage() {
                   </div>
                   <button type="submit" disabled={loading}
                     style={{ background: C.dorado, color: '#fff', border: 'none', borderRadius: 9, padding: '14px 28px', fontSize: 15, fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s ease', fontFamily: 'inherit' }}
-                    onMouseEnter={(e) => e.currentTarget.style.background = '#C9973A'}
+                    onMouseEnter={(e) => e.currentTarget.style.background = '#D8644A'}
                     onMouseLeave={(e) => e.currentTarget.style.background = C.dorado}
                   >
                     {loading ? 'Enviando...' : 'Enviar link de recuperación'}

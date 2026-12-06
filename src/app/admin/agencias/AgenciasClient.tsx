@@ -15,11 +15,11 @@ type Pricing = { tariff_id: string; cost_price: number; pvp: number }
 const inp = { background: '#ffffff', border: '1px solid #D8D2C7', borderRadius: 8, padding: '9px 12px', color: '#17202A', fontSize: 13, outline: 'none', fontFamily: 'inherit', width: '100%', boxSizing: 'border-box' as const }
 
 const STATUSES: Record<string, { label: string; color: string; bg: string }> = {
-  pending_review: { label: 'Pendiente',  color: '#F59E0B', bg: 'rgba(245,158,11,0.15)' },
-  scheduled:      { label: 'Programado', color: '#F26B4A', bg: 'rgba(110,193,228,0.15)' },
-  in_management:  { label: 'En gestión', color: '#FAF7F2', bg: 'rgba(250,247,242,0.15)' },
-  qr_sent:        { label: 'QR Enviado', color: '#C9973A', bg: 'rgba(201,151,58,0.15)' },
-  activated:      { label: 'Activado',   color: '#1F8A4C', bg: 'rgba(31,138,76,0.15)'  },
+  pending_review: { label: 'Pendiente',  color: '#92580A', bg: 'rgba(146,88,10,0.12)' },
+  scheduled:      { label: 'Programado', color: '#1B2F4E', bg: 'rgba(27,47,78,0.10)' },
+  in_management:  { label: 'En gestión', color: '#FAF7F2', bg: '#1B2F4E' },
+  qr_sent:        { label: 'QR Enviado', color: '#1B2F4E', bg: 'rgba(201,151,58,0.26)' },
+  activated:      { label: 'Activado',   color: '#1F8A4C', bg: 'rgba(31,138,76,0.14)'  },
   cancelled:      { label: 'Cancelado',  color: '#59677C', bg: 'rgba(122,122,122,0.15)' },
 }
 
@@ -140,7 +140,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
       <div className="flex flex-col gap-3 mb-5 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <button onClick={() => setManaging(null)} style={{ width: 34, height: 34, borderRadius: 9, background: '#fff', border: '1px solid #D8D2C7', color: '#59677C', cursor: 'pointer', fontSize: 18, fontFamily: 'inherit', flexShrink: 0 }}>←</button>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(110,193,228,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}><Glyph e="🏢" size={20} /></div>
+          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(27,47,78,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}><Glyph e="🏢" size={20} /></div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div className="flex items-center gap-2 flex-wrap">
               <h2 style={{ fontSize: 17, fontWeight: 800, margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{managing.name}</h2>
@@ -157,7 +157,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
             <button onClick={() => setEditing(true)} className="flex-1 sm:flex-none" style={{ padding: '8px 14px', background: '#fff', border: '1px solid #D8D2C7', borderRadius: 8, color: '#59677C', cursor: 'pointer', fontSize: 12, fontFamily: 'inherit' }}>
               Editar
             </button>
-            <button onClick={handleToggleActive} className="flex-1 sm:flex-none" style={{ padding: '8px 14px', background: managing.active ? 'rgba(230,0,0,0.1)' : 'rgba(31,138,76,0.1)', border: `1px solid ${managing.active ? 'rgba(230,0,0,0.3)' : 'rgba(31,138,76,0.3)'}`, borderRadius: 8, color: managing.active ? '#F26B4A' : '#1F8A4C', cursor: 'pointer', fontSize: 12, fontFamily: 'inherit' }}>
+            <button onClick={handleToggleActive} className="flex-1 sm:flex-none" style={{ padding: '8px 14px', background: managing.active ? 'rgba(242,107,74,0.1)' : 'rgba(31,138,76,0.1)', border: `1px solid ${managing.active ? 'rgba(242,107,74,0.3)' : 'rgba(31,138,76,0.3)'}`, borderRadius: 8, color: managing.active ? '#F26B4A' : '#1F8A4C', cursor: 'pointer', fontSize: 12, fontFamily: 'inherit' }}>
               {managing.active ? 'Desactivar' : 'Activar'}
             </button>
           </div>
@@ -389,7 +389,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
       </div>
 
       {adding && (
-        <form onSubmit={handleCreate} style={{ background: '#FAF7F2', border: '1px solid rgba(230,0,0,0.3)', borderRadius: 14, padding: 20, marginBottom: 18 }}>
+        <form onSubmit={handleCreate} style={{ background: '#FAF7F2', border: '1px solid rgba(242,107,74,0.3)', borderRadius: 14, padding: 20, marginBottom: 18 }}>
           <div style={{ fontWeight: 800, fontSize: 14, marginBottom: 16 }}>Nueva agencia</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
             <div>
@@ -413,7 +413,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
         {agencies.map(a => (
           <div key={a.id} style={{ background: '#FAF7F2', border: '1px solid #D8D2C7', borderRadius: 14, padding: '16px' }}>
             <div className="flex items-center gap-4 mb-3">
-              <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(110,193,228,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}><Glyph e="🏢" size={20} /></div>
+              <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(27,47,78,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}><Glyph e="🏢" size={20} /></div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontWeight: 800, fontSize: 15, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.name}</div>
                 <div style={{ fontSize: 12, color: '#59677C', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.email}</div>

@@ -59,16 +59,16 @@ export type UnifiedOrder = {
 
 // ── Estados ───────────────────────────────────────────────────────────────────
 const STATUSES: Record<string, { label: string; color: string; bg: string }> = {
-  pending_payment: { label: 'Sin pagar',        color: '#8F97A3', bg: 'rgba(148,163,184,0.15)' },
-  pending_review: { label: 'Pendiente revisión', color: '#F59E0B', bg: 'rgba(245,158,11,0.15)' },
-  paid:           { label: 'Tramitar',         color: '#F26B4A', bg: 'rgba(230,0,0,0.18)'   },
-  scheduled:      { label: 'Programado',          color: '#F26B4A', bg: 'rgba(110,193,228,0.15)' },
-  in_management: { label: 'En gestión',          color: '#FAF7F2', bg: 'rgba(250,247,242,0.15)' },
-  qr_sent:        { label: 'QR Enviado',           color: '#C9973A', bg: 'rgba(201,151,58,0.15)' },
-  activated:      { label: 'Activado',             color: '#1F8A4C', bg: 'rgba(31,138,76,0.15)'  },
-  expired:        { label: 'Expirado',             color: '#59677C', bg: 'rgba(122,122,122,0.15)' },
+  pending_payment: { label: 'Sin pagar',        color: '#59677C', bg: 'rgba(89,103,124,0.14)' },
+  pending_review: { label: 'Pendiente revisión', color: '#92580A', bg: 'rgba(146,88,10,0.12)' },
+  paid:           { label: 'Tramitar',         color: '#1B2F4E', bg: 'rgba(242,107,74,0.24)'   },
+  scheduled:      { label: 'Programado',          color: '#1B2F4E', bg: 'rgba(27,47,78,0.10)' },
+  in_management: { label: 'En gestión',          color: '#FAF7F2', bg: '#1B2F4E' },
+  qr_sent:        { label: 'QR Enviado',           color: '#1B2F4E', bg: 'rgba(201,151,58,0.26)' },
+  activated:      { label: 'Activado',             color: '#1F8A4C', bg: 'rgba(31,138,76,0.14)'  },
+  expired:        { label: 'Expirado',             color: '#59677C', bg: 'rgba(89,103,124,0.14)' },
   cancelled:      { label: 'Cancelado',            color: '#C62828', bg: 'rgba(198,40,40,0.15)'  },
-  error:          { label: 'Error de entrega',   color: '#C62828', bg: 'rgba(220,38,38,0.18)'  },
+  error:          { label: 'Error de entrega',   color: '#C62828', bg: 'rgba(198,40,40,0.18)'  },
 }
 
 // "tramitar" agrupa paid (B2C) + pending_review (B2B): son lo mismo operativamente
@@ -113,7 +113,7 @@ const SOURCE_FILTERS = [
 
 function SourceBadge({ source }: { source: 'b2b' | 'b2c' }) {
   if (source === 'b2c') return (
-    <span style={{ background: 'rgba(110,193,228,0.12)', color: '#F26B4A', borderRadius: 5, padding: '2px 7px', fontSize: 10, fontWeight: 700, whiteSpace: 'nowrap' }}>
+    <span style={{ background: 'rgba(27,47,78,0.12)', color: '#F26B4A', borderRadius: 5, padding: '2px 7px', fontSize: 10, fontWeight: 700, whiteSpace: 'nowrap' }}>
       Web
     </span>
   )
@@ -620,7 +620,7 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                 }}>
             {selected.delivery_error && (
               <div style={{
-                background: 'rgba(220,38,38,0.1)', border: '1px solid #C62828', borderRadius: 10,
+                background: 'rgba(198,40,40,0.1)', border: '1px solid #C62828', borderRadius: 10,
                 padding: '14px 16px', marginBottom: 20, color: '#C62828', fontSize: 13, fontWeight: 500,
               }}>
                 <strong>Falló la última entrega:</strong> {selected.delivery_error}
@@ -706,11 +706,11 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                             width: '100%', boxSizing: 'border-box',
                             background: '#1B2F4E', borderRadius: 8, padding: '8px 10px', color: '#fff',
                             fontSize: 12, fontFamily: 'inherit', outline: 'none',
-                            border: `1px solid ${resendEmail && resendEmail !== selected.customer_email ? '#F59E0B' : '#364863'}`,
+                            border: `1px solid ${resendEmail && resendEmail !== selected.customer_email ? '#92580A' : '#364863'}`,
                           }}
                         />
                         {resendEmail && resendEmail !== selected.customer_email && (
-                          <div style={{ fontSize: 10, color: '#F59E0B', marginTop: 4 }}>
+                          <div style={{ fontSize: 10, color: '#92580A', marginTop: 4 }}>
                             Email diferente al registrado
                           </div>
                         )}
@@ -758,9 +758,9 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                       <div style={{ marginBottom: 14 }}>
                         <div style={{ fontSize: 11, color: '#59677C', marginBottom: 5 }}>Email del cliente</div>
                         <input value={deliverEmail} onChange={e => { setDeliverEmail(e.target.value); setGroupError(null) }} type="email"
-                          style={{ width: '100%', boxSizing: 'border-box', background: '#1B2F4E', border: `1px solid ${deliverEmail && deliverEmail !== selected.customer_email ? '#F59E0B' : '#364863'}`, borderRadius: 8, padding: '8px 10px', color: '#fff', fontSize: 12, fontFamily: 'inherit', outline: 'none' }} />
+                          style={{ width: '100%', boxSizing: 'border-box', background: '#1B2F4E', border: `1px solid ${deliverEmail && deliverEmail !== selected.customer_email ? '#92580A' : '#364863'}`, borderRadius: 8, padding: '8px 10px', color: '#fff', fontSize: 12, fontFamily: 'inherit', outline: 'none' }} />
                         {deliverEmail && deliverEmail !== selected.customer_email && (
-                          <div style={{ fontSize: 10, color: '#F59E0B', marginTop: 4 }}>Email diferente al registrado</div>
+                          <div style={{ fontSize: 10, color: '#92580A', marginTop: 4 }}>Email diferente al registrado</div>
                         )}
                       </div>
 
@@ -827,11 +827,11 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                           width: '100%', boxSizing: 'border-box',
                           background: '#1B2F4E', borderRadius: 8, padding: '8px 10px', color: '#fff',
                           fontSize: 12, fontFamily: 'inherit', outline: 'none',
-                          border: `1px solid ${deliverEmail && deliverEmail !== selected.customer_email ? '#F59E0B' : '#364863'}`,
+                          border: `1px solid ${deliverEmail && deliverEmail !== selected.customer_email ? '#92580A' : '#364863'}`,
                         }}
                       />
                       {deliverEmail && deliverEmail !== selected.customer_email && (
-                        <div style={{ fontSize: 10, color: '#F59E0B', marginTop: 4 }}>
+                        <div style={{ fontSize: 10, color: '#92580A', marginTop: 4 }}>
                           Enviando a un email diferente al registrado. Verificá antes de continuar.
                         </div>
                       )}

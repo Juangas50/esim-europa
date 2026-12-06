@@ -24,7 +24,7 @@ const C = {
   crema: '#FAF7F2',
   cremaOscuro: '#D8D2C7',
   textoOscuro: '#17202A',
-  textoMedio: '#59677C',
+  textoMedio: 'rgba(250,247,242,0.72)',
   textoBajo: '#8F97A3',
 }
 

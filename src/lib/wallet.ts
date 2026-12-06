@@ -58,10 +58,10 @@ export const isInsufficientBalance = (raw?: string | null) => !!raw && raw.inclu
 // Estados de pedido B2B (enum order_status de la tabla `orders`)
 export const ORDER_STATUS_LABELS: Record<string, { label: string; color: string; bg: string }> = {
   pending_review: { label: 'Pendiente',   color: '#92580A', bg: 'rgba(146,88,10,0.12)' },
-  scheduled:      { label: 'Programado',  color: '#92580A', bg: 'rgba(146,88,10,0.12)' },
-  in_management:  { label: 'En gestión',  color: '#1B2F4E', bg: 'rgba(27,47,78,0.10)'  },
-  qr_sent:        { label: 'QR enviado',  color: '#1F8A4C', bg: 'rgba(31,138,76,0.12)'  },
-  activated:      { label: 'Activado',    color: '#1F8A4C', bg: 'rgba(31,138,76,0.12)'  },
+  scheduled:      { label: 'Programado',  color: '#1B2F4E', bg: 'rgba(27,47,78,0.10)' },
+  in_management:  { label: 'En gestión',  color: '#FAF7F2', bg: '#1B2F4E'  },
+  qr_sent:        { label: 'QR enviado',  color: '#1B2F4E', bg: 'rgba(201,151,58,0.26)'  },
+  activated:      { label: 'Activado',    color: '#1F8A4C', bg: 'rgba(31,138,76,0.14)'  },
   cancelled:      { label: 'Cancelado',   color: '#59677C', bg: 'rgba(89,103,124,0.14)' },
 }
 

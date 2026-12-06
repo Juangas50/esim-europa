@@ -36,7 +36,7 @@ export default function Sidebar() {
         {NAV.map(({ href, icon, label }) => {
           const active = pathname === href
           return (
-            <button key={href} onClick={() => router.push(href)} style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '10px 12px', borderRadius: 9, cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', background: active ? 'rgba(230,0,0,0.15)' : 'transparent', border: active ? '1px solid rgba(230,0,0,0.3)' : '1px solid transparent', color: active ? '#fff' : '#59677C', fontWeight: active ? 700 : 400, fontSize: 13 }}>
+            <button key={href} onClick={() => router.push(href)} style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '10px 12px', borderRadius: 9, cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', background: active ? 'rgba(242,107,74,0.15)' : 'transparent', border: active ? '1px solid rgba(242,107,74,0.3)' : '1px solid transparent', color: active ? '#fff' : 'rgba(250,247,242,0.72)', fontWeight: active ? 700 : 400, fontSize: 13 }}>
               <span style={{ display: "inline-flex" }}><Glyph e={icon} size={17} /></span>
               {label}
             </button>
@@ -46,8 +46,8 @@ export default function Sidebar() {
 
       <div style={{ padding: '14px 18px', borderTop: '1px solid #364863', flexShrink: 0, background: '#1B2F4E', zIndex: 10, position: 'relative' }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#fff' }}>Admin RUTA34</div>
-        <div style={{ fontSize: 11, color: '#59677C', marginTop: 2 }}>Administrador</div>
-        <button onClick={handleLogout} style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 7, color: '#59677C', background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, fontFamily: 'inherit', padding: 0, transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#F26B4A'} onMouseLeave={e => e.currentTarget.style.color = '#59677C'}>
+        <div style={{ fontSize: 11, color: 'rgba(250,247,242,0.72)', marginTop: 2 }}>Administrador</div>
+        <button onClick={handleLogout} style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 7, color: 'rgba(250,247,242,0.72)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, fontFamily: 'inherit', padding: 0, transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#F26B4A'} onMouseLeave={e => e.currentTarget.style.color = '#59677C'}>
           ↩ Cerrar sesión
         </button>
       </div>

@@ -22,9 +22,9 @@ export default async function FacturasPage() {
     .order('created_at', { ascending: false })
 
   const STATUS: Record<string, { label: string; color: string; bg: string }> = {
-    pending: { label: 'Pendiente', color: '#F59E0B', bg: 'rgba(245,158,11,0.1)' },
+    pending: { label: 'Pendiente', color: '#92580A', bg: 'rgba(146,88,10,0.12)' },
     paid:    { label: 'Pagada',    color: '#1F8A4C', bg: 'rgba(31,138,76,0.1)'   },
-    overdue: { label: 'Vencida',   color: '#F26B4A', bg: 'rgba(242,107,74,0.1)'  },
+    overdue: { label: 'Vencida',   color: '#C62828', bg: 'rgba(198,40,40,0.1)'  },
   }
 
   return (
