@@ -20,7 +20,7 @@ export default function PaymentMethods() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, ease: EASE_OUT }}
-      className="py-8 md:py-10 px-4 sm:px-6 bg-[var(--color-cream)] border-t border-[var(--color-border)]"
+      className="overflow-x-clip py-8 md:py-10 px-4 sm:px-6 bg-[var(--color-cream)] border-t border-[var(--color-border)]"
     >
       <div className="max-w-7xl mx-auto">
 
