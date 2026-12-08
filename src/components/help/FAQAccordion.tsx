@@ -30,7 +30,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
             onClick={() =>
               setOpenId(openId === item.id ? null : item.id)
             }
-            className="w-full text-left p-6 bg-white border border-[#E9E2D8] rounded-3xl hover:shadow-md transition-all duration-200"
+            className="w-full text-left p-6 bg-white border border-[var(--color-line)] rounded-3xl transition-all duration-200"
           >
             <div className="flex items-start justify-between gap-4">
               <h3 className="text-lg font-bold text-[var(--color-navy)] flex-1">
@@ -46,7 +46,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
                 <CaretDown
                   size={20}
                   weight="bold"
-                  className="text-[var(--color-gold)]"
+                  className="text-[var(--color-coral)]"
                 />
               </motion.div>
             </div>
@@ -60,7 +60,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="px-6 py-4 text-[var(--color-ink-2)] leading-relaxed border-x border-b border-[#E9E2D8]">
+                <div className="px-6 py-4 text-[var(--color-ink-2)] leading-relaxed border-x border-b border-[var(--color-line)]">
                   {item.answer}
                 </div>
               </motion.div>

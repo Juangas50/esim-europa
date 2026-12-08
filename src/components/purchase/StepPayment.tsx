@@ -47,7 +47,7 @@ function AmexLogo() {
 
 function StripeBadge() {
   return (
-    <div className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-warm-white)] border border-[var(--color-border)] px-3 py-1.5">
+    <div className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-cream)] border border-[var(--color-border)] px-3 py-1.5">
       <ShieldCheck size={13} weight="fill" className="text-[#635BFF]" />
       <span className="text-[11px] font-semibold text-[var(--color-ink-2)]">Procesado por</span>
       <svg width="38" height="14" viewBox="0 0 60 25" fill="none" aria-label="Stripe">
@@ -164,21 +164,21 @@ export default function StepPayment({ plan, formData, onBack }: StepPaymentProps
             {/* Stripe */}
             <motion.button
               onClick={() => setMethod("stripe")}
-              whileHover={{ y: -2 }}
+             
               whileTap={{ scale: 0.99 }}
               className={`w-full text-left rounded-2xl border-2 p-5 transition-all ${
                 method === "stripe"
-                  ? "border-[var(--color-gold)] bg-[var(--color-gold)]/5"
-                  : "border-[var(--color-border)] hover:border-[var(--color-gold)]/50"
+                  ? "border-[var(--color-coral)] bg-[var(--color-coral)]/5"
+                  : "border-[var(--color-border)] hover:border-[var(--color-coral)]/50"
               }`}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                    method === "stripe" ? "border-[var(--color-gold)]" : "border-[var(--color-border)]"
+                    method === "stripe" ? "border-[var(--color-coral)]" : "border-[var(--color-border)]"
                   }`}>
                     {method === "stripe" && (
-                      <div className="w-2.5 h-2.5 rounded-full bg-[var(--color-gold)]" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-[var(--color-coral)]" />
                     )}
                   </div>
                   <div>
@@ -195,7 +195,7 @@ export default function StepPayment({ plan, formData, onBack }: StepPaymentProps
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   transition={{ duration: 0.2, ease: EASE_OUT }}
-                  className="flex items-center gap-2 mt-3 pt-3 border-t border-[#1B2F4E]/6"
+                  className="flex items-center gap-2 mt-3 pt-3 border-t border-[var(--color-border-subtle)]"
                 >
                   <VisaLogo />
                   <MastercardLogo />
@@ -213,11 +213,11 @@ export default function StepPayment({ plan, formData, onBack }: StepPaymentProps
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.1, ease: EASE_OUT }}
-          className="rounded-2xl bg-[var(--color-warm-white)] border border-[var(--color-border)] p-6"
+          className="rounded-2xl bg-[var(--color-cream)] border border-[var(--color-border)] p-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-sm text-[var(--color-ink)]">
-              <Lock size={14} weight="fill" className="text-[var(--color-gold)]" />
+              <Lock size={14} weight="fill" className="text-[var(--color-coral)]" />
               <span className="font-semibold">{t("payment.secure")}</span>
             </div>
             <StripeBadge />
@@ -230,7 +230,7 @@ export default function StepPayment({ plan, formData, onBack }: StepPaymentProps
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: EASE_OUT }}
-            className="rounded-xl bg-[#FEE2E2] border border-[#FECACA] p-4 text-sm text-[#C1502F]"
+            className="rounded-xl bg-[var(--color-error-bg)] border border-[var(--color-error)]/30 p-4 text-sm text-[var(--color-error)]"
           >
             {error}
           </motion.div>
@@ -238,27 +238,27 @@ export default function StepPayment({ plan, formData, onBack }: StepPaymentProps
 
         {/* Info Stripe */}
         <p className="text-xs text-[var(--color-ink-2)] text-center">
-          El pago se procesa de forma segura con Stripe. Podés pagar con tarjeta, Apple Pay o Link si están disponibles.
+          El pago se procesa de forma segura con Stripe. Podés pagar con tarjeta de crédito o débito.
         </p>
 
         {/* Checkbox de T&C */}
-        <div className="rounded-2xl bg-[var(--color-warm-white)] border border-[var(--color-border)] p-6">
+        <div className="rounded-2xl bg-[var(--color-cream)] border border-[var(--color-border)] p-6">
           <label className="flex items-start gap-3 cursor-pointer">
             <input
               type="checkbox"
               checked={acceptedTerms}
               onChange={(e) => setAcceptedTerms(e.target.checked)}
-              className="w-5 h-5 mt-0.5 rounded border-2 border-[var(--color-border)] bg-white checked:bg-[var(--color-gold)] checked:border-[var(--color-gold)] cursor-pointer accent-[var(--color-gold)]"
+              className="w-5 h-5 mt-0.5 rounded border-2 border-[var(--color-border)] bg-white checked:bg-[var(--color-coral)] checked:border-[var(--color-coral)] cursor-pointer accent-[var(--color-coral)]"
             />
             <span className="text-xs text-[var(--color-ink)] leading-relaxed flex-1">
               {locale === "pt" ? (
                 <>
                   Li e aceito os{" "}
-                  <a href={`/${locale}/termos`} target="_blank" rel="noopener noreferrer" className="text-[var(--color-gold)] font-semibold underline hover:no-underline">
+                  <a href={`/${locale}/termos`} target="_blank" rel="noopener noreferrer" className="text-[var(--color-coral)] font-semibold underline hover:no-underline">
                     Termos e Condições
                   </a>
                   {" "}e a{" "}
-                  <a href={`/${locale}/privacidade`} target="_blank" rel="noopener noreferrer" className="text-[var(--color-gold)] font-semibold underline hover:no-underline">
+                  <a href={`/${locale}/privacidade`} target="_blank" rel="noopener noreferrer" className="text-[var(--color-coral)] font-semibold underline hover:no-underline">
                     Política de Privacidade
                   </a>
                   . Entendo que, ao ativar o eSIM, o serviço começa a ser prestado imediatamente e aceito expressamente renunciar ao meu direito de arrependimento de 14 dias a partir do momento da ativação.
@@ -266,11 +266,11 @@ export default function StepPayment({ plan, formData, onBack }: StepPaymentProps
               ) : (
                 <>
                   He leído y acepto los{" "}
-                  <a href={`/${locale}/terminos`} target="_blank" rel="noopener noreferrer" className="text-[var(--color-gold)] font-semibold underline hover:no-underline">
+                  <a href={`/${locale}/terminos`} target="_blank" rel="noopener noreferrer" className="text-[var(--color-coral)] font-semibold underline hover:no-underline">
                     Términos y Condiciones
                   </a>
                   {" "}y la{" "}
-                  <a href={`/${locale}/privacidad`} target="_blank" rel="noopener noreferrer" className="text-[var(--color-gold)] font-semibold underline hover:no-underline">
+                  <a href={`/${locale}/privacidad`} target="_blank" rel="noopener noreferrer" className="text-[var(--color-coral)] font-semibold underline hover:no-underline">
                     Política de Privacidad
                   </a>
                   . Entiendo que, al activar la eSIM, el servicio comienza a prestarse de forma inmediata y acepto expresamente renunciar a mi derecho de desistimiento de 14 días a partir del momento de la activación.
@@ -287,7 +287,7 @@ export default function StepPayment({ plan, formData, onBack }: StepPaymentProps
             onClick={onBack}
             whileHover={{ x: -2 }}
             whileTap={{ scale: 0.98 }}
-            className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-navy)] px-4 py-3 rounded-xl hover:bg-[var(--color-warm-white)] transition-colors"
+            className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-navy)] px-4 py-3 rounded-xl hover:bg-[var(--color-cream)] transition-colors"
           >
             <ArrowLeft size={16} weight="bold" />
             {t("form.back")}
@@ -348,7 +348,7 @@ export default function StepPayment({ plan, formData, onBack }: StepPaymentProps
 
           <div className="flex justify-between items-baseline mb-1">
             <span className="font-semibold text-[var(--color-ink)]">Total</span>
-            <span className="text-4xl font-black text-[var(--color-navy)]">
+            <span className="text-4xl font-extrabold text-[var(--color-navy)]">
               {formatUSD(plan.price_usd * (formData.quantity ?? 1))}
             </span>
           </div>

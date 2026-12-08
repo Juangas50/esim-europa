@@ -23,7 +23,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
             {item.href ? (
               <Link
                 href={`/${locale}${item.href}`}
-                className="text-[var(--color-gold)] hover:text-[var(--color-navy)] transition-colors"
+                className="text-[var(--color-navy)] underline underline-offset-4 hover:text-[var(--color-navy)] transition-colors"
               >
                 {item.label}
               </Link>

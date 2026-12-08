@@ -4,16 +4,19 @@ import { useTranslations, useLocale } from "next-intl";
 import { motion } from "framer-motion";
 import { InstagramLogo, FacebookLogo } from "@phosphor-icons/react";
 import { WHATSAPP_URL, INSTAGRAM_URL, FACEBOOK_URL } from "@/config/constants";
+import Logo from "@/components/ui/Logo";
+import Glyph from "@/components/ui/Glyph";
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 export default function Footer() {
   const t = useTranslations("footer");
+  const tm = useTranslations("misc");
   const locale = useLocale();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[var(--color-navy)] text-white py-14 px-4">
+    <footer className="bg-[var(--color-navy)] text-white py-14 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
 
         {/* Top Section */}
@@ -27,20 +30,15 @@ export default function Footer() {
 
           {/* Brand Section */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[var(--color-gold)] flex items-center justify-center flex-shrink-0">
-                <span className="text-[var(--color-navy)] text-xs font-black">34</span>
-              </div>
-              <span className="font-black text-white text-lg tracking-tight">RUTA34</span>
-            </div>
-            <p className="text-white/60 text-sm leading-relaxed mb-6">
+            <Logo variant="negative" className="h-10 mb-6" />
+            <p className="text-white/75 text-sm leading-relaxed mb-6">
               {t("tagline")}
             </p>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-gold)] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-coral)] hover:text-white transition-colors"
             >
               {t("support")} →
             </a>
@@ -48,21 +46,23 @@ export default function Footer() {
 
           {/* Company Links */}
           <div>
-            <h4 className="text-xs font-black uppercase tracking-widest text-white/40 mb-6">
+            <h4 className="eyebrow !text-white/70 mb-6">
               {t("company")}
             </h4>
             <ul className="space-y-3">
               {[
                 { key: "about", href: `/${locale}/sobre` },
-                { key: "howItWorks", href: "#como-funciona" },
-                { key: "plans", href: "#planes" },
-                { key: "compatibility", href: "#compatibilidad" },
-                { key: "faq", href: "#faq" },
+                { key: "howItWorks", href: `/${locale}#como-funciona` },
+                { key: "plans", href: `/${locale}#planes` },
+                { key: "destinations", href: `/${locale}/destinos` },
+                { key: "compatibility", href: `/${locale}/compatibility` },
+                { key: "help", href: `/${locale}/help` },
+                { key: "faq", href: `/${locale}#faq` },
               ].map(({ key, href }) => (
                 <li key={key}>
                   <a
                     href={href}
-                    className="text-sm text-white/75 hover:text-[var(--color-gold)] transition-colors"
+                    className="text-sm text-white/75 hover:text-[var(--color-coral)] transition-colors"
                   >
                     {t(`links.${key}`)}
                   </a>
@@ -73,7 +73,7 @@ export default function Footer() {
 
           {/* Legal Links */}
           <div>
-            <h4 className="text-xs font-black uppercase tracking-widest text-white/40 mb-6">
+            <h4 className="eyebrow !text-white/70 mb-6">
               {t("legal")}
             </h4>
             <ul className="space-y-3">
@@ -85,7 +85,7 @@ export default function Footer() {
                 <li key={key}>
                   <a
                     href={href}
-                    className="text-sm text-white/75 hover:text-[var(--color-gold)] transition-colors"
+                    className="text-sm text-white/75 hover:text-[var(--color-coral)] transition-colors"
                   >
                     {t(`links.${key}`)}
                   </a>
@@ -96,7 +96,7 @@ export default function Footer() {
 
           {/* Additional Info */}
           <div>
-            <h4 className="text-xs font-black uppercase tracking-widest text-white/40 mb-6">
+            <h4 className="eyebrow !text-white/70 mb-6">
               {t("support")}
             </h4>
             <ul className="space-y-3">
@@ -105,17 +105,17 @@ export default function Footer() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-white/60 hover:text-white transition-colors"
+                  className="text-sm text-white/75 hover:text-white transition-colors"
                 >
-                  WhatsApp 24/7
+                  {tm("whatsappHours")}
                 </a>
               </li>
               <li>
                 <a
-                  href="#contact"
-                  className="text-sm text-white/60 hover:text-white transition-colors"
+                  href={`/${locale}#contact`}
+                  className="text-sm text-white/75 hover:text-white transition-colors"
                 >
-                  Email Support
+                  {tm("emailSupport")}
                 </a>
               </li>
             </ul>
@@ -129,9 +129,9 @@ export default function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
-          className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-8"
+          className="pt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-between gap-x-8 gap-y-5"
         >
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-white/70 whitespace-nowrap">
             © {year} RUTA34 Telecom. {t("rights")}
           </p>
 
@@ -141,7 +141,7 @@ export default function Footer() {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/60 hover:text-[var(--color-gold)] transition-colors"
+              className="text-white/75 hover:text-[var(--color-coral)] transition-colors"
               aria-label="Instagram"
             >
               <InstagramLogo size={28} weight="bold" />
@@ -150,17 +150,17 @@ export default function Footer() {
               href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/60 hover:text-[var(--color-gold)] transition-colors"
+              className="text-white/75 hover:text-[var(--color-coral)] transition-colors"
               aria-label="Facebook"
             >
               <FacebookLogo size={28} weight="bold" />
             </a>
           </div>
 
-          <p className="text-xs text-white/40">
-            Hecho con {" "}
-            <span className="text-[var(--color-gold)]">♥</span>
-            {" "} para viajeros
+          <p className="text-xs text-white/70 whitespace-nowrap">
+            {tm("madeWith")}{" "}
+            <span className="text-[var(--color-coral)]"><Glyph e="♥" size={20} /></span>
+            {" "}{tm("forTravelers")}
           </p>
         </motion.div>
 

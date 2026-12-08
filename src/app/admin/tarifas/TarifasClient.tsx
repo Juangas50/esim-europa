@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Glyph from "@/components/ui/Glyph"
 import dynamic from 'next/dynamic'
 import { createTariff, updateTariff, deleteTariff, saveTariffCost } from './actions'
 import { toast } from '@/lib/toast'
@@ -21,7 +22,7 @@ type Tariff = {
   active: boolean
 }
 
-const inp = { background: '#ffffff', border: '1px solid #E2E8F0', borderRadius: 8, padding: '9px 12px', color: '#1E293B', fontSize: 13, outline: 'none', fontFamily: 'inherit', width: '100%', boxSizing: 'border-box' as const }
+const inp = { background: '#ffffff', border: '1px solid #D8D2C7', borderRadius: 8, padding: '9px 12px', color: '#17202A', fontSize: 13, outline: 'none', fontFamily: 'inherit', width: '100%', boxSizing: 'border-box' as const }
 
 function TariffForm({ initial, onSave, onCancel }: {
   initial?: Partial<Tariff>
@@ -56,7 +57,7 @@ function TariffForm({ initial, onSave, onCancel }: {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 14, padding: 20, marginBottom: 18 }}>
+    <form onSubmit={handleSubmit} style={{ background: '#FAF7F2', border: '1px solid #D8D2C7', borderRadius: 14, padding: 20, marginBottom: 18 }}>
       <div style={{ fontWeight: 800, fontSize: 14, marginBottom: 16, color: '#1B2F4E' }}>
         {initial?.id ? 'Editar tarifa' : 'Nueva tarifa'}
       </div>
@@ -99,7 +100,7 @@ function TariffForm({ initial, onSave, onCancel }: {
       </div>
 
       <div style={{ marginBottom: 12 }}>
-        <label style={{ fontSize: 11, color: '#64748B', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase', display: 'block', marginBottom: 5 }}>
+        <label style={{ fontSize: 11, color: '#59677C', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase', display: 'block', marginBottom: 5 }}>
           Características (una por línea)
         </label>
         <textarea
@@ -109,21 +110,21 @@ function TariffForm({ initial, onSave, onCancel }: {
           placeholder="Ejemplo:&#10;Número español incluido&#10;Llamadas y SMS ilimitados&#10;28 días de validez"
           style={{ ...inp, resize: 'vertical', minHeight: 120, fontFamily: 'monospace', fontSize: 12 }}
         />
-        <div style={{ fontSize: 11, color: '#64748B', marginTop: 6 }}>
+        <div style={{ fontSize: 11, color: '#59677C', marginTop: 6 }}>
           Una característica por línea. Aparecerán en orden en la web.
         </div>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
         <input type="checkbox" id="highlight" checked={form.highlight} onChange={e => setForm({ ...form, highlight: e.target.checked })} />
-        <label htmlFor="highlight" style={{ fontSize: 13, color: '#64748B', cursor: 'pointer' }}>Marcar como "Más elegido"</label>
+        <label htmlFor="highlight" style={{ fontSize: 13, color: '#59677C', cursor: 'pointer' }}>Marcar como "Más elegido"</label>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 sm:justify-end">
-        <button type="button" onClick={onCancel} className="w-full sm:w-auto" style={{ background: '#fff', color: '#1B2F4E', border: '1px solid #E2E8F0', borderRadius: 9, padding: '11px 18px', fontSize: 13, cursor: 'pointer', fontFamily: 'inherit', fontWeight: 500 }}>
+        <button type="button" onClick={onCancel} className="w-full sm:w-auto" style={{ background: '#fff', color: '#1B2F4E', border: '1px solid #D8D2C7', borderRadius: 9, padding: '11px 18px', fontSize: 13, cursor: 'pointer', fontFamily: 'inherit', fontWeight: 500 }}>
           Cancelar
         </button>
-        <button type="submit" disabled={loading} className="w-full sm:w-auto" style={{ background: '#C9973A', color: '#fff', border: 'none', borderRadius: 9, padding: '11px 18px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>
+        <button type="submit" disabled={loading} className="w-full sm:w-auto" style={{ background: '#F26B4A', color: '#fff', border: 'none', borderRadius: 9, padding: '11px 18px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>
           {loading ? 'Guardando...' : 'Guardar'}
         </button>
       </div>
@@ -141,11 +142,11 @@ function VodafoneCost({ tariffId, initial }: { tariffId: string; initial: number
     toast(r.ok ? 'Costo de Vodafone guardado' : r.error, r.ok ? 'success' : 'error')
   }
   return (
-    <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#64748B', fontWeight: 700 }}>
+    <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#59677C', fontWeight: 700 }}>
       Costo Vodafone (USD, interno)
       <input inputMode="decimal" value={val} onChange={e => setVal(e.target.value)} onBlur={save} placeholder="0.00"
         style={{ ...inp, width: 100, padding: '6px 10px', minHeight: 36 }} />
-      {initial == null && <span style={{ color: '#B42318', fontWeight: 700 }}>Sin configurar: el margen no se calcula</span>}
+      {initial == null && <span style={{ color: '#C62828', fontWeight: 700 }}>Sin configurar: el margen no se calcula</span>}
     </label>
   )
 }
@@ -181,10 +182,10 @@ export default function TarifasClient({ tariffs: initial, costs }: { tariffs: Ta
   return (
     <div>
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-5">
-        <div style={{ background: 'rgba(59,130,246,0.05)', border: '1px solid rgba(59,130,246,0.2)', borderRadius: 9, padding: '9px 14px', fontSize: 12, color: '#64748B', flex: 1 }}>
-          💡 El <strong style={{ color: '#1B2F4E' }}>precio acordado y el PVP</strong> se configuran por agencia en <strong style={{ color: '#C9973A' }}>Agencias → Gestionar</strong>
+        <div style={{ background: 'rgba(250,247,242,0.05)', border: '1px solid rgba(250,247,242,0.2)', borderRadius: 9, padding: '9px 14px', fontSize: 12, color: '#59677C', flex: 1 }}>
+          El <strong style={{ color: '#1B2F4E' }}>precio acordado y el PVP</strong> se configuran por agencia en <strong style={{ color: '#F26B4A' }}>Agencias → Gestionar</strong>
         </div>
-        <button onClick={() => { setAdding(true); setEditing(null) }} style={{ background: '#C9973A', color: '#fff', border: 'none', borderRadius: 9, padding: '11px 20px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }}>
+        <button onClick={() => { setAdding(true); setEditing(null) }} style={{ background: '#F26B4A', color: '#fff', border: 'none', borderRadius: 9, padding: '11px 20px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }}>
           + Nueva tarifa
         </button>
       </div>
@@ -195,7 +196,7 @@ export default function TarifasClient({ tariffs: initial, costs }: { tariffs: Ta
 
       {['prepago', 'dataonly'].map(type => (
         <div key={type}>
-          <div style={{ fontSize: 10, fontWeight: 800, color: '#64748B', letterSpacing: 1.5, textTransform: 'uppercase', marginBottom: 10, marginTop: 20 }}>
+          <div style={{ fontSize: 10, fontWeight: 800, color: '#59677C', letterSpacing: 1.5, textTransform: 'uppercase', marginBottom: 10, marginTop: 20 }}>
             {type === 'prepago' ? 'eSIM Prepago' : 'eSIM DataOnly'}
           </div>
           {tariffs.filter(t => t.type === type).map(t => (
@@ -203,17 +204,17 @@ export default function TarifasClient({ tariffs: initial, costs }: { tariffs: Ta
               {editing?.id === t.id ? (
                 <TariffForm initial={t} onSave={handleUpdate} onCancel={() => setEditing(null)} />
               ) : (
-                <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 12, padding: '14px 16px', marginBottom: 8, boxShadow: '0 1px 2px rgba(0,0,0,0.03)' }}>
+                <div style={{ background: '#FAF7F2', border: '1px solid #D8D2C7', borderRadius: 12, padding: '14px 16px', marginBottom: 8, boxShadow: '0 1px 2px rgba(0,0,0,0.03)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-                    <div style={{ width: 40, height: 40, borderRadius: 10, background: type === 'prepago' ? 'rgba(201,151,58,0.1)' : 'rgba(5,150,105,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>
-                      {type === 'prepago' ? '📱' : '📡'}
+                    <div style={{ width: 40, height: 40, borderRadius: 10, background: type === 'prepago' ? 'rgba(242,107,74,0.1)' : 'rgba(5,150,105,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>
+                      <Glyph e={type === "prepago" ? "📱" : "📡"} size={20} />
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                         <span style={{ fontWeight: 800, fontSize: 14, color: '#1B2F4E' }}>{t.name}</span>
-                        {t.highlight && <span style={{ background: '#C9973A', color: '#fff', fontSize: 9, fontWeight: 800, borderRadius: 4, padding: '2px 6px' }}>⭐ MÁS ELEGIDO</span>}
+                        {t.highlight && <span style={{ background: '#F26B4A', color: '#fff', fontSize: 9, fontWeight: 800, borderRadius: 4, padding: '2px 6px' }}>MÁS ELEGIDO</span>}
                       </div>
-                      <div style={{ fontSize: 12, color: '#64748B', marginTop: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <div style={{ fontSize: 12, color: '#59677C', marginTop: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {t.data_gb} GB{t.validity_days ? ` · ${t.validity_days} días` : ''}
                       </div>
                     </div>
@@ -221,10 +222,10 @@ export default function TarifasClient({ tariffs: initial, costs }: { tariffs: Ta
                   <div style={{ marginBottom: 10 }}><VodafoneCost tariffId={t.id} initial={costs[t.id]} /></div>
                   {/* Acciones dentro de la card, full width en mobile */}
                   <div className="flex gap-2">
-                    <button onClick={() => { setEditing(t); setAdding(false) }} className="flex-1" style={{ padding: '8px 0', background: '#fff', border: '1px solid #E2E8F0', borderRadius: 7, color: '#1B2F4E', cursor: 'pointer', fontSize: 12, fontFamily: 'inherit', fontWeight: 500 }}>
+                    <button onClick={() => { setEditing(t); setAdding(false) }} className="flex-1" style={{ padding: '8px 0', background: '#fff', border: '1px solid #D8D2C7', borderRadius: 7, color: '#1B2F4E', cursor: 'pointer', fontSize: 12, fontFamily: 'inherit', fontWeight: 500 }}>
                       Editar
                     </button>
-                    <button onClick={() => handleDelete(t.id)} className="flex-1" style={{ padding: '8px 0', background: 'rgba(239,68,68,0.05)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: 7, color: '#EF4444', cursor: 'pointer', fontSize: 12, fontFamily: 'inherit', fontWeight: 500 }}>
+                    <button onClick={() => handleDelete(t.id)} className="flex-1" style={{ padding: '8px 0', background: 'rgba(198,40,40,0.05)', border: '1px solid rgba(198,40,40,0.2)', borderRadius: 7, color: '#C62828', cursor: 'pointer', fontSize: 12, fontFamily: 'inherit', fontWeight: 500 }}>
                       Eliminar
                     </button>
                   </div>
@@ -233,7 +234,7 @@ export default function TarifasClient({ tariffs: initial, costs }: { tariffs: Ta
             </div>
           ))}
           {tariffs.filter(t => t.type === type).length === 0 && (
-            <div style={{ color: '#64748B', fontSize: 13, padding: '10px 0' }}>No hay tarifas de este tipo</div>
+            <div style={{ color: '#59677C', fontSize: 13, padding: '10px 0' }}>No hay tarifas de este tipo</div>
           )}
         </div>
       ))}

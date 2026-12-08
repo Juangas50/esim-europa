@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Logo from "@/components/ui/Logo";
 import {
   HelpHero,
   HelpStep,
@@ -17,16 +18,11 @@ export default function IPhoneInstallPage() {
   ];
 
   return (
-    <div className="bg-[var(--color-warm-white)] min-h-[100dvh]">
+    <div className="bg-[var(--color-cream)] min-h-[100dvh]">
       {/* Header */}
-      <header className="bg-white sticky top-0 z-40 border-b border-[#E9E2D8]">
+      <header className="bg-white sticky top-0 z-40 border-b border-[var(--color-line)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-          <div className="text-2xl font-black text-[var(--color-navy)]">
-            RUTA<span className="text-[var(--color-gold)]">34</span>
-            <div className="text-xs font-bold tracking-widest text-[var(--color-ink-2)]">
-              TELECOM
-            </div>
-          </div>
+          <Logo className="h-9" />
         </div>
       </header>
 
@@ -34,7 +30,7 @@ export default function IPhoneInstallPage() {
       <HelpHero
         title="Instalá tu eSIM en iPhone"
         subtitle="Solo necesitás dos minutos."
-        imageSrc="/images/confirmacion-hero.png"
+        imageSrc="/images/v2/estacion-senior.jpg"
         imageAlt="iPhone eSIM installation"
       />
 
@@ -54,7 +50,7 @@ export default function IPhoneInstallPage() {
             Esta guía te muestra paso a paso cómo instalar y activar tu eSIM en
             tu iPhone. El proceso es sencillo y toma apenas unos minutos.
           </p>
-          <div className="mt-8 p-6 rounded-2xl bg-[var(--color-gold)]/5 border border-[var(--color-gold)]/20">
+          <div className="mt-8 p-6 rounded-2xl bg-[var(--color-coral)]/5 border border-[var(--color-coral)]/20">
             <p className="text-sm text-[var(--color-navy)] font-semibold">
               ℹ️ Requisitos: Tu iPhone debe estar actualizado a iOS 16.1 o
               superior.
@@ -117,7 +113,7 @@ export default function IPhoneInstallPage() {
           transition={{ duration: 0.5 }}
           className="mb-16"
         >
-          <h3 className="text-3xl font-black text-[var(--color-navy)] mb-8">
+          <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
             Consejos útiles
           </h3>
           <div className="space-y-4">
@@ -146,11 +142,11 @@ export default function IPhoneInstallPage() {
           transition={{ duration: 0.5 }}
           className="mb-16"
         >
-          <h3 className="text-3xl font-black text-[var(--color-navy)] mb-8">
+          <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
             Preguntas frecuentes
           </h3>
           <div className="space-y-4">
-            <div className="p-6 bg-white border border-[#E9E2D8] rounded-3xl">
+            <div className="p-6 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="font-bold text-[var(--color-navy)] mb-2">
                 ¿Mi iPhone es compatible?
               </h4>
@@ -161,7 +157,7 @@ export default function IPhoneInstallPage() {
               </p>
             </div>
 
-            <div className="p-6 bg-white border border-[#E9E2D8] rounded-3xl">
+            <div className="p-6 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="font-bold text-[var(--color-navy)] mb-2">
                 ¿Qué pasa con mi número actual?
               </h4>
@@ -172,7 +168,7 @@ export default function IPhoneInstallPage() {
               </p>
             </div>
 
-            <div className="p-6 bg-white border border-[#E9E2D8] rounded-3xl">
+            <div className="p-6 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="font-bold text-[var(--color-navy)] mb-2">
                 ¿Puedo cambiar de plan después?
               </h4>
@@ -190,13 +186,13 @@ export default function IPhoneInstallPage() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-[#E9E2D8] bg-white py-6">
+      <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>🔒 Pago 100% seguro</span>
+          <span>Pago 100% seguro</span>
           <span>•</span>
-          <span>🛡️ Tus datos protegidos</span>
+          <span>Tus datos protegidos</span>
           <span>•</span>
-          <span>📞 Soporte 24/7</span>
+          <span>Soporte L-S 8 a 21 h (ES)</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

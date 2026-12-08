@@ -6,8 +6,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#ffffff",
-  "theme_color": "#E60000",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1B2F4E",
   "categories": ["travel", "productivity"],
   "prefer_related_applications": false,
   "icons": [

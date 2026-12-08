@@ -32,7 +32,7 @@ export function HelpStep({
         {/* Left: Image */}
         {imageSrc && (
           <div className="order-2 md:order-1">
-            <div className="relative aspect-square rounded-3xl overflow-hidden bg-[var(--color-warm-white)]">
+            <div className="relative aspect-square rounded-3xl overflow-hidden bg-[var(--color-cream)]">
               <img
                 src={imageSrc}
                 alt={imageAlt || `Paso ${number}`}
@@ -45,10 +45,10 @@ export function HelpStep({
         {/* Right: Content */}
         <div className={`order-1 ${imageSrc ? "md:order-2" : ""}`}>
           <div className="flex items-start gap-4 mb-6">
-            <div className="w-12 h-12 rounded-full bg-[var(--color-gold)] text-white font-black text-lg flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-full bg-[var(--color-coral)] text-[var(--color-ink)] font-extrabold text-lg flex items-center justify-center flex-shrink-0">
               {number}
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[var(--color-navy)] leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--color-navy)] leading-tight">
               {title}
             </h2>
           </div>
@@ -58,7 +58,7 @@ export function HelpStep({
           </p>
 
           {tip && (
-            <div className="mb-4 p-4 rounded-2xl bg-[var(--color-gold)]/5 border-l-4 border-[var(--color-gold)]">
+            <div className="mb-4 p-4 rounded-2xl bg-[var(--color-coral)]/5 border-l-4 border-[var(--color-coral)]">
               <p className="text-sm text-[var(--color-ink-2)]">
                 <span className="font-bold text-[var(--color-navy)]">Consejo:</span> {tip}
               </p>

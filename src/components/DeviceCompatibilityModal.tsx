@@ -20,7 +20,7 @@ export default function DeviceCompatibilityModal({ isOpen, onClose }: DeviceComp
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
+            className="fixed inset-0 bg-black/40 z-40"
           />
 
           {/* Modal */}
@@ -34,7 +34,7 @@ export default function DeviceCompatibilityModal({ isOpen, onClose }: DeviceComp
               {/* Header */}
               <div className="sticky top-0 bg-white border-b border-[var(--color-border)] p-6 flex items-center justify-between">
                 <div>
-                  <h2 className="text-2xl font-black text-[var(--color-navy)]">
+                  <h2 className="text-2xl font-extrabold text-[var(--color-navy)]">
                     ¿Tu teléfono es compatible?
                   </h2>
                   <p className="text-xs text-[var(--color-ink-2)] mt-1">
@@ -43,7 +43,7 @@ export default function DeviceCompatibilityModal({ isOpen, onClose }: DeviceComp
                 </div>
                 <button
                   onClick={onClose}
-                  className="flex-shrink-0 w-10 h-10 rounded-full bg-[var(--color-warm-white)] hover:bg-[var(--color-border)] flex items-center justify-center transition-colors"
+                  className="flex-shrink-0 w-10 h-10 rounded-full bg-[var(--color-cream)] hover:bg-[var(--color-border)] flex items-center justify-center transition-colors"
                 >
                   <X size={20} weight="bold" className="text-[var(--color-navy)]" />
                 </button>
