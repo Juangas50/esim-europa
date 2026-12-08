@@ -94,7 +94,7 @@ export default function FAQPage() {
       id: "coverage",
       question: "¿Qué operadores usa RUTA34?",
       answer:
-        "RUTA34 se asocia con operadores locales en cada destino para garantizar la mejor cobertura. Trabajamos con operadores de confianza en más de 150 países para asegurar conectividad confiable.",
+        "RUTA34 se asocia con operadores locales en cada destino para garantizar la mejor cobertura. Trabajamos con operadores de confianza en más de 30 países europeos para asegurar conectividad confiable.",
     },
     {
       id: "emergency",
