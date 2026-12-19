@@ -72,53 +72,13 @@ export default async function OgImage({
         style={{
           width: "1200px",
           height: "630px",
-          backgroundColor: "#1B2F4E",
+          backgroundColor: "#FAF7F2",
           display: "flex",
           position: "relative",
           overflow: "hidden",
           fontFamily: "Inter, system-ui, -apple-system, sans-serif",
         }}
       >
-        {/* ── Red left accent stripe ── */}
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            top: 0,
-            width: "6px",
-            height: "630px",
-            backgroundColor: "#C9973A",
-          }}
-        />
-
-        {/* ── Blue ambient glow — top right ── */}
-        <div
-          style={{
-            position: "absolute",
-            right: "-140px",
-            top: "-140px",
-            width: "520px",
-            height: "520px",
-            borderRadius: "50%",
-            backgroundColor: "#C9973A",
-            opacity: 0.07,
-          }}
-        />
-
-        {/* ── Red ambient glow — bottom left ── */}
-        <div
-          style={{
-            position: "absolute",
-            left: "60px",
-            bottom: "-120px",
-            width: "380px",
-            height: "380px",
-            borderRadius: "50%",
-            backgroundColor: "#C9973A",
-            opacity: 0.06,
-          }}
-        />
-
         {/* ── Main content ── */}
         <div
           style={{
@@ -130,55 +90,41 @@ export default async function OgImage({
           }}
         >
           {/* Logo */}
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
             <div
               style={{
-                width: "52px",
-                height: "52px",
-                borderRadius: "14px",
-                backgroundColor: "#C9973A",
+                width: "56px",
+                height: "56px",
+                borderRadius: "28px",
+                backgroundColor: "#F26B4A",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "20px",
+                fontSize: "22px",
                 fontWeight: 700,
                 color: "#FFFFFF",
               }}
             >
               34
             </div>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span
-                style={{
-                  color: "#FFFFFF",
-                  fontSize: "22px",
-                  fontWeight: 700,
-                  letterSpacing: "-0.4px",
-                  lineHeight: 1,
-                }}
-              >
-                RUTA34
-              </span>
-              <span
-                style={{
-                  color: "#555555",
-                  fontSize: "13px",
-                  fontWeight: 700,
-                  letterSpacing: "0.12em",
-                  lineHeight: 1,
-                  marginTop: "4px",
-                }}
-              >
-                TELECOM
-              </span>
-            </div>
+            <span
+              style={{
+                color: "#1B2F4E",
+                fontSize: "34px",
+                fontWeight: 700,
+                letterSpacing: "-0.8px",
+                lineHeight: 1,
+              }}
+            >
+              RUTA34
+            </span>
           </div>
 
           {/* Headline block */}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span
               style={{
-                color: "#FFFFFF",
+                color: "#1B2F4E",
                 fontSize: "84px",
                 fontWeight: 700,
                 lineHeight: 1.05,
@@ -189,7 +135,7 @@ export default async function OgImage({
             </span>
             <span
               style={{
-                color: "#C9973A",
+                color: "#F26B4A",
                 fontSize: "84px",
                 fontWeight: 700,
                 lineHeight: 1.05,
@@ -210,7 +156,7 @@ export default async function OgImage({
           >
             <span
               style={{
-                color: "#777777",
+                color: "#59677C",
                 fontSize: "22px",
                 fontWeight: 700,
                 letterSpacing: "-0.3px",
@@ -220,7 +166,7 @@ export default async function OgImage({
             </span>
             <span
               style={{
-                color: "#3A3A3A",
+                color: "#59677C",
                 fontSize: "16px",
                 fontWeight: 700,
                 letterSpacing: "0.05em",

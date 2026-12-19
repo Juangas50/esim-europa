@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { Check } from "@phosphor-icons/react";
 import DeviceCompatibilityFinder from "./DeviceCompatibilityFinder";
-import Image from "next/image";
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
@@ -11,7 +11,7 @@ export default function Compatibility() {
   const t = useTranslations("compatibility");
 
   return (
-    <section id="compatibilidad" className="py-14 px-4 bg-white">
+    <section id="compatibilidad" className="py-16 sm:py-20 px-4 sm:px-6 bg-white border-y border-[var(--color-border)]">
       <div className="max-w-7xl mx-auto">
         {/* Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
@@ -23,16 +23,11 @@ export default function Compatibility() {
             transition={{ duration: 0.5, ease: EASE_OUT }}
             className="space-y-8"
           >
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--color-gold)]/10 border border-[var(--color-gold)]/20">
-              <span className="w-3 h-3 rounded-full bg-[var(--color-gold)]"></span>
-              <span className="text-xs font-bold text-[var(--color-gold)] uppercase tracking-wide">
-                Compatible con tu dispositivo
-              </span>
-            </div>
+            {/* Eyebrow */}
+            <p className="eyebrow">{t("eyebrow")}</p>
 
             {/* Title */}
-            <h2 className="font-display text-4xl sm:text-5xl text-[var(--color-navy)] leading-tight">
+            <h2>
               {t("title")}
             </h2>
 
@@ -45,31 +40,27 @@ export default function Compatibility() {
             <DeviceCompatibilityFinder />
           </motion.div>
 
-          {/* RIGHT: Visual - Premium Image Area */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+          {/* RIGHT: método de verificación — utilidad, no decoración */}
+          <motion.aside
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay: 0.2, ease: EASE_OUT }}
-            className="hidden lg:flex items-start justify-center pt-0"
+            transition={{ duration: 0.5, delay: 0.15, ease: EASE_OUT }}
+            className="border-t-2 border-[var(--color-navy)] pt-6"
           >
-            <div className="relative w-full h-full max-w-lg">
-              {/* Gradient background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-gold)]/10 via-transparent to-blue-500/10 rounded-3xl blur-3xl"></div>
-
-              {/* Device Image */}
-              <div className="relative w-full h-full flex items-center justify-center">
-                <Image
-                  src="/images/ChatGPT Image 4 jul 2026, 16_46_13.png"
-                  alt="Dispositivos compatibles con eSIM"
-                  width={500}
-                  height={600}
-                  className="object-contain drop-shadow-2xl"
-                  priority={false}
-                />
-              </div>
-            </div>
-          </motion.div>
+            <p className="route-label text-[var(--color-ink-2)] mb-4">iPhone · Samsung · Pixel · Motorola</p>
+            <ul className="space-y-4">
+              {(["iphone", "samsung", "pixel", "motorola"] as const).map((k) => (
+                <li key={k} className="flex items-center justify-between gap-4 border-b border-[var(--color-border)] pb-4 text-[15px] font-medium text-[var(--color-navy)]">
+                  <span>{t(`devices.${k}`)}</span>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-success)]">
+                    <Check size={16} weight="bold" /> {t("compatible")}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-[var(--color-ink-2)] leading-relaxed">{t("warning")}</p>
+          </motion.aside>
         </div>
       </div>
     </section>

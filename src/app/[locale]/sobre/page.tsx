@@ -1,10 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Glyph from "@/components/ui/Glyph"
 import { Check, MapPin, Phone, Clock, Shield, Info } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
@@ -20,6 +21,7 @@ const staggerContainer = {
 
 export default function SobreRuta34() {
   const t = useTranslations("about");
+  const locale = useLocale();
 
   const beneficios = [
     { icon: "💰", title: "Precio claro", desc: "antes de viajar" },
@@ -58,9 +60,9 @@ export default function SobreRuta34() {
   return (
     <div className="bg-white">
       {/* HERO */}
-      <section className="relative min-h-[100dvh] bg-[var(--color-navy)] flex items-center overflow-hidden">
+      <section className="relative min-h-[calc(100dvh-4rem)] bg-[var(--color-navy)] flex items-center overflow-hidden">
         {/* Background gradient effect */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-navy)] via-[var(--color-navy)] to-[#0f1f35] opacity-100" />
+        <div className="absolute inset-0 bg-[var(--color-navy)]" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <motion.div
@@ -77,10 +79,10 @@ export default function SobreRuta34() {
               className="space-y-8 py-20"
             >
               <div className="space-y-6">
-                <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-tight text-white">
+                <h1 className="font-extrabold tracking-tight text-5xl sm:text-6xl lg:text-7xl leading-tight text-white">
                   Viajar debería ser sencillo.
                   <br />
-                  <span className="text-[var(--color-gold)]">Tu conexión también.</span>
+                  <span className="text-[var(--color-coral)]">Tu conexión también.</span>
                 </h1>
 
                 <p className="text-xl text-white/85 leading-relaxed max-w-lg font-sans font-light">
@@ -95,14 +97,17 @@ export default function SobreRuta34() {
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row gap-4 pt-6">
                 <Link
-                  href="/#planes"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-gold)] text-[var(--color-navy)] font-semibold rounded-lg hover:bg-[var(--color-gold-light)] transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg"
+                  href={`/${locale}#planes`}
+                  className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-coral)] text-[var(--color-ink)] font-semibold rounded-lg hover:bg-[var(--color-coral-hover)] transition-all duration-300 transform hover:-translate-y-1"
                 >
                   Ver planes
                 </Link>
-                <button className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-all duration-300">
+                <a
+                  href="#como-funciona-sobre"
+                  className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:border-[var(--color-coral)] hover:text-[var(--color-coral)] transition-all duration-300"
+                >
                   Cómo funciona
-                </button>
+                </a>
               </div>
             </motion.div>
 
@@ -115,8 +120,8 @@ export default function SobreRuta34() {
             >
               <div className="relative w-full h-full rounded-3xl overflow-hidden border border-white/10">
                 <Image
-                  src="/images/imagen3.png"
-                  alt="Familia viajando en Madrid"
+                  src="/images/v2/metro-madrid.jpg"
+                  alt="Viajera con su eSIM en una estación de metro de Madrid"
                   fill
                   className="object-cover"
                   priority
@@ -139,7 +144,7 @@ export default function SobreRuta34() {
             className="space-y-16"
           >
             <motion.div variants={fadeInUp} className="space-y-6">
-              <h2 className="font-serif text-4xl lg:text-5xl text-[var(--color-navy)] leading-tight">
+              <h2 className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)] leading-tight">
                 Pensado para quienes cruzan el Atlántico.
               </h2>
 
@@ -158,8 +163,8 @@ export default function SobreRuta34() {
               className="relative w-full h-[300px] lg:h-[400px] rounded-2xl border border-[var(--color-border)] overflow-hidden"
             >
               <Image
-                src="/images/imagen8.png"
-                alt="Viajera conectada en Madrid"
+                src="/images/v2/llegada-t4.jpg"
+                alt="Viajera conectada al llegar a la terminal T4 de Madrid"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 100%"
@@ -170,7 +175,7 @@ export default function SobreRuta34() {
       </section>
 
       {/* BLOQUE: QUÉ HACEMOS */}
-      <section className="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-[var(--color-warm-white)]">
+      <section className="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-[var(--color-cream)]">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial="hidden"
@@ -180,7 +185,7 @@ export default function SobreRuta34() {
             className="space-y-12"
           >
             <motion.div variants={fadeInUp} className="space-y-4">
-              <h2 className="font-serif text-4xl lg:text-5xl text-[var(--color-navy)]">
+              <h2 className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)]">
                 Conectividad móvil para viajar por España y Europa.
               </h2>
 
@@ -202,10 +207,10 @@ export default function SobreRuta34() {
               {/* Card eSIM - Disponible */}
               <motion.div
                 variants={fadeInUp}
-                className="p-8 lg:p-10 rounded-xl bg-white border border-[var(--color-gold)]/30 hover:border-[var(--color-gold)] hover:shadow-lg transition-all duration-300 space-y-6 group cursor-pointer"
+                className="p-8 lg:p-10 rounded-xl bg-white border border-[var(--color-coral)]/30 hover:border-[var(--color-coral)] transition-all duration-300 space-y-6 group cursor-pointer"
               >
                 <div className="space-y-2">
-                  <h3 className="font-serif text-3xl text-[var(--color-navy)]">eSIM</h3>
+                  <h3 className="font-extrabold tracking-tight text-3xl text-[var(--color-navy)]">eSIM</h3>
                   <p className="text-[var(--color-ink-2)] font-sans text-sm">Disponible ahora</p>
                 </div>
 
@@ -214,8 +219,8 @@ export default function SobreRuta34() {
                 </p>
 
                 <Link
-                  href="/#planes"
-                  className="inline-flex items-center gap-2 text-[var(--color-gold)] font-semibold hover:text-[var(--color-navy)] transition-colors group/link"
+                  href={`/${locale}#planes`}
+                  className="inline-flex items-center gap-2 text-[var(--color-navy)] underline underline-offset-4 font-semibold hover:text-[var(--color-navy)] transition-colors group/link"
                 >
                   Ver planes eSIM
                   <span className="group-hover/link:translate-x-1 transition-transform">→</span>
@@ -225,10 +230,10 @@ export default function SobreRuta34() {
               {/* Card SIM Física - Próximamente */}
               <motion.div
                 variants={fadeInUp}
-                className="p-8 lg:p-10 rounded-xl bg-[var(--color-cream-dark)] border border-[var(--color-border)] opacity-75 space-y-6"
+                className="p-8 lg:p-10 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-border)] opacity-75 space-y-6"
               >
                 <div className="space-y-2">
-                  <h3 className="font-serif text-3xl text-[var(--color-ink)]">SIM física</h3>
+                  <h3 className="font-extrabold tracking-tight text-3xl text-[var(--color-ink)]">SIM física</h3>
                   <p className="text-[var(--color-ink-2)] font-sans text-sm">Próximamente</p>
                 </div>
 
@@ -236,10 +241,6 @@ export default function SobreRuta34() {
                   Para quienes prefieren una tarjeta tradicional o tienen un dispositivo no compatible con eSIM.
                 </p>
 
-                <button className="inline-flex items-center gap-2 text-[var(--color-gold)] font-semibold hover:text-[var(--color-navy)] transition-colors cursor-not-allowed opacity-70">
-                  Notificarme cuando esté disponible
-                  <span>→</span>
-                </button>
               </motion.div>
             </motion.div>
           </motion.div>
@@ -247,7 +248,7 @@ export default function SobreRuta34() {
       </section>
 
       {/* BLOQUE: CÓMO FUNCIONA */}
-      <section className="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white">
+      <section id="como-funciona-sobre" className="scroll-mt-16 py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial="hidden"
@@ -256,7 +257,7 @@ export default function SobreRuta34() {
             variants={staggerContainer}
             className="space-y-16"
           >
-            <motion.h2 variants={fadeInUp} className="font-serif text-4xl lg:text-5xl text-[var(--color-navy)]">
+            <motion.h2 variants={fadeInUp} className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)]">
               Prepará tu conexión antes de viajar.
             </motion.h2>
 
@@ -268,13 +269,13 @@ export default function SobreRuta34() {
                   <motion.div
                     key={idx}
                     variants={fadeInUp}
-                    className="p-8 lg:p-10 rounded-xl bg-[var(--color-warm-white)] border border-[var(--color-border)] hover:shadow-md transition-all duration-300 space-y-6"
+                    className="p-8 lg:p-10 rounded-xl bg-[var(--color-cream)] border border-[var(--color-border)] transition-all duration-300 space-y-6"
                   >
                     {/* Número */}
-                    <h3 className="font-serif text-6xl text-[var(--color-gold)]">{paso.numero}</h3>
+                    <h3 className="font-extrabold tracking-tight text-6xl text-[var(--color-coral)]">{paso.numero}</h3>
 
                     {/* Icono */}
-                    <div className="w-12 h-12 rounded-lg bg-[var(--color-gold)]/10 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-lg bg-[var(--color-coral)]/10 flex items-center justify-center">
                       <IconComponent size={24} weight="light" className="text-[var(--color-navy)]" />
                     </div>
 
@@ -292,7 +293,7 @@ export default function SobreRuta34() {
       </section>
 
       {/* BLOQUE: SIN VUELTAS */}
-      <section className="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-[var(--color-warm-white)]">
+      <section className="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-[var(--color-cream)]">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial="hidden"
@@ -303,7 +304,7 @@ export default function SobreRuta34() {
           >
             <motion.div variants={fadeInUp} className="space-y-8">
               <div className="space-y-4">
-                <h2 className="font-serif text-4xl lg:text-5xl text-[var(--color-navy)]">
+                <h2 className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)]">
                   Sin vueltas. Sin roaming. Sin permanencia.
                 </h2>
 
@@ -330,7 +331,7 @@ export default function SobreRuta34() {
                     variants={fadeInUp}
                     className="flex items-start gap-3"
                   >
-                    <Check size={20} weight="bold" className="text-[var(--color-gold)] mt-0.5 flex-shrink-0" />
+                    <Check size={20} weight="bold" className="text-[var(--color-coral)] mt-0.5 flex-shrink-0" />
                     <span className="text-[var(--color-ink)] font-sans">{item}</span>
                   </motion.div>
                 ))}
@@ -340,8 +341,8 @@ export default function SobreRuta34() {
             {/* Imagen lado derecho */}
             <motion.div variants={fadeInUp} className="relative h-[300px] lg:h-[400px] rounded-2xl overflow-hidden hidden lg:block">
               <Image
-                src="/images/imagen6.png"
-                alt="Pareja viajando en el Mediterráneo"
+                src="/images/v2/pareja-senior-aeropuerto.jpg"
+                alt="Pareja de viajeros con el celular conectado en el aeropuerto"
                 fill
                 className="object-cover"
                 sizes="50vw"
@@ -362,7 +363,7 @@ export default function SobreRuta34() {
             className="space-y-12"
           >
             <motion.div variants={fadeInUp} className="space-y-4">
-              <h2 className="font-serif text-4xl lg:text-5xl text-[var(--color-navy)]">
+              <h2 className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)]">
                 Si tu viaje dura más, podés seguir conectado.
               </h2>
 
@@ -379,18 +380,18 @@ export default function SobreRuta34() {
 
             {/* Grid: Card + Imagen */}
             <motion.div variants={fadeInUp} className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-              <div className="p-8 lg:p-10 rounded-xl bg-[var(--color-warm-white)] border border-[var(--color-gold)]/30 space-y-6">
+              <div className="p-8 lg:p-10 rounded-xl bg-[var(--color-cream)] border border-[var(--color-coral)]/30 space-y-6">
                 <div className="space-y-1">
                   <h4 className="font-sans font-semibold text-lg text-[var(--color-navy)]">28 días + Recarga</h4>
                   <p className="text-[var(--color-ink-2)]">Continúa tu plan cuando lo necesites</p>
                 </div>
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2 text-[var(--color-ink)]">
-                    <span className="text-[var(--color-gold)] font-bold">+</span>
+                    <span className="text-[var(--color-coral)] font-bold">+</span>
                     <span>Recarga saldo en cualquier momento</span>
                   </li>
                   <li className="flex items-start gap-2 text-[var(--color-ink)]">
-                    <span className="text-[var(--color-gold)] font-bold">+</span>
+                    <span className="text-[var(--color-coral)] font-bold">+</span>
                     <span>Extiende tu viaje sin límites</span>
                   </li>
                 </ul>
@@ -398,8 +399,8 @@ export default function SobreRuta34() {
 
               <div className="relative h-[300px] lg:h-[400px] rounded-xl overflow-hidden">
                 <Image
-                  src="/images/imagen5.png"
-                  alt="Pareja viajando en Europa"
+                  src="/images/v2/estacion-senior.jpg"
+                  alt="Viajera con su celular en una estación de tren europea"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -420,7 +421,7 @@ export default function SobreRuta34() {
             variants={staggerContainer}
             className="space-y-8 max-w-3xl"
           >
-            <motion.h2 variants={fadeInUp} className="font-serif text-4xl lg:text-5xl text-white">
+            <motion.h2 variants={fadeInUp} className="font-extrabold tracking-tight text-4xl lg:text-5xl text-white">
               Conectividad pensada para usar en España y Europa.
             </motion.h2>
 
@@ -447,7 +448,7 @@ export default function SobreRuta34() {
             variants={staggerContainer}
             className="space-y-16"
           >
-            <motion.h2 variants={fadeInUp} className="font-serif text-4xl lg:text-5xl text-[var(--color-navy)]">
+            <motion.h2 variants={fadeInUp} className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)]">
               Una cosa menos de la que ocuparte.
             </motion.h2>
 
@@ -457,9 +458,9 @@ export default function SobreRuta34() {
                 <motion.div
                   key={idx}
                   variants={fadeInUp}
-                  className="p-6 rounded-lg bg-[var(--color-warm-white)] border border-[var(--color-gold)]/20 hover:border-[var(--color-gold)]/50 hover:shadow-md transition-all duration-300 space-y-3"
+                  className="p-6 rounded-lg bg-[var(--color-cream)] border border-[var(--color-coral)]/20 hover:border-[var(--color-coral)]/50 transition-all duration-300 space-y-3"
                 >
-                  <div className="text-3xl">{item.icon}</div>
+                  <div className="text-[var(--color-coral)]"><Glyph e={item.icon} size={30} /></div>
                   <div>
                     <h4 className="font-sans font-semibold text-[var(--color-navy)] text-sm">{item.title}</h4>
                     <p className="text-xs text-[var(--color-ink-2)] mt-1">{item.desc}</p>
@@ -482,7 +483,7 @@ export default function SobreRuta34() {
             className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
           >
             <motion.div variants={fadeInUp} className="space-y-8">
-              <h2 className="font-serif text-5xl lg:text-6xl text-white leading-tight">
+              <h2 className="font-extrabold tracking-tight text-5xl lg:text-6xl text-white leading-tight">
                 Tu viaje empieza antes del aeropuerto.
               </h2>
 
@@ -499,14 +500,14 @@ export default function SobreRuta34() {
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row gap-4 pt-6">
                 <Link
-                  href="/#planes"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-gold)] text-[var(--color-navy)] font-semibold rounded-lg hover:bg-[var(--color-gold-light)] transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg"
+                  href={`/${locale}#planes`}
+                  className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-coral)] text-[var(--color-ink)] font-semibold rounded-lg hover:bg-[var(--color-coral-hover)] transition-all duration-300 transform hover:-translate-y-1"
                 >
                   Ver planes
                 </Link>
                 <Link
-                  href="/es/help/faq"
-                  className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-all duration-300"
+                  href={`/${locale}/help/faq`}
+                  className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:border-[var(--color-coral)] hover:text-[var(--color-coral)] transition-all duration-300"
                 >
                   Leer preguntas frecuentes
                 </Link>
@@ -516,8 +517,8 @@ export default function SobreRuta34() {
             {/* Imagen lado derecho (solo en desktop) */}
             <motion.div variants={fadeInUp} className="relative h-[300px] lg:h-[500px] hidden lg:block rounded-2xl overflow-hidden">
               <Image
-                src="/images/imagen4.png"
-                alt="Viajero en París conectado con RUTA34"
+                src="/images/v2/pareja-aeropuerto.jpg"
+                alt="Pareja conectada al salir del aeropuerto"
                 fill
                 className="object-cover"
                 sizes="50vw"

@@ -15,8 +15,8 @@ export function TipCard({
 }: TipCardProps) {
   const variants = {
     tip: {
-      bg: "bg-[var(--color-gold)]/5",
-      border: "border-l-4 border-[var(--color-gold)]",
+      bg: "bg-[var(--color-coral)]/5",
+      border: "border-l-4 border-[var(--color-coral)]",
       label: "Consejo",
     },
     warning: {

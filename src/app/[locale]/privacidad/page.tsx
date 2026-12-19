@@ -70,8 +70,8 @@ function PrivacidadES() {
     <LegalLayout title="Política de privacidad" lastUpdated="24 de mayo de 2026">
       <Section title="1. Responsable del tratamiento">
         <p>
-          El responsable del tratamiento de los datos personales es RUTA34 Telecom, con domicilio
-          a efectos de contacto en contacto@esimruta34.com.
+          El responsable del tratamiento de los datos personales es RUTA34 TELECOM, S.L. (CIF B32582454), con domicilio
+          en Calle Río Miño 28, bajo, 28804 Alcalá de Henares (España). Contacto: contacto@esimruta34.com.
         </p>
       </Section>
 
@@ -85,9 +85,19 @@ function PrivacidadES() {
             <strong>Contacto:</strong> dirección de correo electrónico.
           </li>
           <li>
+            <strong>Documentación del titular:</strong> número de pasaporte, que se solicita para
+            registrar la línea española, y fecha de nacimiento, que se utiliza para comprobar que
+            el titular es mayor de 18 años.
+          </li>
+          <li>
             <strong>Transaccionales:</strong> referencia del pedido, plan adquirido, fecha de
             activación solicitada y método de pago (sin datos de tarjeta, que gestiona el proveedor
             de pago).
+          </li>
+          <li>
+            <strong>De navegación (solo con tu consentimiento):</strong> identificadores de
+            cookies, dirección IP, navegador y eventos de uso del sitio y de compra, que se
+            utilizan para analítica y medición publicitaria.
           </li>
         </ul>
         <p>
@@ -122,6 +132,14 @@ function PrivacidadES() {
               <td>Ejecución del contrato</td>
             </tr>
             <tr>
+              <td>Registro de la línea y comprobación de mayoría de edad (pasaporte y fecha de nacimiento)</td>
+              <td>Ejecución del contrato y obligación legal</td>
+            </tr>
+            <tr>
+              <td>Analítica y medición publicitaria (Google Analytics, Meta)</td>
+              <td>Consentimiento</td>
+            </tr>
+            <tr>
               <td>Comunicaciones comerciales (solo con consentimiento)</td>
               <td>Consentimiento</td>
             </tr>
@@ -149,6 +167,12 @@ function PrivacidadES() {
           </li>
           <li>
             <strong>Resend Inc.</strong> (envío de correos transaccionales).
+          </li>
+          <li>
+            <strong>Google</strong> (Google Analytics) y <strong>Meta Platforms</strong> (Meta
+            Pixel y API de Conversiones) — solo si aceptás las cookies opcionales. Meta recibe
+            eventos de uso y de compra, identificadores de cookies, dirección IP y navegador. Estos
+            proveedores pueden transferir datos a servidores fuera de la UE.
           </li>
         </ul>
         <p>No vendemos ni cedemos datos personales a terceros con fines comerciales.</p>
@@ -187,7 +211,7 @@ function PrivacidadES() {
 
       <Section title="7. Cookies">
         <p>
-          Utilizamos cookies técnicas y analíticas. Podés consultar nuestra{" "}
+          Utilizamos cookies técnicas, analíticas y de medición publicitaria. Podés consultar nuestra{" "}
           <a href="../cookies">Política de cookies</a> para más información y para gestionar tus
           preferencias.
         </p>
@@ -219,8 +243,8 @@ function PrivacidadPT() {
     <LegalLayout title="Política de privacidade" lastUpdated="24 de maio de 2026">
       <Section title="1. Responsável pelo tratamento">
         <p>
-          O responsável pelo tratamento dos dados pessoais é a RUTA34 Telecom, com endereço de
-          contato em contacto@esimruta34.com.
+          O responsável pelo tratamento dos dados pessoais é a RUTA34 TELECOM, S.L. (CIF B32582454), com sede
+          na Calle Río Miño 28, bajo, 28804 Alcalá de Henares (Espanha). Contato: contacto@esimruta34.com.
         </p>
       </Section>
 
@@ -234,9 +258,19 @@ function PrivacidadPT() {
             <strong>Contato:</strong> endereço de e-mail.
           </li>
           <li>
+            <strong>Documentação do titular:</strong> número do passaporte, solicitado para
+            registrar a linha espanhola, e data de nascimento, usada para verificar que o titular
+            tem mais de 18 anos.
+          </li>
+          <li>
             <strong>Transacionais:</strong> referência do pedido, plano adquirido, data de
             ativação solicitada e método de pagamento (sem dados do cartão, gerenciados pelo
             provedor de pagamento).
+          </li>
+          <li>
+            <strong>De navegação (somente com seu consentimento):</strong> identificadores de
+            cookies, endereço IP, navegador e eventos de uso do site e de compra, usados para
+            análise e mensuração publicitária.
           </li>
         </ul>
         <p>
@@ -271,6 +305,14 @@ function PrivacidadPT() {
               <td>Execução do contrato</td>
             </tr>
             <tr>
+              <td>Registro da linha e verificação de maioridade (passaporte e data de nascimento)</td>
+              <td>Execução do contrato e obrigação legal</td>
+            </tr>
+            <tr>
+              <td>Análise e mensuração publicitária (Google Analytics, Meta)</td>
+              <td>Consentimento</td>
+            </tr>
+            <tr>
               <td>Comunicações comerciais (somente com consentimento)</td>
               <td>Consentimento</td>
             </tr>
@@ -298,6 +340,12 @@ function PrivacidadPT() {
           </li>
           <li>
             <strong>Resend Inc.</strong> (envio de e-mails transacionais).
+          </li>
+          <li>
+            <strong>Google</strong> (Google Analytics) e <strong>Meta Platforms</strong> (Meta
+            Pixel e API de Conversões) — somente se você aceitar os cookies opcionais. A Meta
+            recebe eventos de uso e de compra, identificadores de cookies, endereço IP e navegador.
+            Esses provedores podem transferir dados para servidores fora da UE.
           </li>
         </ul>
         <p>Não vendemos nem cedemos dados pessoais a terceiros para fins comerciais.</p>
@@ -340,7 +388,7 @@ function PrivacidadPT() {
 
       <Section title="7. Cookies">
         <p>
-          Utilizamos cookies técnicos e analíticos. Você pode consultar nossa{" "}
+          Utilizamos cookies técnicos, analíticos e de mensuração publicitária. Você pode consultar nossa{" "}
           <a href="../cookies">Política de cookies</a> para mais informações e para gerenciar suas
           preferências.
         </p>
@@ -371,12 +419,12 @@ function Section({ title, children }: { title: string; children: React.ReactNode
     <section className="mb-8">
       <h2 className="text-lg font-bold text-[#1B2F4E] mb-3 tracking-tight">{title}</h2>
       <div
-        className="space-y-3 text-[#444] leading-relaxed text-[15px]
+        className="space-y-3 text-[var(--color-ink-2)] leading-relaxed text-[15px]
         [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5
         [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm
-        [&_th]:text-left [&_th]:font-semibold [&_th]:text-[#1B2F4E] [&_th]:py-2 [&_th]:px-3 [&_th]:bg-[#F8F8F8] [&_th]:border [&_th]:border-black/8
+        [&_th]:text-left [&_th]:font-semibold [&_th]:text-[#1B2F4E] [&_th]:py-2 [&_th]:px-3 [&_th]:bg-[#F0ECE5] [&_th]:border [&_th]:border-black/8
         [&_td]:py-2 [&_td]:px-3 [&_td]:border [&_td]:border-black/8
-        [&_a]:text-[#C9973A] [&_a]:underline [&_a]:hover:no-underline"
+        [&_a]:text-[var(--color-navy)] [&_a]:underline [&_a]:hover:no-underline"
       >
         {children}
       </div>

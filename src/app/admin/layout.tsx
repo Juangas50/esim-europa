@@ -25,7 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     /* overflow-x:hidden elimina scroll horizontal global en mobile */
     <div
       className="min-h-[100dvh] overflow-x-hidden md:ml-[210px]"
-      style={{ background: '#FAF7F2', fontFamily: "'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif", color: '#1E293B' }}
+      style={{ background: '#FAF7F2', fontFamily: "var(--font-sans)", color: '#17202A' }}
     >
       {/* Sidebar — visible solo en desktop */}
       <div className="hidden md:block">
@@ -36,7 +36,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="flex flex-col min-w-0" style={{ minHeight: '100dvh' }}>
         <TopBar />
         {/* pb-20 en mobile para que la bottom nav no tape el contenido */}
-        <div className="flex-1 p-4 md:p-6 pb-24 md:pb-6" style={{ color: '#1E293B' }}>
+        <div className="flex-1 p-4 md:p-6 pb-24 md:pb-6" style={{ color: '#17202A' }}>
           {children}
         </div>
       </div>

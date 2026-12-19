@@ -30,7 +30,7 @@ export default function CountriesModal({ isOpen, onClose }: CountriesModalProps)
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
+            className="fixed inset-0 bg-black/40 z-40"
           />
 
           {/* Modal */}
@@ -43,15 +43,15 @@ export default function CountriesModal({ isOpen, onClose }: CountriesModalProps)
           >
             {/* Header */}
             <div className="sticky top-0 bg-white border-b border-black/[0.06] px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between">
-              <h2 className="text-2xl font-black text-[#1B2F4E]">
+              <h2 className="text-2xl font-extrabold text-[#1B2F4E]">
                 Cobertura en {COUNTRIES_LIST.length}+ países
               </h2>
               <button
                 onClick={onClose}
-                className="p-2 hover:bg-[#F5F5F5] rounded-lg transition-colors"
+                className="p-2 hover:bg-[#F0ECE5] rounded-lg transition-colors"
                 aria-label="Cerrar"
               >
-                <X size={20} weight="bold" className="text-[#555]" />
+                <X size={20} weight="bold" className="text-[var(--color-ink-2)]" />
               </button>
             </div>
 
@@ -61,7 +61,7 @@ export default function CountriesModal({ isOpen, onClose }: CountriesModalProps)
                 {COUNTRIES_LIST.map((country) => (
                   <div
                     key={country}
-                    className="px-4 py-3 bg-[#F5F5F5] rounded-lg border border-black/[0.06] text-sm font-medium text-[#1B2F4E] text-center hover:bg-[#C9973A]/5 hover:border-[#C9973A]/20 transition-colors"
+                    className="px-4 py-3 bg-[#F0ECE5] rounded-lg border border-black/[0.06] text-sm font-medium text-[#1B2F4E] text-center hover:bg-[var(--color-coral)]/5 hover:border-[var(--color-coral)]/20 transition-colors"
                   >
                     {country}
                   </div>
@@ -70,7 +70,7 @@ export default function CountriesModal({ isOpen, onClose }: CountriesModalProps)
 
               {/* Footer info */}
               <div className="mt-8 pt-6 border-t border-black/[0.06]">
-                <p className="text-sm text-[#555] text-center">
+                <p className="text-sm text-[var(--color-ink-2)] text-center">
                   Si tu país no está en la lista, selecciona &quot;Otro&quot; en el formulario de compra.
                 </p>
               </div>

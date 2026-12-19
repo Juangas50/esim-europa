@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Star, ArrowRight } from "@phosphor-icons/react";
+import { Check, ArrowRight } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { Plan } from "@/types";
 import { formatUSD } from "@/lib/utils";
@@ -91,20 +91,20 @@ export default function StepPlan({ plans, initialPlanId, onNext }: StepPlanProps
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: EASE_OUT }}
-            className="inline-flex rounded-2xl bg-[var(--color-warm-white)] p-2 gap-1 border border-[var(--color-border)]"
+            className="inline-flex rounded-md bg-white p-1 gap-1 border border-[var(--color-border)]"
           >
             {(["local", "dataonly"] as ActiveTab[]).map((tab) => (
               <button
                 key={tab}
                 onClick={() => handleTabChange(tab)}
-                className={`relative px-4 py-2 rounded-xl text-sm font-bold transition-colors duration-200 ${
-                  activeTab === tab ? "text-[var(--color-navy)]" : "text-[var(--color-ink-2)] hover:text-[var(--color-navy)]"
+                className={`relative px-4 py-2 rounded-md text-sm font-bold transition-colors duration-200 ${
+                  activeTab === tab ? "text-white" : "text-[var(--color-ink-2)] hover:text-[var(--color-navy)]"
                 }`}
               >
                 {activeTab === tab && (
                   <motion.div
                     layoutId="checkout-tab-bg"
-                    className="absolute inset-0 rounded-xl bg-white border border-[var(--color-border)] shadow-sm"
+                    className="absolute inset-0 rounded-md bg-[var(--color-navy)]"
                     transition={{ duration: 0.2, ease: EASE_OUT }}
                   />
                 )}
@@ -132,28 +132,27 @@ export default function StepPlan({ plans, initialPlanId, onNext }: StepPlanProps
                 <motion.button
                   key={plan.id}
                   onClick={() => setSelected(plan.id)}
-                  whileHover={{ y: -2 }}
+                 
                   whileTap={{ scale: 0.99 }}
                   transition={{ duration: 0.2, ease: EASE_OUT }}
-                  className={`w-full text-left rounded-2xl border-2 p-6 transition-all duration-200 ${
+                  className={`w-full text-left rounded-lg border p-6 transition-colors duration-200 ${
                     isSelected
-                      ? "border-[var(--color-gold)] bg-white shadow-md"
-                      : "border-[var(--color-border)] bg-white hover:shadow-sm hover:border-[var(--color-gold)]/50"
+                      ? "border-[var(--color-coral)] border-2 bg-white"
+                      : "border-[var(--color-border)] bg-white hover:border-[var(--color-navy)]"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-3 flex-wrap">
-                        <span className="font-black text-lg text-[var(--color-navy)]">{plan.name}</span>
+                        <span className="font-extrabold text-xl text-[var(--color-navy)]">{plan.name}</span>
                         {plan.is_popular && (
                           <Badge variant="red">
-                            <Star size={10} weight="fill" />
                             {t("popular")}
                           </Badge>
                         )}
                       </div>
                       <div className="flex items-center gap-2 text-sm flex-wrap">
-                        <span className="font-bold text-[var(--color-navy)]">{plan.data_gb} GB</span>
+                        <span className="font-extrabold text-[var(--color-navy)]">{plan.data_gb} GB</span>
                         <span className="text-[var(--color-ink-2)]">·</span>
                         <span className="text-[var(--color-ink-2)]">{plan.duration_days} días</span>
                         {plan.type === "dataonly" && (
@@ -171,7 +170,7 @@ export default function StepPlan({ plans, initialPlanId, onNext }: StepPlanProps
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="text-3xl font-black text-[var(--color-navy)]">{formatUSD(plan.price_usd)}</p>
+                      <p className="display-number text-3xl">{formatUSD(plan.price_usd)}</p>
                       <p className="text-xs text-[var(--color-ink-2)] mt-1">{t("perMonth")}</p>
                     </div>
                   </div>
@@ -179,10 +178,10 @@ export default function StepPlan({ plans, initialPlanId, onNext }: StepPlanProps
                   {/* Radio indicator */}
                   <div
                     className={`mt-4 w-5 h-5 rounded-full border-2 flex items-center justify-center ml-auto transition-colors duration-200 ${
-                      isSelected ? "border-[var(--color-gold)] bg-[var(--color-gold)]" : "border-[var(--color-border)]"
+                      isSelected ? "border-[var(--color-coral)] bg-[var(--color-coral)]" : "border-[var(--color-border)]"
                     }`}
                   >
-                    {isSelected && <Check size={12} weight="bold" className="text-white" />}
+                    {isSelected && <Check size={12} weight="bold" className="text-[var(--color-navy)]" />}
                   </div>
                 </motion.button>
               );
@@ -195,7 +194,7 @@ export default function StepPlan({ plans, initialPlanId, onNext }: StepPlanProps
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.1, ease: EASE_OUT }}
-          className="bg-white rounded-2xl border border-[var(--color-border)] p-6"
+          className="bg-white rounded-lg border border-[var(--color-border)] p-6"
         >
           <p className="font-bold text-sm text-[var(--color-navy)] mb-4">¿Cuántas eSIM necesitás?</p>
           <div className="flex gap-2 flex-wrap">
@@ -203,12 +202,12 @@ export default function StepPlan({ plans, initialPlanId, onNext }: StepPlanProps
               <motion.button
                 key={n}
                 onClick={() => setQuantity(n)}
-                whileHover={{ scale: 1.05 }}
+               
                 whileTap={{ scale: 0.95 }}
-                className={`w-11 h-11 rounded-lg font-black text-sm transition-all duration-150 ${
+                className={`w-11 h-11 rounded-md font-extrabold text-sm transition-colors duration-150 ${
                   quantity === n
-                    ? "bg-[var(--color-gold)] text-white shadow-md"
-                    : "bg-[var(--color-warm-white)] text-[var(--color-navy)] hover:bg-[var(--color-gold)]/10 hover:text-[var(--color-gold)]"
+                    ? "bg-[var(--color-coral)] text-[var(--color-ink)]"
+                    : "bg-white border border-[var(--color-border)] text-[var(--color-ink)] hover:border-[var(--color-navy)]"
                 }`}
               >
                 {n}
@@ -229,21 +228,21 @@ export default function StepPlan({ plans, initialPlanId, onNext }: StepPlanProps
           initial={{ opacity: 0, x: 16 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4, ease: EASE_OUT }}
-          className="sticky top-6 rounded-2xl bg-white border border-[var(--color-border)] p-6 shadow-sm"
+          className="sticky top-6 rounded-lg bg-white border border-[var(--color-border)] p-6"
         >
-          <h3 className="font-bold text-xs text-[var(--color-ink-2)] uppercase tracking-widest mb-6">
+          <h3 className="eyebrow !text-[var(--color-ink-2)] mb-6">
             {t("summary")}
           </h3>
 
           <div className="border-b border-[var(--color-border)] pb-6 mb-6">
-            <p className="font-black text-xl text-[var(--color-navy)] mb-1">{selectedPlan?.name}</p>
+            <p className="font-extrabold text-xl text-[var(--color-navy)] mb-1">{selectedPlan?.name}</p>
             <p className="text-sm text-[var(--color-ink-2)]">{selectedPlan ? t(`${selectedPlan.type}.badge`) : ""}</p>
           </div>
 
           <div className="space-y-2 mb-6">
             {selectedPlan?.features.slice(0, 4).map((f, i) => (
               <div key={i} className="flex items-center gap-2 text-sm text-[var(--color-ink)]">
-                <Check size={14} weight="bold" className="text-[var(--color-gold)] shrink-0" />
+                <Check size={14} weight="bold" className="text-[var(--color-success)] shrink-0" />
                 {f}
               </div>
             ))}
@@ -257,7 +256,7 @@ export default function StepPlan({ plans, initialPlanId, onNext }: StepPlanProps
             )}
             <div className="flex justify-between items-baseline mb-1">
               <span className="font-semibold text-[var(--color-ink)]">Total</span>
-              <span className="text-4xl font-black text-[var(--color-navy)]">
+              <span className="display-number text-4xl">
                 {selectedPlan ? formatUSD(selectedPlan.price_usd * quantity) : "—"}
               </span>
             </div>

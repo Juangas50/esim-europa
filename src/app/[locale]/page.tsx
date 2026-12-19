@@ -4,7 +4,6 @@ import Navbar from "@/components/landing/Navbar";
 import Hero from "@/components/landing/Hero";
 import Definition from "@/components/landing/Definition";
 import Plans from "@/components/landing/Plans";
-import Testimonials from "@/components/landing/Testimonials";
 import Benefits from "@/components/landing/Benefits";
 import HowItWorks from "@/components/landing/HowItWorks";
 import Compatibility from "@/components/landing/Compatibility";
@@ -112,7 +111,7 @@ export default async function HomePage({
         <HowItWorks />
         <Definition />
         <Benefits plans={plans} />
-        <Testimonials plans={plans} />
+        {/* Testimonios ocultos hasta contar con reseñas reales y verificables (ver PR #36). */}
         <Compatibility />
         <FAQ />
         <PaymentMethods />

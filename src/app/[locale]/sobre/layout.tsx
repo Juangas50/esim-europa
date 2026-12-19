@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
+import PageShell from "@/components/landing/PageShell";
 
 const base = SITE_URL;
 
@@ -47,5 +48,5 @@ export default function SobreLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <PageShell>{children}</PageShell>;
 }

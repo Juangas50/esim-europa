@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Glyph from "@/components/ui/Glyph"
 import { createAdminUser } from './actions'
 
 export default function UsuariosClient() {
@@ -29,10 +30,10 @@ export default function UsuariosClient() {
   return (
     <div>
       <div style={{ marginBottom: 24 }}>
-        <h1 style={{ fontSize: 28, fontWeight: 900, color: '#1B2F4E', margin: '0 0 8px' }}>
-          👥 Administradores
+        <h1 style={{ fontSize: 28, fontWeight: 800, color: '#1B2F4E', margin: '0 0 8px' }}>
+          Administradores
         </h1>
-        <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>
+        <p style={{ fontSize: 14, color: '#59677C', margin: 0 }}>
           Crear nuevos usuarios administrador
         </p>
       </div>
@@ -40,14 +41,14 @@ export default function UsuariosClient() {
       <div
         style={{
           maxWidth: 560,
-          background: '#F8FAFC',
-          border: '1px solid #E2E8F0',
+          background: '#FAF7F2',
+          border: '1px solid #D8D2C7',
           borderRadius: 14,
           padding: 28,
         }}
       >
         <h2 style={{ fontSize: 18, fontWeight: 700, color: '#1B2F4E', margin: '0 0 20px' }}>
-          ➕ Crear nuevo administrador
+          Crear nuevo administrador
         </h2>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -70,10 +71,10 @@ export default function UsuariosClient() {
                 width: '100%',
                 padding: '10px 14px',
                 fontSize: 14,
-                border: '1px solid #E2E8F0',
+                border: '1px solid #D8D2C7',
                 borderRadius: 8,
                 background: '#fff',
-                color: '#1E293B',
+                color: '#17202A',
                 boxSizing: 'border-box',
               }}
             />
@@ -98,10 +99,10 @@ export default function UsuariosClient() {
                 width: '100%',
                 padding: '10px 14px',
                 fontSize: 14,
-                border: '1px solid #E2E8F0',
+                border: '1px solid #D8D2C7',
                 borderRadius: 8,
                 background: '#fff',
-                color: '#1E293B',
+                color: '#17202A',
                 boxSizing: 'border-box',
               }}
             />
@@ -110,8 +111,8 @@ export default function UsuariosClient() {
           {/* Aviso */}
           <div
             style={{
-              background: 'rgba(201,151,58,0.08)',
-              border: '1px solid rgba(201,151,58,0.25)',
+              background: 'rgba(242,107,74,0.08)',
+              border: '1px solid rgba(242,107,74,0.25)',
               borderRadius: 8,
               padding: '12px 14px',
               fontSize: 12,
@@ -119,7 +120,7 @@ export default function UsuariosClient() {
               lineHeight: 1.6,
             }}
           >
-            <strong style={{ color: '#C9973A' }}>ℹ️ Cómo funciona:</strong>
+            <strong style={{ color: '#F26B4A' }}>ℹ️ Cómo funciona:</strong>
             <br />
             Se generará una contraseña temporal y se enviará por email. El usuario debe acceder con
             esta contraseña y luego cambiarla por una nueva contraseña personal.
@@ -129,15 +130,15 @@ export default function UsuariosClient() {
           {message && (
             <div
               style={{
-                background: message.type === 'success' ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
-                border: `1px solid ${message.type === 'success' ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.25)'}`,
+                background: message.type === 'success' ? 'rgba(31,138,76,0.1)' : 'rgba(198,40,40,0.1)',
+                border: `1px solid ${message.type === 'success' ? 'rgba(31,138,76,0.25)' : 'rgba(198,40,40,0.25)'}`,
                 borderRadius: 8,
                 padding: '12px 14px',
                 fontSize: 13,
-                color: message.type === 'success' ? '#22C55E' : '#EF4444',
+                color: message.type === 'success' ? '#187A42' : '#C62828',
               }}
             >
-              {message.type === 'success' ? '✅ ' : '⚠️ '}
+              <Glyph e={message.type === "success" ? "✅" : "⚠️"} size={15} />{" "}
               {message.text}
             </div>
           )}
@@ -147,7 +148,7 @@ export default function UsuariosClient() {
             type="submit"
             disabled={loading || !email || !fullName}
             style={{
-              background: '#C9973A',
+              background: '#F26B4A',
               color: '#fff',
               border: 'none',
               borderRadius: 8,
@@ -160,14 +161,14 @@ export default function UsuariosClient() {
             }}
             onMouseEnter={(e) => {
               if (!loading && email && fullName) {
-                e.currentTarget.style.background = '#B8882F'
+                e.currentTarget.style.background = '#D8644A'
               }
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#C9973A'
+              e.currentTarget.style.background = '#F26B4A'
             }}
           >
-            {loading ? '⏳ Creando...' : '✓ Crear administrador'}
+            {loading ? '⏳ Creando...' : 'Crear administrador'}
           </button>
         </form>
       </div>

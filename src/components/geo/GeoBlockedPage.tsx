@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import Glyph from "@/components/ui/Glyph";
 
 interface GeoCheckResult {
   country: string;
@@ -32,9 +33,9 @@ export default function GeoBlockedPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--color-warm-white)]">
+      <div className="min-h-screen flex items-center justify-center bg-[var(--color-cream)]">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[var(--color-gold)]/20 border-t-[var(--color-gold)] rounded-full animate-spin mx-auto mb-4" />
+          <div className="w-12 h-12 border-4 border-[var(--color-coral)]/20 border-t-[var(--color-coral)] rounded-full animate-spin mx-auto mb-4" />
           <p className="text-[var(--color-ink-2)]">Verificando ubicación...</p>
         </div>
       </div>
@@ -49,7 +50,7 @@ export default function GeoBlockedPage() {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="min-h-screen flex items-center justify-center bg-[var(--color-warm-white)] px-4"
+      className="min-h-screen flex items-center justify-center bg-[var(--color-cream)] px-4"
     >
       <div className="max-w-md text-center">
         <motion.div
@@ -58,15 +59,15 @@ export default function GeoBlockedPage() {
           transition={{ delay: 0.2 }}
           className="mb-6"
         >
-          <div className="text-6xl mb-4">🌍</div>
-          <h1 className="text-3xl font-black text-[var(--color-navy)] mb-3">
+          <div className="text-6xl mb-4"><Glyph e="🌍" size={20} /></div>
+          <h1 className="text-3xl font-extrabold text-[var(--color-navy)] mb-3">
             Servicio no disponible
           </h1>
           <p className="text-[var(--color-ink-2)] mb-6">
             Lo sentimos, no podemos procesar compras desde tu ubicación ({geoData.country}) en este momento.
           </p>
 
-          <div className="bg-[var(--color-gold)]/10 border border-[var(--color-gold)]/30 rounded-xl p-4 mb-8">
+          <div className="bg-[var(--color-coral)]/10 border border-[var(--color-coral)]/30 rounded-xl p-4 mb-8">
             <p className="text-sm text-[var(--color-ink)]">
               Si crees que esto es un error o necesitas ayuda, contacta con nuestro equipo de soporte.
             </p>
@@ -82,7 +83,7 @@ export default function GeoBlockedPage() {
           <div className="mt-8 pt-6 border-t border-[var(--color-border)]">
             <a
               href="/"
-              className="text-sm text-[var(--color-gold)] hover:text-[var(--color-navy)] transition-colors"
+              className="text-sm text-[var(--color-coral)] hover:text-[var(--color-navy)] transition-colors"
             >
               ← Volver al inicio
             </a>

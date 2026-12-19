@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
+import Glyph from "@/components/ui/Glyph"
 import { createClient } from '@/lib/supabase/client'
 
 const NAV = [
@@ -30,7 +31,7 @@ export default function MobileBottomNav() {
         right: 0,
         zIndex: 100,
         background: '#1B2F4E',
-        borderTop: '1px solid #2D4A72',
+        borderTop: '1px solid #364863',
         display: 'flex',
         alignItems: 'stretch',
         paddingBottom: 'env(safe-area-inset-bottom)',
@@ -41,8 +42,11 @@ export default function MobileBottomNav() {
         return (
           <button
             key={href}
+            type="button"
+            aria-current={active ? 'page' : undefined}
             onClick={() => router.push(href)}
             style={{
+              position: 'relative',
               flex: 1,
               display: 'flex',
               flexDirection: 'column',
@@ -54,11 +58,11 @@ export default function MobileBottomNav() {
               border: 'none',
               cursor: 'pointer',
               fontFamily: 'inherit',
-              color: active ? '#C9973A' : '#555',
+              color: active ? '#FAF7F2' : 'rgba(250,247,242,0.72)',
               transition: 'color 150ms ease',
             }}
           >
-            <span style={{ fontSize: 20, lineHeight: 1 }}>{icon}</span>
+            <Glyph e={icon} size={22} />
             <span style={{ fontSize: 10, fontWeight: active ? 700 : 500, letterSpacing: 0.3 }}>{label}</span>
             {active && (
               <span style={{
@@ -66,7 +70,7 @@ export default function MobileBottomNav() {
                 top: 0,
                 width: 28,
                 height: 2,
-                background: '#C9973A',
+                background: '#F26B4A',
                 borderRadius: '0 0 2px 2px',
               }} />
             )}
