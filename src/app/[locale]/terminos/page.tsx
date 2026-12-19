@@ -71,7 +71,7 @@ function TerminosES() {
       <Section title="Identificación del prestador">
         <p>
           El presente servicio es prestado por RUTA34 TELECOM, S.L. (CIF B32582454), sociedad con domicilio en
-          España, en adelante &quot;RUTA34 Telecom&quot; o &quot;la empresa&quot;. Para cualquier
+          Calle Rio Miño 28, bajo, Alcalá de Henares (España), en adelante &quot;RUTA34 Telecom&quot; o &quot;la empresa&quot;. Para cualquier
           consulta relacionada con la identificación legal del prestador, podés escribir a
           contacto@esimruta34.com.
         </p>
@@ -300,7 +300,7 @@ function TerminosPT() {
       <Section title="Identificação do prestador">
         <p>
           O presente serviço é prestado pela RUTA34 TELECOM, S.L. (CIF B32582454), sociedade com domicílio na
-          Espanha, doravante &quot;RUTA34 Telecom&quot; ou &quot;a empresa&quot;. Para qualquer
+          Calle Rio Miño 28, bajo, Alcalá de Henares (Espanha), doravante &quot;RUTA34 Telecom&quot; ou &quot;a empresa&quot;. Para qualquer
           dúvida relacionada à identificação legal do prestador, você pode escrever para
           contacto@esimruta34.com.
         </p>
