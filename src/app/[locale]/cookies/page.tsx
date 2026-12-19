@@ -77,6 +77,28 @@ function CookiesES() {
                 se activan con tu consentimiento.
               </td>
             </tr>
+            <tr>
+              <td>
+                <code>_fbp</code>, <code>_fbc</code>
+              </td>
+              <td>Publicitaria</td>
+              <td>90 días</td>
+              <td>
+                Meta Pixel: medir conversiones y la eficacia de la publicidad. Solo se activan con
+                tu consentimiento.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>ruta34_attribution</code>
+              </td>
+              <td>Atribución</td>
+              <td>90 días</td>
+              <td>
+                Recordar el origen de la visita (por ejemplo, un enlace de colaboración) hasta la
+                compra. No es accesible desde el navegador.
+              </td>
+            </tr>
           </tbody>
         </table>
       </Section>
@@ -98,6 +120,16 @@ function CookiesES() {
         <p>
           Estas cookies solo se instalan si aceptás el uso de cookies analíticas en el banner que
           aparece al visitar el sitio por primera vez.
+        </p>
+      </Section>
+
+      <Section title="Cookies de medición publicitaria (opcionales)">
+        <p>
+          Si aceptás las cookies opcionales, usamos el Meta Pixel y la API de Conversiones de Meta
+          para medir las compras y la eficacia de nuestra publicidad. Meta recibe eventos de uso y
+          de compra, los identificadores <strong>_fbp</strong> y <strong>_fbc</strong>, tu
+          dirección IP y tu navegador. Si rechazás las cookies opcionales, no se carga el Pixel ni
+          se envían estos eventos.
         </p>
       </Section>
 
@@ -133,7 +165,7 @@ function CookiesES() {
 
       <Section title="Transferencias internacionales">
         <p>
-          Google Analytics puede transferir datos a servidores en Estados Unidos. Google Inc. está
+          Meta puede transferir datos a servidores fuera de la UE. Google Analytics puede transferir datos a servidores en Estados Unidos. Google Inc. está
           adherida al marco EU-U.S. Data Privacy Framework, lo que garantiza un nivel adecuado de
           protección conforme al RGPD.
         </p>
@@ -200,6 +232,28 @@ function CookiesPT() {
                 Ativados somente com seu consentimento.
               </td>
             </tr>
+            <tr>
+              <td>
+                <code>_fbp</code>, <code>_fbc</code>
+              </td>
+              <td>Publicitário</td>
+              <td>90 dias</td>
+              <td>
+                Meta Pixel: medir conversões e a eficácia da publicidade. Ativados somente com seu
+                consentimento.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>ruta34_attribution</code>
+              </td>
+              <td>Atribuição</td>
+              <td>90 dias</td>
+              <td>
+                Lembrar a origem da visita (por exemplo, um link de colaboração) até a compra. Não
+                é acessível pelo navegador.
+              </td>
+            </tr>
           </tbody>
         </table>
       </Section>
@@ -221,6 +275,16 @@ function CookiesPT() {
         <p>
           Esses cookies só são instalados se você aceitar o uso de cookies analíticos no banner
           exibido na primeira visita ao site.
+        </p>
+      </Section>
+
+      <Section title="Cookies de mensuração publicitária (opcionais)">
+        <p>
+          Se você aceitar os cookies opcionais, usamos o Meta Pixel e a API de Conversões da Meta
+          para medir as compras e a eficácia da nossa publicidade. A Meta recebe eventos de uso e
+          de compra, os identificadores <strong>_fbp</strong> e <strong>_fbc</strong>, seu endereço
+          IP e seu navegador. Se você recusar os cookies opcionais, o Pixel não é carregado e esses
+          eventos não são enviados.
         </p>
       </Section>
 
@@ -256,7 +320,7 @@ function CookiesPT() {
 
       <Section title="Transferências internacionais">
         <p>
-          O Google Analytics pode transferir dados para servidores nos Estados Unidos. O Google
+          A Meta pode transferir dados para servidores fora da UE. O Google Analytics pode transferir dados para servidores nos Estados Unidos. O Google
           Inc. adere ao marco EU-U.S. Data Privacy Framework, o que garante um nível adequado de
           proteção conforme o RGPD.
         </p>
