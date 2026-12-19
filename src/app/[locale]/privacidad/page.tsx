@@ -70,7 +70,7 @@ function PrivacidadES() {
     <LegalLayout title="Política de privacidad" lastUpdated="24 de mayo de 2026">
       <Section title="1. Responsable del tratamiento">
         <p>
-          El responsable del tratamiento de los datos personales es RUTA34 Telecom, con domicilio
+          El responsable del tratamiento de los datos personales es RUTA34 TELECOM, S.L. (CIF B32582454), con domicilio
           a efectos de contacto en contacto@esimruta34.com.
         </p>
       </Section>
@@ -243,7 +243,7 @@ function PrivacidadPT() {
     <LegalLayout title="Política de privacidade" lastUpdated="24 de maio de 2026">
       <Section title="1. Responsável pelo tratamento">
         <p>
-          O responsável pelo tratamento dos dados pessoais é a RUTA34 Telecom, com endereço de
+          O responsável pelo tratamento dos dados pessoais é a RUTA34 TELECOM, S.L. (CIF B32582454), com endereço de
           contato em contacto@esimruta34.com.
         </p>
       </Section>

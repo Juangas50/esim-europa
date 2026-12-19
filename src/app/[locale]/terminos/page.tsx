@@ -70,7 +70,7 @@ function TerminosES() {
     <LegalLayout title="Términos y condiciones" lastUpdated="2 de junio de 2026">
       <Section title="Identificación del prestador">
         <p>
-          El presente servicio es prestado por RUTA34 TELECOM, S.L., sociedad con domicilio en
+          El presente servicio es prestado por RUTA34 TELECOM, S.L. (CIF B32582454), sociedad con domicilio en
           España, en adelante &quot;RUTA34 Telecom&quot; o &quot;la empresa&quot;. Para cualquier
           consulta relacionada con la identificación legal del prestador, podés escribir a
           contacto@esimruta34.com.
@@ -299,7 +299,7 @@ function TerminosPT() {
     <LegalLayout title="Termos e condições" lastUpdated="2 de junho de 2026">
       <Section title="Identificação do prestador">
         <p>
-          O presente serviço é prestado pela RUTA34 TELECOM, S.L., sociedade com domicílio na
+          O presente serviço é prestado pela RUTA34 TELECOM, S.L. (CIF B32582454), sociedade com domicílio na
           Espanha, doravante &quot;RUTA34 Telecom&quot; ou &quot;a empresa&quot;. Para qualquer
           dúvida relacionada à identificação legal do prestador, você pode escrever para
           contacto@esimruta34.com.
