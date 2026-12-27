@@ -1,319 +1,154 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, DeviceMobile, Lightning, Globe, CheckCircle } from "@phosphor-icons/react";
+import { ArrowRight } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useState } from "react";
-import CountriesModal from "@/components/shared/CountriesModal";
 import { formatUSD } from "@/lib/utils";
 import { analytics } from "@/lib/analytics";
+import { OnlineMarker, RouteLine } from "@/components/ui/Markers";
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 16 },
   show: (delay: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: EASE_OUT, delay },
+    transition: { duration: 0.5, ease: EASE_OUT, delay },
   }),
 };
 
+/**
+ * Hero V2 — promesa + Ruta/Llegada. Tipografía grande, composición abierta,
+ * coral solo en la acción principal. La fotografía es el momento de llegada.
+ */
 export default function Hero({ minPrice }: { minPrice?: number }) {
   const t = useTranslations("hero");
-  const [showCountries, setShowCountries] = useState(false);
 
   return (
-    <section className="relative w-full overflow-hidden">
-      {/* Desktop: Aman Style - Narrative Integrated */}
-      <div className="hidden md:flex relative h-[680px] lg:h-[720px] w-full pt-0">
-        {/* Hero Image Background - Full coverage */}
-        <div className="absolute inset-0 w-full h-full">
-          <Image
-            src="/images/imagen8.png"
-            alt={t("heroAlt")}
-            fill
-            className="object-cover object-center w-full h-full"
-            sizes="100vw"
-            priority
-          />
-
-          {/* Overlay - Almost imperceptible (0.08 opacity) */}
-          <div className="absolute inset-0 bg-black/8" />
-
-          {/* Lateral gradient overlay - Left navy to right transparent (editorial style) */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[rgba(27,47,78,0.6)] via-[rgba(27,47,78,0.3)] to-transparent" />
-        </div>
-
-        {/* BADGE DECORATIVE - Top right */}
-        <motion.div
-          custom={0.15}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="absolute top-[120px] right-[60px] z-20"
-        >
-          <div className="flex items-center gap-2 px-4 py-2 rounded-full border border-[rgba(201,151,58,0.3)] bg-[rgba(201,151,58,0.08)] backdrop-blur-sm shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
-            <div className="w-2 h-2 rounded-full bg-[var(--color-gold)]" />
-            <span className="text-[11px] font-medium text-[rgba(201,151,58,0.8)] tracking-wide">
-              Travel Connected
-            </span>
-          </div>
-        </motion.div>
-
-        {/* HEADLINE - Left aligned, floating */}
-        <motion.h2
-          custom={0.2}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="absolute top-[280px] left-20 lg:left-32 z-20 max-w-[500px] font-display text-5xl lg:text-6xl text-white leading-[1.1] tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
-        >
-          {t("headline")}
-        </motion.h2>
-
-        {/* SUBHEADLINE - Left aligned, integrated */}
-        <motion.p
-          custom={0.35}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="absolute top-[480px] left-20 lg:left-32 z-20 max-w-[450px] text-lg text-white/85 leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
-        >
-          {t("sub")}
-        </motion.p>
-
-        {/* CTA PRIMARY - Left positioned, gold */}
-        <motion.a
-          custom={0.5}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          href="#planes"
-          onClick={() => analytics.viewPlansClicked()}
-          className="absolute top-[580px] left-20 lg:left-32 z-20 inline-flex items-center justify-center gap-2 px-8 py-4 rounded-[14px] bg-[var(--color-gold)] text-[var(--color-navy)] font-bold text-lg hover:bg-[var(--color-gold-light)] active:scale-[0.97] transition-all shadow-[0_4px_16px_rgba(201,151,58,0.3)]"
-        >
-          {t("cta")} <ArrowRight size={20} weight="bold" />
-        </motion.a>
-
-        {/* METRIC SUPERIOR FLOTANTE - Top right, 100K+ */}
-        <motion.div
-          custom={0.65}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="absolute top-[320px] right-[100px] z-20"
-        >
-          <div className="flex flex-col gap-2 px-5 py-4 rounded-[12px] bg-[rgba(201,151,58,0.08)] border border-[rgba(201,151,58,0.2)] backdrop-blur-sm shadow-[0_2px_6px_rgba(0,0,0,0.05)]">
-            <DeviceMobile size={26} weight="bold" className="text-[var(--color-gold)]" />
-            <p className="text-2xl font-black font-mono text-white">100K+</p>
-            <p className="text-xs text-white/75">{t("travelers")}</p>
-          </div>
-        </motion.div>
-
-        {/* METRIC INFERIOR FLOTANTE - Bottom right, 2 min */}
-        <motion.div
-          custom={0.8}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="absolute top-[520px] right-[100px] z-20"
-        >
-          <div className="flex flex-col gap-2 px-5 py-4 rounded-[12px] bg-[rgba(201,151,58,0.08)] border border-[rgba(201,151,58,0.2)] backdrop-blur-sm shadow-[0_2px_6px_rgba(0,0,0,0.05)]">
-            <Lightning size={26} weight="bold" className="text-[var(--color-gold)]" />
-            <p className="text-2xl font-black font-mono text-white">2 min</p>
-            <p className="text-xs text-white/75">{t("activation")}</p>
-          </div>
-        </motion.div>
-
-        {/* FADE BOTTOM - Elegant transition */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-[var(--color-warm-white)] pointer-events-none z-10" />
-      </div>
-
-      {/* Tablet: Same as desktop but compact */}
-      <div className="hidden md:flex lg:hidden relative h-[600px] w-full pt-0">
-        <div className="absolute inset-0 w-full h-full">
-          <Image
-            src="/images/imagen8.png"
-            alt={t("heroAlt")}
-            fill
-            className="object-cover object-center w-full h-full"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/8" />
-
-          {/* Lateral gradient overlay - Left navy to right transparent (editorial style) */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[rgba(27,47,78,0.6)] via-[rgba(27,47,78,0.3)] to-transparent" />
-        </div>
-
-        {/* Badge hidden on tablet to save space */}
-
-        {/* Headline - Adjusted size */}
-        <motion.h2
-          custom={0.2}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="absolute top-[240px] left-10 z-20 max-w-[400px] font-display text-4xl lg:text-5xl text-white leading-[1.1] tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
-        >
-          {t("headline")}
-        </motion.h2>
-
-        {/* Subheadline */}
-        <motion.p
-          custom={0.35}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="absolute top-[420px] left-10 z-20 max-w-[380px] text-base text-white/85 leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
-        >
-          {t("sub")}
-        </motion.p>
-
-        {/* CTA Primary */}
-        <motion.a
-          custom={0.5}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          href="#planes"
-          onClick={() => analytics.viewPlansClicked()}
-          className="absolute top-[510px] left-10 z-20 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[12px] bg-[var(--color-gold)] text-[var(--color-navy)] font-bold text-base hover:bg-[var(--color-gold-light)] active:scale-[0.97] transition-all shadow-[0_4px_16px_rgba(201,151,58,0.3)]"
-        >
-          {t("cta")} <ArrowRight size={18} weight="bold" />
-        </motion.a>
-
-        {/* Metrics - Stacked on right */}
-        <motion.div
-          custom={0.65}
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="absolute top-[280px] right-10 z-20"
-        >
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-2 px-4 py-3 rounded-[12px] bg-[rgba(201,151,58,0.08)] border border-[rgba(201,151,58,0.2)] backdrop-blur-sm shadow-[0_2px_6px_rgba(0,0,0,0.05)]">
-              <DeviceMobile size={22} weight="bold" className="text-[var(--color-gold)]" />
-              <p className="text-xl font-black font-mono text-white">100K+</p>
-              <p className="text-xs text-white/75">{t("travelers")}</p>
-            </div>
-            <div className="flex flex-col gap-2 px-4 py-3 rounded-[12px] bg-[rgba(201,151,58,0.08)] border border-[rgba(201,151,58,0.2)] backdrop-blur-sm shadow-[0_2px_6px_rgba(0,0,0,0.05)]">
-              <Lightning size={22} weight="bold" className="text-[var(--color-gold)]" />
-              <p className="text-xl font-black font-mono text-white">2 min</p>
-              <p className="text-xs text-white/75">{t("activation")}</p>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Fade bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-[var(--color-warm-white)] pointer-events-none z-10" />
-      </div>
-
-      {/* Mobile: Image dominant, content below */}
-      <div className="sm:hidden relative w-full">
-        {/* Hero Image - Prominent */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="relative w-full h-[480px] overflow-hidden"
-        >
-          <Image
-            src="/images/imagen8.png"
-            alt={t("heroAlt")}
-            fill
-            className="object-cover object-center"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(27,47,78,0.25)] via-[rgba(27,47,78,0.35)] to-[rgba(27,47,78,0.5)]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[rgba(255,252,247,0.3)]" />
-        </motion.div>
-
-        {/* Content below - Mobile optimized */}
-        <motion.div
-          initial="hidden"
-          animate="show"
-          variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } } }}
-          className="relative z-10 px-4 pt-8 pb-12 bg-[var(--color-warm-white)]"
-        >
-          {/* Headline */}
-          <motion.h1
-            custom={0.2}
+    <section className="relative w-full bg-[var(--color-cream)] pt-24 pb-12 sm:pt-28 lg:pb-20 px-4 sm:px-6">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        {/* Texto */}
+        <div className="lg:col-span-6">
+          <motion.p
+            custom={0}
             variants={fadeUp}
-            className="font-display text-3xl text-center text-[var(--color-navy)] leading-[1.1] mb-4"
+            initial="hidden"
+            animate="show"
+            className="eyebrow mb-5"
+          >
+            {t("eyebrow")}
+          </motion.p>
+
+          <motion.h1
+            custom={0.08}
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            className="text-[clamp(2.5rem,6vw,4.75rem)] leading-[1] tracking-[-0.03em]"
           >
             {t("headline")}
           </motion.h1>
 
-          {/* Subheadline */}
           <motion.p
-            custom={0.35}
+            custom={0.16}
             variants={fadeUp}
-            className="text-sm text-center text-[var(--color-ink)] leading-relaxed mb-8"
+            initial="hidden"
+            animate="show"
+            className="mt-6 max-w-[34rem] text-base sm:text-lg leading-relaxed text-[var(--color-ink-2)]"
           >
             {t("sub")}
           </motion.p>
 
-          {/* CTA Button - Full width */}
-          <motion.a
-            custom={0.5}
+          <motion.div
+            custom={0.24}
             variants={fadeUp}
-            href="#planes"
-            onClick={() => analytics.viewPlansClicked()}
-            className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-[12px] bg-[var(--color-gold)] text-[var(--color-navy)] font-bold text-base hover:bg-[var(--color-gold-light)] active:scale-[0.97] transition-all shadow-[0_3px_10px_rgba(201,151,58,0.2)] mb-8"
+            initial="hidden"
+            animate="show"
+            className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4"
           >
-            {t("cta")} <ArrowRight size={16} weight="bold" />
-          </motion.a>
+            <a
+              href="#planes"
+              onClick={() => analytics.viewPlansClicked()}
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[var(--color-coral)] px-7 py-4 text-sm font-bold uppercase tracking-[0.06em] text-[var(--color-ink)] transition-colors hover:bg-[var(--color-coral-hover)] motion-safe:active:scale-[0.98]"
+            >
+              {t("cta")} <ArrowRight size={16} weight="bold" />
+            </a>
+            <a
+              href="#como-funciona"
+              className="text-sm font-bold uppercase tracking-[0.06em] text-[var(--color-navy)] underline decoration-[var(--color-line)] decoration-2 underline-offset-[6px] transition-colors hover:decoration-[var(--color-coral)]"
+            >
+              {t("ctaSecondary")}
+            </a>
+          </motion.div>
 
-          {/* Price anchor */}
           {minPrice != null && (
             <motion.p
-              custom={0.65}
+              custom={0.3}
               variants={fadeUp}
-              className="text-center text-[var(--color-ink-2)] text-xs font-medium mb-10"
+              initial="hidden"
+              animate="show"
+              className="mt-5 text-sm font-medium text-[var(--color-ink-2)]"
             >
-              {t("priceAnchor", { price: formatUSD(minPrice) })} • {t("noAutoRenew")}
+              {t("priceAnchor", { price: formatUSD(minPrice) })}
             </motion.p>
           )}
 
-          {/* Metrics - Grid 2x2 */}
+          {/* Ruta → Llegada */}
           <motion.div
-            custom={0.8}
+            custom={0.36}
             variants={fadeUp}
-            className="grid grid-cols-2 gap-3 pt-8 border-t border-[var(--color-border)]"
+            initial="hidden"
+            animate="show"
+            className="mt-10 max-w-[30rem]"
           >
-            <div className="flex flex-col gap-2">
-              <DeviceMobile size={20} weight="bold" className="text-[var(--color-gold)]" />
-              <p className="text-lg font-black font-mono text-[var(--color-navy)]">100K+</p>
-              <p className="text-xs text-[var(--color-ink-2)]">{t("travelers")}</p>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <Lightning size={20} weight="bold" className="text-[var(--color-gold)]" />
-              <p className="text-lg font-black font-mono text-[var(--color-navy)]">2 min</p>
-              <p className="text-xs text-[var(--color-ink-2)]">{t("activation")}</p>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <Globe size={20} weight="bold" className="text-[var(--color-gold)]" />
-              <p className="text-lg font-black font-mono text-[var(--color-navy)]">30+</p>
-              <p className="text-xs text-[var(--color-ink-2)]">{t("countries")}</p>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <CheckCircle size={20} weight="bold" className="text-[var(--color-gold)]" />
-              <p className="text-lg font-black font-mono text-[var(--color-navy)]">24/7</p>
-              <p className="text-xs text-[var(--color-ink-2)]">{t("support")}</p>
-            </div>
+            <RouteLine from="EZE" to="MAD" />
           </motion.div>
+
+          {/* Datos de producto */}
+          <motion.dl
+            custom={0.42}
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            className="mt-8 grid max-w-[30rem] grid-cols-3 gap-6 border-t border-[var(--color-navy)] pt-5"
+          >
+            <div className="flex flex-col-reverse">
+              <dt className="route-label mt-1.5 text-[var(--color-ink-2)]">{t("activation")}</dt>
+              <dd className="display-number text-2xl">2 min</dd>
+            </div>
+            <div className="flex flex-col-reverse">
+              <dt className="route-label mt-1.5 text-[var(--color-ink-2)]">{t("countries")}</dt>
+              <dd className="display-number text-2xl">30+</dd>
+            </div>
+            <div className="flex flex-col-reverse">
+              <dt className="route-label mt-1.5 text-[var(--color-ink-2)]">{t("support")}</dt>
+              <dd className="display-number text-2xl">8–21 h</dd>
+            </div>
+          </motion.dl>
+        </div>
+
+        {/* Llegada: fotografía + estado */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.1 }}
+          className="relative lg:col-span-6"
+        >
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg sm:aspect-[5/4] lg:aspect-[4/5]">
+            <Image
+              src="/images/v2/llegada-t4.jpg"
+              alt={t("heroAlt")}
+              fill
+              className="object-cover object-[50%_30%]"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              priority
+            />
+          </div>
+          <OnlineMarker className="absolute bottom-4 left-4 shadow-md" />
         </motion.div>
       </div>
-
-      {/* Modal */}
-      <CountriesModal isOpen={showCountries} onClose={() => setShowCountries(false)} />
     </section>
   );
 }

@@ -2,13 +2,16 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { CheckCircle, WarningCircle, Info } from '@phosphor-icons/react'
 
 type Toast = { id: number; message: string; type: 'success' | 'error' | 'info' }
 
+// Los toasts comunican estado: verde = confirmación real, rojo = error, navy = info.
+// El color de marca (coral) nunca sustituye a un estado semántico.
 const COLORS = {
-  success: { bg: '#166534', border: '#22C55E', icon: '✅' },
-  error:   { bg: '#7F1D1D', border: '#EF4444', icon: '❌' },
-  info:    { bg: '#1E3A5F', border: '#C9973A', icon: 'ℹ️' },
+  success: { accent: '#187A42', Icon: CheckCircle },
+  error:   { accent: '#C62828', Icon: WarningCircle },
+  info:    { accent: '#1B2F4E', Icon: Info },
 }
 
 export default function ToastContainer() {
@@ -48,22 +51,23 @@ export default function ToastContainer() {
               exit={{ opacity: 0, x: 48, scale: 0.95 }}
               transition={{ duration: 0.25 }}
               style={{
-                background: c.bg,
-                border: `1px solid ${c.border}`,
-                borderRadius: 10,
+                background: '#FFFFFF',
+                border: '1px solid #D8D2C7',
+                borderLeft: `4px solid ${c.accent}`,
+                borderRadius: 6,
                 padding: '10px 14px',
                 fontSize: 13,
                 fontWeight: 600,
-                color: '#fff',
+                color: '#17202A',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 8,
-                boxShadow: '0 4px 20px rgba(0,0,0,0.4)',
+                boxShadow: '0 6px 16px -8px rgba(27,47,78,0.28)',
                 pointerEvents: 'auto',
-                fontFamily: "'Helvetica Neue', Arial, sans-serif",
+                fontFamily: 'var(--font-inter), Inter, Arial, sans-serif',
               }}
             >
-              <span>{c.icon}</span>
+              <c.Icon size={18} weight="fill" color={c.accent} aria-hidden />
               <span>{t.message}</span>
             </motion.div>
           )

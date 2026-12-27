@@ -40,45 +40,69 @@ function CookiesES() {
       </Section>
 
       <Section title="Cookies que utilizamos">
-        <table>
-          <thead>
-            <tr>
-              <th>Nombre</th>
-              <th>Tipo</th>
-              <th>Duración</th>
-              <th>Finalidad</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <code>NEXT_LOCALE</code>
-              </td>
-              <td>Técnica</td>
-              <td>1 año</td>
-              <td>Recordar el idioma seleccionado (ES / PT)</td>
-            </tr>
-            <tr>
-              <td>
-                <code>ruta34_cookie_consent</code>
-              </td>
-              <td>Técnica</td>
-              <td>1 año</td>
-              <td>Guardar tu decisión sobre el consentimiento de cookies</td>
-            </tr>
-            <tr>
-              <td>
-                <code>_ga</code>, <code>_ga_*</code>
-              </td>
-              <td>Analítica</td>
-              <td>2 años</td>
-              <td>
-                Google Analytics: medir visitas y comportamiento de usuario de forma anónima. Solo
-                se activan con tu consentimiento.
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Cookies">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Tipo</th>
+                <th>Duración</th>
+                <th>Finalidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>NEXT_LOCALE</code>
+                </td>
+                <td>Técnica</td>
+                <td>1 año</td>
+                <td>Recordar el idioma seleccionado (ES / PT)</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>ruta34_cookie_consent</code>
+                </td>
+                <td>Técnica</td>
+                <td>1 año</td>
+                <td>Guardar tu decisión sobre el consentimiento de cookies</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>_ga</code>, <code>_ga_*</code>
+                </td>
+                <td>Analítica</td>
+                <td>2 años</td>
+                <td>
+                  Google Analytics: medir visitas y comportamiento de usuario de forma anónima. Solo
+                  se activan con tu consentimiento.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>_fbp</code>, <code>_fbc</code>
+                </td>
+                <td>Publicitaria</td>
+                <td>90 días</td>
+                <td>
+                  Meta Pixel: medir conversiones y la eficacia de la publicidad. Solo se activan con
+                  tu consentimiento.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>ruta34_attribution</code>
+                </td>
+                <td>Atribución</td>
+                <td>90 días</td>
+                <td>
+                  Recordar el origen de la visita (por ejemplo, un enlace de colaboración) hasta la
+                  compra. No es accesible desde el navegador.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </Section>
 
       <Section title="Cookies técnicas (necesarias)">
@@ -98,6 +122,16 @@ function CookiesES() {
         <p>
           Estas cookies solo se instalan si aceptás el uso de cookies analíticas en el banner que
           aparece al visitar el sitio por primera vez.
+        </p>
+      </Section>
+
+      <Section title="Cookies de medición publicitaria (opcionales)">
+        <p>
+          Si aceptás las cookies opcionales, usamos el Meta Pixel y la API de Conversiones de Meta
+          para medir las compras y la eficacia de nuestra publicidad. Meta recibe eventos de uso y
+          de compra, los identificadores <strong>_fbp</strong> y <strong>_fbc</strong>, tu
+          dirección IP y tu navegador. Si rechazás las cookies opcionales, no se carga el Pixel ni
+          se envían estos eventos.
         </p>
       </Section>
 
@@ -133,7 +167,7 @@ function CookiesES() {
 
       <Section title="Transferencias internacionales">
         <p>
-          Google Analytics puede transferir datos a servidores en Estados Unidos. Google Inc. está
+          Meta puede transferir datos a servidores fuera de la UE. Google Analytics puede transferir datos a servidores en Estados Unidos. Google Inc. está
           adherida al marco EU-U.S. Data Privacy Framework, lo que garantiza un nivel adecuado de
           protección conforme al RGPD.
         </p>
@@ -163,45 +197,69 @@ function CookiesPT() {
       </Section>
 
       <Section title="Cookies que utilizamos">
-        <table>
-          <thead>
-            <tr>
-              <th>Nome</th>
-              <th>Tipo</th>
-              <th>Duração</th>
-              <th>Finalidade</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <code>NEXT_LOCALE</code>
-              </td>
-              <td>Técnico</td>
-              <td>1 ano</td>
-              <td>Lembrar o idioma selecionado (ES / PT)</td>
-            </tr>
-            <tr>
-              <td>
-                <code>ruta34_cookie_consent</code>
-              </td>
-              <td>Técnico</td>
-              <td>1 ano</td>
-              <td>Salvar sua decisão sobre o consentimento de cookies</td>
-            </tr>
-            <tr>
-              <td>
-                <code>_ga</code>, <code>_ga_*</code>
-              </td>
-              <td>Analítico</td>
-              <td>2 anos</td>
-              <td>
-                Google Analytics: medir visitas e comportamento do usuário de forma anônima.
-                Ativados somente com seu consentimento.
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Cookies">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Duração</th>
+                <th>Finalidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>NEXT_LOCALE</code>
+                </td>
+                <td>Técnico</td>
+                <td>1 ano</td>
+                <td>Lembrar o idioma selecionado (ES / PT)</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>ruta34_cookie_consent</code>
+                </td>
+                <td>Técnico</td>
+                <td>1 ano</td>
+                <td>Salvar sua decisão sobre o consentimento de cookies</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>_ga</code>, <code>_ga_*</code>
+                </td>
+                <td>Analítico</td>
+                <td>2 anos</td>
+                <td>
+                  Google Analytics: medir visitas e comportamento do usuário de forma anônima.
+                  Ativados somente com seu consentimento.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>_fbp</code>, <code>_fbc</code>
+                </td>
+                <td>Publicitário</td>
+                <td>90 dias</td>
+                <td>
+                  Meta Pixel: medir conversões e a eficácia da publicidade. Ativados somente com seu
+                  consentimento.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>ruta34_attribution</code>
+                </td>
+                <td>Atribuição</td>
+                <td>90 dias</td>
+                <td>
+                  Lembrar a origem da visita (por exemplo, um link de colaboração) até a compra. Não
+                  é acessível pelo navegador.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </Section>
 
       <Section title="Cookies técnicos (necessários)">
@@ -221,6 +279,16 @@ function CookiesPT() {
         <p>
           Esses cookies só são instalados se você aceitar o uso de cookies analíticos no banner
           exibido na primeira visita ao site.
+        </p>
+      </Section>
+
+      <Section title="Cookies de mensuração publicitária (opcionais)">
+        <p>
+          Se você aceitar os cookies opcionais, usamos o Meta Pixel e a API de Conversões da Meta
+          para medir as compras e a eficácia da nossa publicidade. A Meta recebe eventos de uso e
+          de compra, os identificadores <strong>_fbp</strong> e <strong>_fbc</strong>, seu endereço
+          IP e seu navegador. Se você recusar os cookies opcionais, o Pixel não é carregado e esses
+          eventos não são enviados.
         </p>
       </Section>
 
@@ -256,7 +324,7 @@ function CookiesPT() {
 
       <Section title="Transferências internacionais">
         <p>
-          O Google Analytics pode transferir dados para servidores nos Estados Unidos. O Google
+          A Meta pode transferir dados para servidores fora da UE. O Google Analytics pode transferir dados para servidores nos Estados Unidos. O Google
           Inc. adere ao marco EU-U.S. Data Privacy Framework, o que garante um nível adequado de
           proteção conforme o RGPD.
         </p>
@@ -279,13 +347,13 @@ function Section({ title, children }: { title: string; children: React.ReactNode
     <section className="mb-8">
       <h2 className="text-lg font-bold text-[#1B2F4E] mb-3 tracking-tight">{title}</h2>
       <div
-        className="space-y-3 text-[#444] leading-relaxed text-[15px]
+        className="space-y-3 text-[var(--color-ink-2)] leading-relaxed text-[15px]
         [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5
-        [&_code]:font-mono [&_code]:text-[13px] [&_code]:bg-[#F0F0F0] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded
+        [&_code]:font-mono [&_code]:text-[13px] [&_code]:bg-[#F0ECE5] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded
         [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm
-        [&_th]:text-left [&_th]:font-semibold [&_th]:text-[#1B2F4E] [&_th]:py-2 [&_th]:px-3 [&_th]:bg-[#F8F8F8] [&_th]:border [&_th]:border-black/8
+        [&_th]:text-left [&_th]:font-semibold [&_th]:text-[#1B2F4E] [&_th]:py-2 [&_th]:px-3 [&_th]:bg-[#F0ECE5] [&_th]:border [&_th]:border-black/8
         [&_td]:py-2 [&_td]:px-3 [&_td]:border [&_td]:border-black/8 [&_td:first-child]:font-mono [&_td:first-child]:text-xs
-        [&_a]:text-[#C9973A] [&_a]:underline [&_a]:hover:no-underline"
+        [&_a]:text-[var(--color-navy)] [&_a]:underline [&_a]:hover:no-underline"
       >
         {children}
       </div>

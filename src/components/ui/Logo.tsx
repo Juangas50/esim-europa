@@ -1,71 +1,97 @@
-import React from "react";
+import { cn } from "@/lib/utils";
 
-type LogoVariant =
-  | "isotipo"
-  | "horizontal-completo"
-  | "horizontal-reducido"
-  | "vertical-completo"
-  | "principal"
-  | "invertido"
-  | "dorado"
-  | "monocromatico-oscuro"
-  | "monocromatico-blanco"
-  | "sobre-gradiente";
+/**
+ * Logo RUTA34 V2 — réplica fiel de los SVG master del Asset Pack
+ * (public/brand/logo/*.svg): símbolo 34 coral + wordmark navy.
+ * Se dibuja inline para que el wordmark use la fuente Inter cargada por la
+ * página (un <img> con SVG no hereda las fuentes del documento).
+ * No cambiar proporciones ni colores fuera del sistema.
+ */
 
-type LogoSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type LogoVariant =
+  | "primary" // símbolo coral + wordmark navy (fondos claros)
+  | "negative" // símbolo coral + wordmark blanco (sobre navy)
+  | "monochrome-navy" // todo navy (impresión / un solo color)
+  | "compact" // símbolo + wordmark reducido
+  | "symbol" // solo el 34 en círculo coral
+  | "symbol-app"; // 34 en cuadrado redondeado (favicon / app icon)
 
 interface LogoProps {
   variant?: LogoVariant;
-  size?: LogoSize;
-  href?: string;
   className?: string;
+  title?: string;
 }
 
-const LOGO_MAP: Record<LogoVariant, string> = {
-  isotipo: "/logos/isotipo.svg",
-  "horizontal-completo": "/logos/horizontal-completo-principal.svg",
-  "horizontal-reducido": "/logos/horizontal-reducido-principal.svg",
-  "vertical-completo": "/logos/vertical-completo-principal.svg",
-  principal: "/logos/horizontal-completo-principal.svg",
-  invertido: "/logos/horizontal-completo-invertido-fondo-navy.svg",
-  dorado: "/logos/horizontal-completo-dorado-fondo-acento.svg",
-  "monocromatico-oscuro": "/logos/horizontal-completo-monocromatico-oscuro.svg",
-  "monocromatico-blanco": "/logos/horizontal-completo-monocromatico-blanco.svg",
-  "sobre-gradiente": "/logos/horizontal-completo-sobre-gradiente.svg",
-};
+const NAVY = "#1B2F4E";
+const CORAL = "#F26B4A";
+const WHITE = "#FFFFFF";
 
-const SIZE_MAP: Record<LogoSize, string> = {
-  xs: "h-6",
-  sm: "h-8",
-  md: "h-10",
-  lg: "h-12",
-  xl: "h-16",
-};
+const FONT = { fontFamily: "var(--font-inter), Inter, Arial, sans-serif" } as const;
 
 export default function Logo({
-  variant = "horizontal-reducido",
-  size = "md",
-  href = "/",
-  className = "",
+  variant = "primary",
+  className,
+  title = "RUTA34",
 }: LogoProps) {
-  const logoPath = LOGO_MAP[variant];
-
-  const Logo = (
-    <img
-      src={logoPath}
-      alt="RUTA34 Logo"
-      className={`${SIZE_MAP[size]} w-auto object-contain ${className}`}
-      style={{ aspectRatio: "auto" }}
-    />
-  );
-
-  if (href) {
+  if (variant === "symbol-app") {
     return (
-      <a href={href} className="inline-block">
-        {Logo}
-      </a>
+      <svg
+        viewBox="20 20 240 240"
+        role="img"
+        aria-label={title}
+        className={cn("h-10 w-auto", className)}
+      >
+        <rect x="20" y="20" width="240" height="240" rx="56" fill={CORAL} />
+        <text x="140" y="174" textAnchor="middle" fontSize="100" fontWeight="800" fill={WHITE} style={FONT}>
+          34
+        </text>
+      </svg>
     );
   }
 
-  return Logo;
+  if (variant === "symbol") {
+    return (
+      <svg
+        viewBox="28 28 224 224"
+        role="img"
+        aria-label={title}
+        className={cn("h-10 w-auto", className)}
+      >
+        <circle cx="140" cy="140" r="112" fill={CORAL} />
+        <text x="140" y="173" textAnchor="middle" fontSize="100" fontWeight="800" fill={WHITE} style={FONT}>
+          34
+        </text>
+      </svg>
+    );
+  }
+
+  const compact = variant === "compact";
+  const symbolFill = variant === "monochrome-navy" ? NAVY : CORAL;
+  const wordFill =
+    variant === "negative" ? WHITE : NAVY;
+
+  return (
+    <svg
+      viewBox={compact ? "28 28 520 224" : "28 28 664 224"}
+      role="img"
+      aria-label={title}
+      className={cn("h-10 w-auto", className)}
+    >
+      <circle cx="140" cy="140" r="112" fill={symbolFill} />
+      <text x="140" y="173" textAnchor="middle" fontSize="100" fontWeight="800" fill={WHITE} style={FONT}>
+        34
+      </text>
+      <text
+        x={compact ? 280 : 320}
+        y="170"
+        fontSize={compact ? 66 : 94}
+        fontWeight="800"
+        fill={wordFill}
+        letterSpacing="-2"
+        style={FONT}
+      >
+        RUTA34
+      </text>
+    </svg>
+  );
 }

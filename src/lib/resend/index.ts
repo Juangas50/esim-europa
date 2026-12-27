@@ -173,7 +173,7 @@ export async function sendPasswordResetEmail({
         Este link expira en 1 hora por razones de seguridad.
       </p>
       <div style="text-align:center;margin-bottom:24px;">
-        <a href="${resetLink}" style="background:#C9973A;color:white;padding:12px 32px;text-decoration:none;border-radius:8px;font-weight:700;font-size:15px;display:inline-block;">
+        <a href="${resetLink}" style="background:#F26B4A;color:#1B2F4E;padding:12px 32px;text-decoration:none;border-radius:8px;font-weight:700;font-size:15px;display:inline-block;">
           Recuperar contraseña
         </a>
       </div>

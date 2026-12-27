@@ -2,8 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTranslations } from "next-intl";
-import { CheckCircle, ArrowLeft } from "@phosphor-icons/react";
+import { useTranslations, useLocale } from "next-intl";
+import Link from "next/link";
+import { Check } from "@phosphor-icons/react";
+import Logo from "@/components/ui/Logo";
+import { RouteProgress } from "@/components/ui/Markers";
 import StepPlan from "./StepPlan";
 import StepData from "./StepData";
 import StepPayment from "./StepPayment";
@@ -22,6 +25,7 @@ interface PurchaseFlowProps {
 
 export default function PurchaseFlow({ plans, initialPlanId, compatibleWith }: PurchaseFlowProps) {
   const t = useTranslations("purchase");
+  const locale = useLocale();
 
   // If the user clicked "Buy plan" on the landing, skip the plan-picker entirely
   const initialPlan = initialPlanId
@@ -57,29 +61,21 @@ export default function PurchaseFlow({ plans, initialPlanId, compatibleWith }: P
   const goToStep = (s: 1 | 2 | 3) => setStep(s);
 
   return (
-    <div className="min-h-[100dvh] bg-[var(--color-warm-white)] pt-6 pb-16 px-4">
+    <div className="min-h-[100dvh] bg-[var(--color-cream)] pt-6 pb-16 px-4 sm:px-6">
       <div className="max-w-[860px] mx-auto">
 
         {/* Header */}
         <div className="mb-12">
-          <motion.a
-            href="/"
-            className="inline-flex items-center gap-2 mb-8"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            <div className="w-8 h-8 rounded-lg bg-[var(--color-gold)] flex items-center justify-center">
-              <span className="text-white text-xs font-black">34</span>
-            </div>
-            <span className="font-bold text-[var(--color-navy)] text-sm tracking-tight">RUTA34</span>
-          </motion.a>
+          <Link href={`/${locale}`} className="inline-flex items-center mb-8" aria-label="RUTA34">
+            <Logo variant="primary" className="h-9" />
+          </Link>
 
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE_OUT }}
           >
-            <h1 className="text-4xl sm:text-5xl font-black text-[var(--color-navy)] tracking-tight mb-8">
+            <h1 className="text-4xl sm:text-5xl mb-8">
               {t("title")}
             </h1>
 
@@ -87,55 +83,18 @@ export default function PurchaseFlow({ plans, initialPlanId, compatibleWith }: P
               <motion.div
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-6 p-4 rounded-lg bg-blue-50 border border-blue-200 text-sm text-blue-900"
+                className="mb-6 flex items-center gap-2 p-4 rounded-md bg-white border border-[var(--color-border)] text-sm font-medium text-[var(--color-navy)]"
               >
-                ✓ Planes disponibles para tu país: {compatibleWith.toUpperCase()}
+                <Check size={16} weight="bold" className="text-[var(--color-success)]" /> Planes disponibles para tu país: {compatibleWith.toUpperCase()}
               </motion.div>
             )}
 
-            {/* Stepper */}
-            <div className="flex items-center gap-0">
-              {steps.map((s, i) => (
-                <div key={s.id} className="flex items-center flex-1">
-                  <div className="flex items-center gap-3">
-                    {/* Círculo */}
-                    <motion.div
-                      animate={{
-                        backgroundColor:
-                          step > s.id || (s.id === 1 && initialPlan)
-                            ? "var(--color-navy)"
-                            : step === s.id
-                            ? "var(--color-gold)"
-                            : "#ffffff",
-                        borderColor:
-                          step > s.id || (s.id === 1 && initialPlan)
-                            ? "var(--color-navy)"
-                            : step === s.id
-                            ? "var(--color-gold)"
-                            : "var(--color-border)",
-                      }}
-                      transition={{ duration: 0.25 }}
-                      className="w-10 h-10 rounded-full border-2 flex items-center justify-center shrink-0"
-                    >
-                      {step > s.id || (s.id === 1 && initialPlan) ? (
-                        <CheckCircle size={20} weight="fill" className="text-white" />
-                      ) : (
-                        <span className={`text-sm font-black ${step === s.id ? "text-white" : "text-[var(--color-ink-2)]"}`}>
-                          {s.id}
-                        </span>
-                      )}
-                    </motion.div>
-                    <span className={`text-sm font-semibold hidden sm:block ${step === s.id ? "text-[var(--color-navy)]" : "text-[var(--color-ink-2)]"}`}>
-                      {s.label}
-                    </span>
-                  </div>
-                  {/* Línea */}
-                  {i < steps.length - 1 && (
-                    <div className="flex-1 mx-4 h-px bg-[var(--color-border)]" />
-                  )}
-                </div>
-              ))}
-            </div>
+            {/* Progreso Plan → Datos → Pago */}
+            <RouteProgress
+              steps={steps.map((x) => x.label)}
+              current={step - 1}
+              className="max-w-xl"
+            />
           </motion.div>
         </div>
 

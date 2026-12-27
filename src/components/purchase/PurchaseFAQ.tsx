@@ -91,11 +91,11 @@ function FAQItem({
       <motion.button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        whileHover={{ backgroundColor: "var(--color-warm-white)" }}
+        whileHover={{ backgroundColor: "var(--color-cream)" }}
         className="w-full flex items-center justify-between gap-3 py-4 text-left rounded-xl px-2 transition-colors"
       >
         <div className="flex items-center gap-3">
-          <span className="text-[var(--color-gold)] shrink-0">{icon}</span>
+          <span className="text-[var(--color-coral)] shrink-0">{icon}</span>
           <span className="text-base font-semibold text-[var(--color-navy)]">{question}</span>
         </div>
         <motion.div
@@ -135,7 +135,7 @@ function DeviceList({ label }: { label: string }) {
         onClick={() => setExpanded((v) => !v)}
         whileHover={{ x: 2 }}
         whileTap={{ scale: 0.98 }}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-gold)] hover:underline mb-3 transition-transform"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-coral)] hover:underline mb-3 transition-transform"
       >
         <DeviceMobile size={14} weight="fill" />
         {expanded ? "Ocultar lista" : "Ver lista completa de modelos compatibles"}
@@ -160,7 +160,7 @@ function DeviceList({ label }: { label: string }) {
             <p className="text-xs text-[var(--color-ink-2)] leading-relaxed">{b.models}</p>
           </div>
         ))}
-        <p className="text-xs text-[var(--color-ink)] bg-[var(--color-warm-white)] border border-[var(--color-gold)]/20 rounded-lg p-3 leading-relaxed">
+        <p className="text-xs text-[var(--color-ink)] bg-[var(--color-cream)] border border-[var(--color-coral)]/20 rounded-lg p-3 leading-relaxed">
           Si compraste tu iPhone en EE.UU. sin ranura SIM física (iPhone 16 en adelante), solo podés usar eSIM — es totalmente compatible.
         </p>
       </motion.div>

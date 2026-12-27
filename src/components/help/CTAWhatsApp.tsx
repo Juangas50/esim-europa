@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { WHATSAPP_URL } from "@/config/constants";
+import Glyph from "@/components/ui/Glyph";
 
 export function CTAWhatsApp() {
   return (
@@ -9,10 +10,10 @@ export function CTAWhatsApp() {
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      whileHover={{ y: -4 }}
-      className="inline-flex items-center justify-center gap-3 bg-[#25D366] text-white font-bold px-8 py-4 rounded-2xl hover:shadow-lg transition-all"
+     
+      className="inline-flex items-center justify-center gap-3 bg-[#25D366] text-white font-bold px-8 py-4 rounded-2xl transition-all"
     >
-      <span>💬</span>
+      <span><Glyph e="💬" size={20} /></span>
       Contactar por WhatsApp
     </motion.a>
   );

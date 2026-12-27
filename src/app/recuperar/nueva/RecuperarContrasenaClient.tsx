@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Logo from "@/components/ui/Logo"
+import Glyph from "@/components/ui/Glyph"
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { resetPasswordWithToken } from '../../login/actions'
@@ -104,7 +106,7 @@ export default function RecuperarContrasenaBienvenidaClient() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #1B2F4E 0%, #2D4A72 100%)',
+          background: '#1B2F4E',
           padding: '20px',
         }}
       >
@@ -135,7 +137,7 @@ export default function RecuperarContrasenaBienvenidaClient() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #1B2F4E 0%, #2D4A72 100%)',
+          background: '#1B2F4E',
           padding: '20px',
         }}
       >
@@ -149,17 +151,17 @@ export default function RecuperarContrasenaBienvenidaClient() {
             textAlign: 'center',
           }}
         >
-          <div style={{ fontSize: 48, marginBottom: 16 }}>❌</div>
-          <h1 style={{ fontSize: 24, fontWeight: 900, color: '#1B2F4E', margin: '0 0 16px' }}>
+          <div style={{ fontSize: 48, marginBottom: 16 }}><Glyph e="❌" size={20} /></div>
+          <h1 style={{ fontSize: 24, fontWeight: 800, color: '#1B2F4E', margin: '0 0 16px' }}>
             Link inválido o expirado
           </h1>
-          <p style={{ fontSize: 14, color: '#64748B', margin: '0 0 24px', lineHeight: 1.6 }}>
+          <p style={{ fontSize: 14, color: '#59677C', margin: '0 0 24px', lineHeight: 1.6 }}>
             {error || 'El link para recuperar tu contraseña ha expirado o no es válido. Por favor, solicita uno nuevo.'}
           </p>
           <button
             onClick={() => router.push('/login')}
             style={{
-              background: '#C9973A',
+              background: '#F26B4A',
               color: '#fff',
               border: 'none',
               borderRadius: 8,
@@ -169,8 +171,8 @@ export default function RecuperarContrasenaBienvenidaClient() {
               cursor: 'pointer',
               transition: 'all 0.2s',
             }}
-            onMouseEnter={(e) => e.currentTarget.style.background = '#B8882F'}
-            onMouseLeave={(e) => e.currentTarget.style.background = '#C9973A'}
+            onMouseEnter={(e) => e.currentTarget.style.background = '#D8644A'}
+            onMouseLeave={(e) => e.currentTarget.style.background = '#F26B4A'}
           >
             Volver al login
           </button>
@@ -186,7 +188,7 @@ export default function RecuperarContrasenaBienvenidaClient() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #1B2F4E 0%, #2D4A72 100%)',
+        background: '#1B2F4E',
         padding: '20px',
       }}
     >
@@ -202,14 +204,11 @@ export default function RecuperarContrasenaBienvenidaClient() {
       >
         {/* Header */}
         <div style={{ marginBottom: 32, textAlign: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, justifyContent: 'center', marginBottom: 16 }}>
-            <span style={{ fontSize: 28, fontWeight: 900, color: '#fff' }}>RUTA</span>
-            <span style={{ fontSize: 28, fontWeight: 900, color: '#C9973A' }}>34</span>
-          </div>
-          <h1 style={{ fontSize: 24, fontWeight: 900, color: '#1B2F4E', margin: '0 0 8px' }}>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}><Logo variant="negative" className="h-10" /></div>
+          <h1 style={{ fontSize: 24, fontWeight: 800, color: '#1B2F4E', margin: '0 0 8px' }}>
             Nueva contraseña
           </h1>
-          <p style={{ fontSize: 14, color: '#64748B', margin: 0, lineHeight: 1.5 }}>
+          <p style={{ fontSize: 14, color: '#59677C', margin: 0, lineHeight: 1.5 }}>
             Establece una nueva contraseña para tu cuenta.
           </p>
         </div>
@@ -217,8 +216,8 @@ export default function RecuperarContrasenaBienvenidaClient() {
         {/* Aviso */}
         <div
           style={{
-            background: 'rgba(201,151,58,0.08)',
-            border: '1px solid rgba(201,151,58,0.25)',
+            background: 'rgba(242,107,74,0.08)',
+            border: '1px solid rgba(242,107,74,0.25)',
             borderRadius: 10,
             padding: '14px 16px',
             marginBottom: 24,
@@ -227,7 +226,7 @@ export default function RecuperarContrasenaBienvenidaClient() {
             lineHeight: 1.6,
           }}
         >
-          <strong style={{ color: '#C9973A' }}>🔐 Requisitos de contraseña:</strong>
+          <strong style={{ color: '#F26B4A' }}>Requisitos de contraseña:</strong>
           <ul style={{ margin: '8px 0 0', paddingLeft: 20 }}>
             <li>Mínimo 8 caracteres</li>
             <li>Al menos una mayúscula (A-Z)</li>
@@ -262,10 +261,10 @@ export default function RecuperarContrasenaBienvenidaClient() {
                   width: '100%',
                   padding: '11px 40px 11px 14px',
                   fontSize: 14,
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid #D8D2C7',
                   borderRadius: 8,
                   background: '#fff',
-                  color: '#1E293B',
+                  color: '#17202A',
                   boxSizing: 'border-box',
                   fontFamily: 'monospace',
                 }}
@@ -281,11 +280,11 @@ export default function RecuperarContrasenaBienvenidaClient() {
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  color: '#64748B',
+                  color: '#59677C',
                   fontSize: 16,
                 }}
               >
-                {showPassword ? '🙈' : '👁️'}
+                <Glyph e={showPassword ? "🙈" : "👁️"} size={18} />
               </button>
             </div>
           </div>
@@ -315,10 +314,10 @@ export default function RecuperarContrasenaBienvenidaClient() {
                 width: '100%',
                 padding: '11px 14px',
                 fontSize: 14,
-                border: '1px solid #E2E8F0',
+                border: '1px solid #D8D2C7',
                 borderRadius: 8,
                 background: '#fff',
-                color: '#1E293B',
+                color: '#17202A',
                 boxSizing: 'border-box',
                 fontFamily: 'monospace',
               }}
@@ -329,15 +328,15 @@ export default function RecuperarContrasenaBienvenidaClient() {
           {error && (
             <div
               style={{
-                background: 'rgba(239,68,68,0.1)',
-                border: '1px solid rgba(239,68,68,0.25)',
+                background: 'rgba(198,40,40,0.1)',
+                border: '1px solid rgba(198,40,40,0.25)',
                 borderRadius: 8,
                 padding: '12px 14px',
                 fontSize: 13,
-                color: '#EF4444',
+                color: '#C62828',
               }}
             >
-              ⚠️ {error}
+              {error}
             </div>
           )}
 
@@ -346,7 +345,7 @@ export default function RecuperarContrasenaBienvenidaClient() {
             type="submit"
             disabled={loading || !newPassword || !confirmPassword}
             style={{
-              background: '#C9973A',
+              background: '#F26B4A',
               color: '#fff',
               border: 'none',
               borderRadius: 8,
@@ -360,14 +359,14 @@ export default function RecuperarContrasenaBienvenidaClient() {
             }}
             onMouseEnter={(e) => {
               if (!loading && newPassword && confirmPassword) {
-                e.currentTarget.style.background = '#B8882F'
+                e.currentTarget.style.background = '#D8644A'
               }
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#C9973A'
+              e.currentTarget.style.background = '#F26B4A'
             }}
           >
-            {loading ? '⏳ Actualizando...' : '✓ Establecer contraseña'}
+            {loading ? '⏳ Actualizando...' : 'Establecer contraseña'}
           </button>
         </form>
 

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Star, MapPin, Globe, Phone, Clock, Info } from "@phosphor-icons/react";
+import { Check } from "@phosphor-icons/react";
 import { useTranslations, useLocale } from "next-intl";
 import Badge from "@/components/ui/Badge";
 import PremiumTooltip from "@/components/ui/PremiumTooltip";
@@ -47,7 +47,7 @@ export default function Plans({ plans }: PlansProps) {
   const popularPlan = sorted.find((p) => p.is_popular);
 
   return (
-    <section id="planes" className="py-8 px-4 bg-[var(--color-warm-white)]">
+    <section id="planes" className="py-16 px-4 bg-[var(--color-cream)]">
       <div className="max-w-7xl mx-auto lg:max-w-[1440px]">
         {/* Header */}
         <motion.div
@@ -55,13 +55,13 @@ export default function Plans({ plans }: PlansProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5, ease: EASE_OUT }}
-          className="max-w-3xl mx-auto mb-6 text-center"
+          className="max-w-3xl mx-auto mb-8 text-center"
         >
-          <h2 className="text-3xl sm:text-4xl font-black text-[var(--color-navy)] mb-2">
+          <h2 className="mb-3">
             {t("title")}
           </h2>
-          <p className="text-sm text-[var(--color-ink-2)]">
-            Internet para viajar por España y Europa, desde que llegás.
+          <p className="text-base text-[var(--color-ink-2)]">
+            {t("intro")}
           </p>
         </motion.div>
 
@@ -74,21 +74,21 @@ export default function Plans({ plans }: PlansProps) {
           className="flex flex-wrap justify-center gap-4 md:gap-6 mb-6 text-center"
         >
           <div className="flex items-center gap-1.5">
-            <span className="text-[var(--color-gold)]">✓</span>
-            <span className="text-xs md:text-sm text-[var(--color-ink-2)] font-medium">
-              Conexión 5G
+            <Check size={14} weight="bold" className="text-[var(--color-coral)]" />
+            <span className="text-xs md:text-sm text-[var(--color-ink)] font-medium">
+              {t("networkLabel")}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[var(--color-gold)]">✓</span>
-            <span className="text-xs md:text-sm text-[var(--color-ink-2)] font-medium">
-              Número español incluido
+            <Check size={14} weight="bold" className="text-[var(--color-coral)]" />
+            <span className="text-xs md:text-sm text-[var(--color-ink)] font-medium">
+              {t("spanishNumber")}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[var(--color-gold)]">✓</span>
-            <span className="text-xs md:text-sm text-[var(--color-ink-2)] font-medium">
-              Sin renovación automática
+            <Check size={14} weight="bold" className="text-[var(--color-coral)]" />
+            <span className="text-xs md:text-sm text-[var(--color-ink)] font-medium">
+              {t("noAutoRenew")}
             </span>
           </div>
         </motion.div>

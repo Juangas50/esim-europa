@@ -3,6 +3,7 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { routing } from "@/i18n/routing";
+import HtmlLang from "@/components/i18n/HtmlLang";
 import CookieBanner from "@/components/legal/CookieBanner";
 import { GTMScript } from "@/components/analytics/GTM";
 import { MetaPixelScript, MetaPixelRouteTracker } from "@/components/analytics/MetaPixel";
@@ -36,6 +37,7 @@ export default async function LocaleLayout({
       {/* Meta Pixel — misma carga consent-gated que GTM */}
       <MetaPixelScript nonce={nonce} />
       <MetaPixelRouteTracker />
+      <HtmlLang />
       {children}
       <CookieBanner />
     </NextIntlClientProvider>

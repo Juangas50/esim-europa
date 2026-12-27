@@ -76,31 +76,40 @@ export default async function middleware(request: NextRequest) {
   // Rutas del portal: verificar sesión Supabase
   if (isPortalRoute(pathname)) {
     let response = NextResponse.next({ request: { headers: requestHeaders } });
+    let user: unknown = null;
 
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() {
-            return request.cookies.getAll();
+    // Falla cerrada: si Supabase no está configurado (p. ej. variables
+    // ausentes en un Preview) o no responde, se trata como "sin sesión" y se
+    // redirige a /login en vez de devolver un 500. Nunca concede acceso.
+    try {
+      const supabase = createServerClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        {
+          cookies: {
+            getAll() {
+              return request.cookies.getAll();
+            },
+            setAll(cookiesToSet) {
+              cookiesToSet.forEach(({ name, value }) =>
+                request.cookies.set(name, value)
+              );
+              response = NextResponse.next({ request: { headers: requestHeaders } });
+              cookiesToSet.forEach(({ name, value, options }) =>
+                response.cookies.set(name, value, options)
+              );
+            },
           },
-          setAll(cookiesToSet) {
-            cookiesToSet.forEach(({ name, value }) =>
-              request.cookies.set(name, value)
-            );
-            response = NextResponse.next({ request: { headers: requestHeaders } });
-            cookiesToSet.forEach(({ name, value, options }) =>
-              response.cookies.set(name, value, options)
-            );
-          },
-        },
-      }
-    );
-
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+        }
+      );
+      const { data } = await supabase.auth.getUser();
+      user = data.user;
+    } catch (err) {
+      console.error(
+        "[proxy] No se pudo verificar la sesión de Supabase:",
+        err instanceof Error ? err.message : "error desconocido"
+      );
+    }
 
     if (!user) {
       return withCsp(NextResponse.redirect(new URL("/login", request.url)));

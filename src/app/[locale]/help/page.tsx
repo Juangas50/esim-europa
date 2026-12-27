@@ -2,6 +2,7 @@
 
 import { useTranslations, useLocale } from "next-intl";
 import { motion } from "framer-motion";
+import Logo from "@/components/ui/Logo";
 import {
   HelpHero,
   HelpCard,
@@ -52,16 +53,11 @@ export default function HelpPage() {
   ];
 
   return (
-    <div className="bg-[var(--color-warm-white)] min-h-[100dvh]">
+    <div className="bg-[var(--color-cream)] min-h-[100dvh]">
       {/* Header */}
-      <header className="bg-white sticky top-0 z-40 border-b border-[#E9E2D8]">
+      <header className="bg-white sticky top-0 z-40 border-b border-[var(--color-line)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-          <div className="text-2xl font-black text-[var(--color-navy)]">
-            RUTA<span className="text-[var(--color-gold)]">34</span>
-            <div className="text-xs font-bold tracking-widest text-[var(--color-ink-2)]">
-              TELECOM
-            </div>
-          </div>
+          <Logo className="h-9" />
         </div>
       </header>
 
@@ -70,7 +66,7 @@ export default function HelpPage() {
         title="Centro de Ayuda"
         subtitle="Todo lo que necesitás saber"
         description="Guías completas y respuestas a las preguntas más frecuentes. Instala tu eSIM en minutos."
-        imageSrc="/images/confirmacion-hero.png"
+        imageSrc="/images/v2/estacion-senior.jpg"
         imageAlt="Help center"
       />
 
@@ -82,7 +78,7 @@ export default function HelpPage() {
           transition={{ duration: 0.6 }}
           className="mb-12"
         >
-          <h2 className="text-4xl sm:text-5xl font-black text-[var(--color-navy)] text-center mb-4">
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-[var(--color-navy)] text-center mb-4">
             ¿Cómo podemos ayudarte?
           </h2>
           <p className="text-center text-[var(--color-ink-2)] text-lg max-w-2xl mx-auto">
@@ -115,13 +111,13 @@ export default function HelpPage() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-[#E9E2D8] bg-white py-6">
+      <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>🔒 Pago 100% seguro</span>
+          <span>Pago 100% seguro</span>
           <span>•</span>
-          <span>🛡️ Tus datos protegidos</span>
+          <span>Tus datos protegidos</span>
           <span>•</span>
-          <span>📞 Soporte 24/7</span>
+          <span>Soporte L-S 8 a 21 h (ES)</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

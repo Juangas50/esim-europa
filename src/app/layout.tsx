@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { DM_Serif_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { getLocale } from "next-intl/server";
+import { Inter, PT_Serif } from "next/font/google";
 import { GTMNoScript } from "@/components/analytics/GTM";
 import { MetaPixelNoScript } from "@/components/analytics/MetaPixel";
 import MaintenanceBanner from "@/components/landing/MaintenanceBanner";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const dmSerif = DM_Serif_Display({
-  variable: "--font-dm-serif",
-  weight: ["400"],
+// Inter Display = Inter con el eje óptico (opsz) en su rango alto; el navegador
+// lo aplica automáticamente en tamaños grandes (font-optical-sizing: auto).
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  weight: ["400", "500", "600", "700", "800"],
+// PT Serif: solo acento editorial (campañas, quotes). Nunca precios ni formularios.
+const ptSerif = PT_Serif({
+  variable: "--font-pt-serif",
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -39,7 +44,8 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    // iOS no admite SVG como apple-touch-icon: PNG 180×180 con la identidad V2.
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.json",
 };
@@ -50,14 +56,16 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
+  // Locale del request (lo fija el proxy de next-intl); rutas sin locale
+  // (admin, login) caen en español.
+  const locale = await getLocale();
+  const htmlLang = locale === "pt" ? "pt-BR" : "es-AR";
 
   return (
-    // lang="es" es el fallback para rutas sin locale (admin, login).
-    // Para rutas /es/ y /pt/, el lang se actualiza dinámicamente via JavaScript
-    // en el navegador basado en el pathname. Las señales de contenido + hreflang
-    // en el sitemap refuerzan la información de idioma para Google.
-    <html lang="es" suppressHydrationWarning className={`${dmSerif.variable} ${jakarta.variable} h-full`}>
-      <body className="min-h-full">
+    // lang sale del locale del request; HtmlLang (en [locale]/layout) lo mantiene
+    // sincronizado cuando se cambia de idioma sin recargar la página.
+    <html lang={htmlLang} suppressHydrationWarning className={`${inter.variable} ${ptSerif.variable} h-full`}>
+      <body className="min-h-full font-sans">
         {/* Maintenance mode banner */}
         <MaintenanceBanner />
 
@@ -66,24 +74,6 @@ export default async function RootLayout({
 
         {/* Meta Pixel noscript — debe ir inmediatamente después de <body> */}
         <MetaPixelNoScript />
-
-        {/* Script para actualizar dynamically lang attribute basado en locale */}
-        <script
-          nonce={nonce}
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                const pathname = window.location.pathname;
-                const localeMatch = pathname.match(/^\\/(es|pt)(?:\\/|$)/);
-                if (localeMatch) {
-                  const locale = localeMatch[1];
-                  const langMap = { es: 'es-AR', pt: 'pt-BR' };
-                  document.documentElement.lang = langMap[locale] || locale;
-                }
-              })();
-            `,
-          }}
-        />
 
         {children}
       </body>

@@ -50,8 +50,8 @@ export default function ActivationConfirmationModal({
             {/* Header */}
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
-                  <WarningCircle size={20} weight="fill" className="text-[#dc2626]" />
+                <div className="w-10 h-10 rounded-full bg-[var(--color-error-bg)] flex items-center justify-center flex-shrink-0">
+                  <WarningCircle size={20} weight="fill" className="text-[var(--color-error)]" />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-[var(--color-navy)]">¿Estás seguro?</h3>
@@ -74,7 +74,7 @@ export default function ActivationConfirmationModal({
             <div className="flex gap-3">
               <button
                 onClick={onCancel}
-                className="flex-1 px-4 py-2.5 rounded-lg border border-[var(--color-border)] text-sm font-semibold text-[var(--color-navy)] hover:bg-[var(--color-warm-white)] transition-colors"
+                className="flex-1 px-4 py-2.5 rounded-lg border border-[var(--color-border)] text-sm font-semibold text-[var(--color-navy)] hover:bg-[var(--color-cream)] transition-colors"
               >
                 Cambiar
               </button>
