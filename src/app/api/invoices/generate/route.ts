@@ -3,6 +3,7 @@ export const runtime = 'nodejs'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 import { generateInvoicePDF } from '@/components/pdf/FacturaPDF'
+import { nextDay } from '@/lib/invoice-period'
 
 const UUID_RE   = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const DATE_RE   = /^\d{4}-\d{2}-\d{2}$/
@@ -31,6 +32,11 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Invalid parameters' }, { status: 400 })
   }
 
+  const dayAfterEnd = nextDay(periodEnd)
+  if (!dayAfterEnd) {
+    return Response.json({ error: 'Invalid parameters' }, { status: 400 })
+  }
+
   // ── Lógica de negocio ─────────────────────────────────────────────────────
   const supabase = createAdminClient()
 
@@ -41,7 +47,7 @@ export async function POST(request: Request) {
     .from('orders').select('*, tariffs(name)')
     .eq('agency_id', agencyId)
     .gte('created_at', periodStart)
-    .lte('created_at', periodEnd + 'T23:59:59')
+    .lt('created_at', dayAfterEnd)
     .neq('status', 'cancelled')
 
   if (!orders || orders.length === 0)

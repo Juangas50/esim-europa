@@ -6,6 +6,7 @@ import { toast } from '@/lib/toast'
 import WalletPanel from './WalletPanel'
 import { usd } from '@/lib/wallet'
 import { fmtDateTime } from '@/lib/format'
+import { monthlyInvoicePeriod } from '@/lib/invoice-period'
 
 type Agency = { id: string; name: string; email: string; active: boolean }
 type Tariff = { id: string; name: string; type: string; data_gb: number; validity_days: number | null; badge: string }
@@ -290,14 +291,11 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
             </div>
             <button
               onClick={async () => {
-                const now = new Date()
-                const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split('T')[0]
-                const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).toISOString().split('T')[0]
-                const dueDate = new Date(now.getFullYear(), now.getMonth() + 1, 15).toISOString().split('T')[0]
+                const period = monthlyInvoicePeriod(new Date())
                 const res = await fetch('/api/invoices/generate', {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ agencyId: managing!.id, periodStart: firstDay, periodEnd: lastDay, dueDate }),
+                  body: JSON.stringify({ agencyId: managing!.id, ...period }),
                 })
                 const data = await res.json()
                 if (data.pdfUrl) {
