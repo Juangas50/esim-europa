@@ -10,14 +10,21 @@ function toDateString(d: Date): string {
   return `${d.getFullYear()}-${month}-${day}`
 }
 
-/** Mes en curso (según el calendario de quien factura) y vencimiento el 15 del mes siguiente. */
-export function monthlyInvoicePeriod(now: Date) {
+/**
+ * Mes a facturar según el calendario de quien factura: el que está en curso (monthsAgo = 0) o uno ya cerrado.
+ * Vence el 15 del mes siguiente al período; si esa fecha ya pasó, el próximo 15.
+ */
+export function monthlyInvoicePeriod(now: Date, monthsAgo = 0) {
   const year = now.getFullYear()
-  const month = now.getMonth()
+  const month = now.getMonth() - monthsAgo
+  let due = new Date(year, month + 1, 15)
+  if (due < new Date(year, now.getMonth(), now.getDate())) {
+    due = new Date(year, now.getMonth() + (now.getDate() > 15 ? 1 : 0), 15)
+  }
   return {
     periodStart: toDateString(new Date(year, month, 1)),
     periodEnd: toDateString(new Date(year, month + 1, 0)),
-    dueDate: toDateString(new Date(year, month + 1, 15)),
+    dueDate: toDateString(due),
   }
 }
 

@@ -46,7 +46,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
   const [orderSearch, setOrderSearch] = useState('')
   const [dateFrom, setDateFrom]       = useState('')
   const [dateTo, setDateTo]           = useState('')
-  const [invoicing, setInvoicing]     = useState(false)
+  const [invoicing, setInvoicing]     = useState<number | null>(null) // meses atrás que se está facturando
 
   async function handleManage(agency: Agency) {
     setManaging(agency)
@@ -60,6 +60,27 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
     const [p, o] = await Promise.all([getPricing(agency.id), getAgencyOrders(agency.id)])
     setPricing(p)
     setOrders(o)
+  }
+
+  async function generateInvoice(monthsAgo: number) {
+    setInvoicing(monthsAgo)
+    try {
+      const period = monthlyInvoicePeriod(new Date(), monthsAgo)
+      const res = await fetch('/api/invoices/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ agencyId: managing!.id, ...period }),
+      })
+      const data = await res.json()
+      if (data.pdfUrl) {
+        window.open(data.pdfUrl, '_blank')
+        alert(`Factura ${data.invoice.invoice_ref} generada correctamente`)
+      } else {
+        alert(data.error || 'Error generando factura')
+      }
+    } finally {
+      setInvoicing(null)
+    }
   }
 
   async function handleCreate(e: React.FormEvent) {
@@ -290,32 +311,22 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
             <div style={{ fontSize: 12, color: '#64748B' }}>
               {filteredOrders.length} pedido(s) encontrado(s)
             </div>
-            <button
-              disabled={invoicing}
-              onClick={async () => {
-                setInvoicing(true)
-                try {
-                  const period = monthlyInvoicePeriod(new Date())
-                  const res = await fetch('/api/invoices/generate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ agencyId: managing!.id, ...period }),
-                  })
-                  const data = await res.json()
-                  if (data.pdfUrl) {
-                    window.open(data.pdfUrl, '_blank')
-                    alert(`Factura ${data.invoice.invoice_ref} generada correctamente`)
-                  } else {
-                    alert(data.error || 'Error generando factura')
-                  }
-                } finally {
-                  setInvoicing(false)
-                }
-              }}
-              style={{ background: '#C9973A', color: '#1B2F4E', border: 'none', borderRadius: 8, padding: '8px 16px', fontSize: 12, fontWeight: 700, cursor: invoicing ? 'wait' : 'pointer', opacity: invoicing ? 0.6 : 1, fontFamily: 'inherit' }}
-            >
-              {invoicing ? 'Generando…' : '🧾 Generar factura del mes'}
-            </button>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+              {[1, 0].map(monthsAgo => {
+                const now = new Date()
+                const month = new Date(now.getFullYear(), now.getMonth() - monthsAgo, 1).toLocaleDateString('es-AR', { month: 'long' })
+                return (
+                  <button
+                    key={monthsAgo}
+                    disabled={invoicing !== null}
+                    onClick={() => generateInvoice(monthsAgo)}
+                    style={{ background: monthsAgo ? '#fff' : '#C9973A', color: '#1B2F4E', border: '1px solid #C9973A', borderRadius: 8, padding: '8px 16px', fontSize: 12, fontWeight: 700, cursor: invoicing !== null ? 'wait' : 'pointer', opacity: invoicing !== null ? 0.6 : 1, fontFamily: 'inherit' }}
+                  >
+                    {invoicing === monthsAgo ? 'Generando…' : `🧾 Facturar ${month}${monthsAgo ? '' : ' (en curso)'}`}
+                  </button>
+                )
+              })}
+            </div>
           </div>
 
           {filteredOrders.length === 0 ? (
