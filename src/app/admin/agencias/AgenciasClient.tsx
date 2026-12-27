@@ -137,8 +137,8 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
   if (managing) return (
     <div>
       {/* Header */}
-      <div className="flex flex-col gap-3 mb-5 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-3 flex-1 min-w-0">
+      <div className={`flex flex-col gap-3 mb-5 ${editing ? '' : 'sm:flex-row sm:items-center'}`}>
+        <div className={`flex items-center gap-3 min-w-0 ${editing ? '' : 'flex-1'}`}>
           <button onClick={() => setManaging(null)} style={{ width: 34, height: 34, borderRadius: 9, background: '#fff', border: '1px solid #D8D2C7', color: '#59677C', cursor: 'pointer', fontSize: 18, fontFamily: 'inherit', flexShrink: 0 }}>←</button>
           <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(27,47,78,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}><Glyph e="🏢" size={20} /></div>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -174,7 +174,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
       </div>
 
       {/* Tabs */}
-      <div style={{ display: 'flex', gap: 4, borderBottom: '1px solid #364863', marginBottom: 22 }}>
+      <div style={{ display: 'flex', gap: 4, borderBottom: '1px solid #D8D2C7', marginBottom: 22 }}>
         {[
           { id: 'precios', label: 'Precios' },
           { id: 'wallet', label: 'Wallet' },
@@ -273,10 +273,10 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
             </select>
             <input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)}
               title="Desde"
-              style={{ background: '#fff', border: '1px solid #D8D2C7', borderRadius: 8, padding: '9px 12px', color: dateFrom ? '#fff' : '#59677C', fontSize: 13, outline: 'none', fontFamily: 'inherit' }} />
+              style={{ background: '#fff', border: '1px solid #D8D2C7', borderRadius: 8, padding: '9px 12px', color: dateFrom ? '#17202A' : '#59677C', fontSize: 13, outline: 'none', fontFamily: 'inherit' }} />
             <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)}
               title="Hasta"
-              style={{ background: '#fff', border: '1px solid #D8D2C7', borderRadius: 8, padding: '9px 12px', color: dateTo ? '#fff' : '#59677C', fontSize: 13, outline: 'none', fontFamily: 'inherit' }} />
+              style={{ background: '#fff', border: '1px solid #D8D2C7', borderRadius: 8, padding: '9px 12px', color: dateTo ? '#17202A' : '#59677C', fontSize: 13, outline: 'none', fontFamily: 'inherit' }} />
             {(dateFrom || dateTo) && (
               <button onClick={() => { setDateFrom(''); setDateTo('') }}
                 style={{ background: 'transparent', border: '1px solid #D8D2C7', borderRadius: 8, padding: '9px 12px', color: '#59677C', fontSize: 12, cursor: 'pointer', fontFamily: 'inherit' }}>
@@ -343,7 +343,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
             <div style={{ background: '#FAF7F2', borderRadius: 14, border: '1px solid #D8D2C7', overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 960 }}>
                 <thead>
-                  <tr style={{ borderBottom: '1px solid #364863' }}>
+                  <tr style={{ borderBottom: '1px solid #D8D2C7' }}>
                     {['Ref', 'Cliente', 'Tarifa', 'Fecha y hora', 'Vendedor', 'Agencia paga', 'Vodafone', 'Margen', 'PVP ag.', 'F. Activación', 'Estado'].map(h => (
                       <th key={h} style={{ padding: '11px 16px', textAlign: 'left', fontSize: 10, color: '#59677C', fontWeight: 700, letterSpacing: 0.8, textTransform: 'uppercase' }}>{h}</th>
                     ))}
@@ -353,7 +353,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
                   {filteredOrders.map((o, i) => {
                     const st = STATUSES[o.status] || STATUSES.pending_review
                     return (
-                      <tr key={o.id} style={{ borderBottom: i < filteredOrders.length - 1 ? '1px solid #364863' : 'none' }}>
+                      <tr key={o.id} style={{ borderBottom: i < filteredOrders.length - 1 ? '1px solid #D8D2C7' : 'none' }}>
                         <td style={{ padding: '12px 16px', fontSize: 11, color: '#59677C', fontFamily: 'monospace' }}>{o.order_ref}</td>
                         <td style={{ padding: '12px 16px', fontSize: 13 }}>{o.customer_name} {o.customer_lastname}</td>
                         <td style={{ padding: '12px 16px', fontSize: 13 }}>{o.tariffs?.name}</td>

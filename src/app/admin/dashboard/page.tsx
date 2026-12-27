@@ -102,7 +102,7 @@ export default async function AdminDashboard() {
               )}
               {scheduledToday.length > 0 && (
                 <div style={{ fontSize: 13, color: '#59677C', marginTop: 3 }}>
-                  <strong style={{ color: '#fff' }}>{scheduledToday.length} eSIM(s)</strong> programadas para hoy
+                  <strong style={{ color: '#1B2F4E' }}>{scheduledToday.length} eSIM(s)</strong> programadas para hoy
                 </div>
               )}
             </div>
@@ -140,7 +140,7 @@ export default async function AdminDashboard() {
             <div style={{ background: '#FAF7F2', borderRadius: 12, border: '1px solid #D8D2C7', padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
               <div style={{ fontSize: 26, fontWeight: 800, color: s.color, minWidth: 36 }}>{s.value}</div>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.label}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.3 }}>{s.label}</div>
                 <div style={{ fontSize: 11, color: '#59677C', marginTop: 1 }}>{s.sub}</div>
               </div>
             </div>
@@ -150,7 +150,7 @@ export default async function AdminDashboard() {
 
       {/* ── Últimos pedidos ─────────────────────────────────────────────── */}
       <div style={{ background: '#FAF7F2', borderRadius: 14, border: '1px solid #D8D2C7', overflow: 'hidden' }}>
-        <div style={{ padding: '14px 18px', borderBottom: '1px solid #364863', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ padding: '14px 18px', borderBottom: '1px solid #D8D2C7', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontWeight: 800, fontSize: 14 }}>Últimos pedidos</span>
           <Link href="/admin/pedidos" style={{ color: '#F26B4A', fontSize: 12, fontWeight: 700, textDecoration: 'none' }}>Ver todos →</Link>
         </div>
@@ -163,7 +163,7 @@ export default async function AdminDashboard() {
             <div className="hidden md:block">
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  <tr style={{ borderBottom: '1px solid #364863' }}>
+                  <tr style={{ borderBottom: '1px solid #D8D2C7' }}>
                     {['Referencia', 'Cliente', 'Canal', 'Estado', 'Importe', 'Fecha'].map(h => (
                       <th key={h} style={{ padding: '11px 16px', textAlign: 'left', fontSize: 10, color: '#59677C', fontWeight: 700, letterSpacing: 0.8, textTransform: 'uppercase' }}>{h}</th>
                     ))}
@@ -173,7 +173,7 @@ export default async function AdminDashboard() {
                   {allOrders.slice(0, 10).map((o, i) => {
                     const sc = STATUS_COLORS[o.status] ?? STATUS_COLORS.pending_review
                     return (
-                      <tr key={o.id} style={{ borderBottom: i < 9 ? '1px solid #364863' : 'none' }}>
+                      <tr key={o.id} style={{ borderBottom: i < 9 ? '1px solid #D8D2C7' : 'none' }}>
                         <td style={{ padding: '12px 16px', fontSize: 12, color: '#59677C', fontFamily: 'monospace' }}>{o.order_ref}</td>
                         <td style={{ padding: '12px 16px', fontSize: 13 }}>{o.customer_name} {o.customer_lastname}</td>
                         <td style={{ padding: '12px 16px' }}>
@@ -196,7 +196,7 @@ export default async function AdminDashboard() {
             </div>
 
             {/* Mobile: cards */}
-            <div className="md:hidden divide-y divide-[#364863]">
+            <div className="md:hidden divide-y divide-[#D8D2C7]">
               {allOrders.slice(0, 8).map(o => {
                 const sc = STATUS_COLORS[o.status] ?? STATUS_COLORS.pending_review
                 const isPending = o.status === 'paid' || o.status === 'pending_review'
@@ -217,7 +217,7 @@ export default async function AdminDashboard() {
                           </span>
                           <span style={{ fontSize: 11, color: '#59677C' }}>{new Date(o.created_at).toLocaleDateString('es-AR')}</span>
                         </div>
-                        <span style={{ fontSize: 13, fontWeight: 800, color: isPending ? '#F26B4A' : '#fff' }}>
+                        <span style={{ fontSize: 13, fontWeight: 800, color: isPending ? '#F26B4A' : '#1B2F4E' }}>
                           US${o.pvp_at_time.toFixed(2)}
                         </span>
                       </div>

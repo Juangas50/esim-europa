@@ -586,7 +586,7 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
               <div style={{
                 background: '#FAF7F2', border: '1px solid #D8D2C7', borderRadius: 16,
                 width: '100%', maxWidth: '700px', maxHeight: '90vh',
-                display: 'flex', flexDirection: 'column',
+                display: 'flex', flexDirection: 'column', overflow: 'hidden',
                 boxShadow: '0 20px 60px rgba(0,0,0,0.15)',
               }}>
                 {/* Header sticky */}
@@ -666,7 +666,7 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                 )}
               </div>
             ))}
-            <div style={{ borderTop: '1px solid #364863', paddingTop: 14, marginTop: 4 }}>
+            <div style={{ borderTop: '1px solid #D8D2C7', paddingTop: 14, marginTop: 4 }}>
               <div style={{ fontSize: 11, color: '#59677C', marginBottom: 8 }}>Estado actual</div>
               <span style={{ background: STATUSES[selected.status]?.bg, color: STATUSES[selected.status]?.color, borderRadius: 6, padding: '4px 12px', fontSize: 12, fontWeight: 700 }}>
                 {STATUSES[selected.status]?.label}
@@ -675,14 +675,14 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
 
             {/* ── Cadena(s) guardada(s) + reenvío — qr_sent ── */}
             {selected.status === 'qr_sent' && (selected.activation_string || selected.group_count > 1) && (
-              <div style={{ borderTop: '1px solid #364863', paddingTop: 14, marginTop: 14 }}>
+              <div style={{ borderTop: '1px solid #D8D2C7', paddingTop: 14, marginTop: 14 }}>
                 <div style={{ fontSize: 11, color: '#59677C', marginBottom: 6 }}>Cadena de activación enviada</div>
-                <div style={{ background: '#1B2F4E', border: '1px solid #364863', borderRadius: 8, padding: '8px 10px', fontSize: 10, fontFamily: 'monospace', color: '#C9973A', wordBreak: 'break-all', lineHeight: 1.6 }}>
+                <div style={{ background: '#fff', border: '1px solid #D8D2C7', borderRadius: 8, padding: '8px 10px', fontSize: 10, fontFamily: 'monospace', color: '#17202A', wordBreak: 'break-all', lineHeight: 1.6 }}>
                   {selected.activation_string}
                 </div>
                 {selected.confirmation_code && (
                   <div style={{ marginTop: 6, fontSize: 11, color: '#59677C' }}>
-                    Código: <span style={{ fontFamily: 'monospace', color: '#fff', letterSpacing: 3 }}>{selected.confirmation_code}</span>
+                    Código: <span style={{ fontFamily: 'monospace', color: '#1B2F4E', letterSpacing: 3 }}>{selected.confirmation_code}</span>
                   </div>
                 )}
 
@@ -704,9 +704,9 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                           placeholder={selected.customer_email}
                           style={{
                             width: '100%', boxSizing: 'border-box',
-                            background: '#1B2F4E', borderRadius: 8, padding: '8px 10px', color: '#fff',
+                            background: '#fff', borderRadius: 8, padding: '8px 10px', color: '#17202A',
                             fontSize: 12, fontFamily: 'inherit', outline: 'none',
-                            border: `1px solid ${resendEmail && resendEmail !== selected.customer_email ? '#92580A' : '#364863'}`,
+                            border: `1px solid ${resendEmail && resendEmail !== selected.customer_email ? '#92580A' : '#D8D2C7'}`,
                           }}
                         />
                         {resendEmail && resendEmail !== selected.customer_email && (
@@ -725,8 +725,8 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                         onClick={handleResend}
                         disabled={resending}
                         style={{
-                          width: '100%', padding: '9px 0', borderRadius: 8, border: '1px solid #C9973A',
-                          background: 'transparent', color: resending ? '#555' : '#C9973A',
+                          width: '100%', padding: '9px 0', borderRadius: 8, border: '1px solid #1B2F4E',
+                          background: 'transparent', color: resending ? '#59677C' : '#1B2F4E',
                           fontWeight: 700, fontSize: 12, cursor: resending ? 'not-allowed' : 'pointer',
                           fontFamily: 'inherit',
                         }}
@@ -741,7 +741,7 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
 
             {/* ── Formulario entrega eSIM — permite entrega en estados "tramitar" ──── */}
             {(selected.status === 'pending_review' || selected.status === 'paid' || selected.status === 'scheduled' || selected.status === 'in_management') && (
-              <div style={{ borderTop: '1px solid #364863', paddingTop: 16, marginTop: 16 }}>
+              <div style={{ borderTop: '1px solid #D8D2C7', paddingTop: 16, marginTop: 16 }}>
                 <div style={{ fontSize: 11, color: '#F26B4A', fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', marginBottom: 12 }}>
                   {selected.group_count > 1 ? `Entregar ${selected.group_count} eSIMs` : 'Entregar eSIM'}
                 </div>
@@ -758,7 +758,7 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                       <div style={{ marginBottom: 14 }}>
                         <div style={{ fontSize: 11, color: '#59677C', marginBottom: 5 }}>Email del cliente</div>
                         <input value={deliverEmail} onChange={e => { setDeliverEmail(e.target.value); setGroupError(null) }} type="email"
-                          style={{ width: '100%', boxSizing: 'border-box', background: '#1B2F4E', border: `1px solid ${deliverEmail && deliverEmail !== selected.customer_email ? '#92580A' : '#364863'}`, borderRadius: 8, padding: '8px 10px', color: '#fff', fontSize: 12, fontFamily: 'inherit', outline: 'none' }} />
+                          style={{ width: '100%', boxSizing: 'border-box', background: '#fff', border: `1px solid ${deliverEmail && deliverEmail !== selected.customer_email ? '#92580A' : '#D8D2C7'}`, borderRadius: 8, padding: '8px 10px', color: '#17202A', fontSize: 12, fontFamily: 'inherit', outline: 'none' }} />
                         {deliverEmail && deliverEmail !== selected.customer_email && (
                           <div style={{ fontSize: 10, color: '#92580A', marginTop: 4 }}>Email diferente al registrado</div>
                         )}
@@ -772,15 +772,15 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                         const validCode = validateConfirmationCode(code)
                         const slotOk = parsedAct.ok && validCode
                         return (
-                          <div key={o.id} style={{ background: slotOk ? 'rgba(31,138,76,0.06)' : '#1B2F4E', border: `1px solid ${slotOk ? 'rgba(31,138,76,0.3)' : '#364863'}`, borderRadius: 10, padding: 12, marginBottom: 10 }}>
+                          <div key={o.id} style={{ background: slotOk ? 'rgba(31,138,76,0.06)' : '#fff', border: `1px solid ${slotOk ? 'rgba(31,138,76,0.3)' : '#D8D2C7'}`, borderRadius: 10, padding: 12, marginBottom: 10 }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                               <span style={{ fontSize: 11, fontWeight: 700, color: slotOk ? '#187A42' : '#F26B4A' }}>eSIM {idx + 1} de {selected.group_count}</span>
                               <span style={{ fontSize: 10, fontFamily: 'monospace', color: '#F26B4A' }}>{o.order_ref}</span>
                             </div>
                             <input value={act} onChange={e => { setGroupActivations(p => ({ ...p, [o.id]: e.target.value })); setGroupError(null) }}
-                              placeholder="1$servidor$CÓDIGO" style={{ width: '100%', boxSizing: 'border-box', background: '#1B2F4E', border: `1px solid ${act && !parsedAct.ok ? '#C62828' : act && parsedAct.ok ? '#187A42' : '#364863'}`, borderRadius: 7, padding: '7px 9px', color: '#fff', fontSize: 11, fontFamily: 'monospace', outline: 'none', marginBottom: 6 }} />
+                              placeholder="1$servidor$CÓDIGO" style={{ width: '100%', boxSizing: 'border-box', background: '#fff', border: `1px solid ${act && !parsedAct.ok ? '#C62828' : act && parsedAct.ok ? '#187A42' : '#D8D2C7'}`, borderRadius: 7, padding: '7px 9px', color: '#17202A', fontSize: 11, fontFamily: 'monospace', outline: 'none', marginBottom: 6 }} />
                             <input value={code} onChange={e => { setGroupCodes(p => ({ ...p, [o.id]: e.target.value })); setGroupError(null) }}
-                              placeholder="Código (4-8 dígitos)" maxLength={8} style={{ width: '100%', boxSizing: 'border-box', background: '#1B2F4E', border: `1px solid ${code && !validCode ? '#C62828' : code && validCode ? '#187A42' : '#364863'}`, borderRadius: 7, padding: '7px 9px', color: '#fff', fontSize: 12, fontFamily: 'monospace', letterSpacing: 3, outline: 'none' }} />
+                              placeholder="Código (4-8 dígitos)" maxLength={8} style={{ width: '100%', boxSizing: 'border-box', background: '#fff', border: `1px solid ${code && !validCode ? '#C62828' : code && validCode ? '#187A42' : '#D8D2C7'}`, borderRadius: 7, padding: '7px 9px', color: '#17202A', fontSize: 12, fontFamily: 'monospace', letterSpacing: 3, outline: 'none' }} />
                           </div>
                         )
                       })}
@@ -796,7 +796,7 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                             </div>
                             {groupError && <div style={{ background: 'rgba(198,40,40,0.1)', border: '1px solid rgba(198,40,40,0.3)', borderRadius: 8, padding: '10px 12px', fontSize: 12, color: '#C62828', marginBottom: 10 }}>{groupError}</div>}
                             <button onClick={handleGroupDeliver} disabled={!allReady || groupDelivering}
-                              style={{ width: '100%', padding: '10px 0', borderRadius: 8, border: 'none', background: allReady && !groupDelivering ? '#F26B4A' : '#364863', color: allReady && !groupDelivering ? '#fff' : '#555', fontWeight: 700, fontSize: 13, cursor: allReady && !groupDelivering ? 'pointer' : 'not-allowed', fontFamily: 'inherit' }}>
+                              style={{ width: '100%', padding: '10px 0', borderRadius: 8, border: 'none', background: allReady && !groupDelivering ? '#F26B4A' : '#D8D2C7', color: allReady && !groupDelivering ? '#1B2F4E' : '#59677C', fontWeight: 700, fontSize: 13, cursor: allReady && !groupDelivering ? 'pointer' : 'not-allowed', fontFamily: 'inherit' }}>
                               {groupDelivering ? 'Generando QRs...' : `Generar y enviar ${selected.group_count} eSIMs →`}
                             </button>
                           </>
@@ -825,9 +825,9 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                         placeholder={selected.customer_email}
                         style={{
                           width: '100%', boxSizing: 'border-box',
-                          background: '#1B2F4E', borderRadius: 8, padding: '8px 10px', color: '#fff',
+                          background: '#fff', borderRadius: 8, padding: '8px 10px', color: '#17202A',
                           fontSize: 12, fontFamily: 'inherit', outline: 'none',
-                          border: `1px solid ${deliverEmail && deliverEmail !== selected.customer_email ? '#92580A' : '#364863'}`,
+                          border: `1px solid ${deliverEmail && deliverEmail !== selected.customer_email ? '#92580A' : '#D8D2C7'}`,
                         }}
                       />
                       {deliverEmail && deliverEmail !== selected.customer_email && (
@@ -846,8 +846,8 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                         placeholder="1$servidor$CÓDIGO"
                         style={{
                           width: '100%', boxSizing: 'border-box',
-                          background: '#1B2F4E', border: `1px solid ${activation && !activationParsed.ok ? '#C62828' : activation && activationParsed.ok ? '#187A42' : '#364863'}`,
-                          borderRadius: 8, padding: '8px 10px', color: '#fff',
+                          background: '#fff', border: `1px solid ${activation && !activationParsed.ok ? '#C62828' : activation && activationParsed.ok ? '#187A42' : '#D8D2C7'}`,
+                          borderRadius: 8, padding: '8px 10px', color: '#17202A',
                           fontSize: 11, fontFamily: 'monospace', outline: 'none',
                         }}
                       />
@@ -873,8 +873,8 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                         maxLength={8}
                         style={{
                           width: '100%', boxSizing: 'border-box',
-                          background: '#1B2F4E', border: `1px solid ${confirmation && !confirmationValid ? '#C62828' : confirmation && confirmationValid ? '#187A42' : '#364863'}`,
-                          borderRadius: 8, padding: '8px 10px', color: '#fff',
+                          background: '#fff', border: `1px solid ${confirmation && !confirmationValid ? '#C62828' : confirmation && confirmationValid ? '#187A42' : '#D8D2C7'}`,
+                          borderRadius: 8, padding: '8px 10px', color: '#17202A',
                           fontSize: 13, fontFamily: 'monospace', letterSpacing: 4, outline: 'none',
                         }}
                       />
@@ -895,8 +895,8 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
                       disabled={!canDeliver}
                       style={{
                         width: '100%', padding: '10px 0', borderRadius: 8, border: 'none',
-                        background: canDeliver ? '#F26B4A' : '#364863',
-                        color: canDeliver ? '#fff' : '#555',
+                        background: canDeliver ? '#F26B4A' : '#D8D2C7',
+                        color: canDeliver ? '#1B2F4E' : '#59677C',
                         fontWeight: 700, fontSize: 13, cursor: canDeliver ? 'pointer' : 'not-allowed',
                         fontFamily: 'inherit', transition: 'background 0.15s',
                       }}
@@ -918,9 +918,9 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
       {/* Modal de confirmación para pedidos programados */}
       {showScheduledWarning && selected && selected.activation_date && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-          <div style={{ background: '#1B2F4E', border: '1px solid #364863', borderRadius: 12, padding: 24, maxWidth: 400, textAlign: 'center' }}>
+          <div style={{ background: '#fff', border: '1px solid #D8D2C7', borderRadius: 12, padding: 24, maxWidth: 400, textAlign: 'center' }}>
             <div style={{ fontSize: 24, marginBottom: 16 }}><Glyph e="⚠️" size={20} /></div>
-            <h3 style={{ fontSize: 16, fontWeight: 800, marginBottom: 12, color: '#fff' }}>Cuidado</h3>
+            <h3 style={{ fontSize: 16, fontWeight: 800, marginBottom: 12, color: '#1B2F4E' }}>Cuidado</h3>
             <p style={{ color: '#59677C', fontSize: 14, marginBottom: 16, lineHeight: 1.6 }}>
               Aún no es la fecha programada de esta eSIM
               <br />
@@ -931,11 +931,11 @@ export default function PedidosClient({ orders: initial }: { orders: UnifiedOrde
             </p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
               <button onClick={() => setShowScheduledWarning(false)}
-                style={{ padding: '10px 20px', borderRadius: 8, border: '1px solid #364863', background: 'transparent', color: '#59677C', cursor: 'pointer', fontSize: 13, fontWeight: 700, fontFamily: 'inherit' }}>
+                style={{ padding: '10px 20px', borderRadius: 8, border: '1px solid #D8D2C7', background: 'transparent', color: '#59677C', cursor: 'pointer', fontSize: 13, fontWeight: 700, fontFamily: 'inherit' }}>
                 Cancelar
               </button>
               <button onClick={() => executeDeliver()}
-                style={{ padding: '10px 20px', borderRadius: 8, border: 'none', background: '#F26B4A', color: '#fff', cursor: 'pointer', fontSize: 13, fontWeight: 700, fontFamily: 'inherit' }}>
+                style={{ padding: '10px 20px', borderRadius: 8, border: 'none', background: '#F26B4A', color: '#1B2F4E', cursor: 'pointer', fontSize: 13, fontWeight: 700, fontFamily: 'inherit' }}>
                 Continuar
               </button>
             </div>

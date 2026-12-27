@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
   colTotal: { flex: 1, textAlign: 'right' },
   totalSection: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 8 },
   totalBox: { backgroundColor: '#1B2F4E', padding: 16, borderRadius: 6, minWidth: 200, alignItems: 'flex-end' },
-  totalLabel: { fontSize: 10, color: '#59677C', marginBottom: 4 },
+  totalLabel: { fontSize: 10, color: '#FAF7F2', marginBottom: 4 },
   totalAmount: { fontSize: 24, fontFamily: 'Helvetica-Bold', color: '#F26B4A' },
   footer: { position: 'absolute', bottom: 30, left: 40, right: 40, borderTop: '1px solid #D8D2C7', paddingTop: 12, flexDirection: 'row', justifyContent: 'space-between' },
   footerText: { fontSize: 9, color: '#8F97A3' },

@@ -40,67 +40,69 @@ function CookiesES() {
       </Section>
 
       <Section title="Cookies que utilizamos">
-        <table>
-          <thead>
-            <tr>
-              <th>Nombre</th>
-              <th>Tipo</th>
-              <th>Duración</th>
-              <th>Finalidad</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <code>NEXT_LOCALE</code>
-              </td>
-              <td>Técnica</td>
-              <td>1 año</td>
-              <td>Recordar el idioma seleccionado (ES / PT)</td>
-            </tr>
-            <tr>
-              <td>
-                <code>ruta34_cookie_consent</code>
-              </td>
-              <td>Técnica</td>
-              <td>1 año</td>
-              <td>Guardar tu decisión sobre el consentimiento de cookies</td>
-            </tr>
-            <tr>
-              <td>
-                <code>_ga</code>, <code>_ga_*</code>
-              </td>
-              <td>Analítica</td>
-              <td>2 años</td>
-              <td>
-                Google Analytics: medir visitas y comportamiento de usuario de forma anónima. Solo
-                se activan con tu consentimiento.
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <code>_fbp</code>, <code>_fbc</code>
-              </td>
-              <td>Publicitaria</td>
-              <td>90 días</td>
-              <td>
-                Meta Pixel: medir conversiones y la eficacia de la publicidad. Solo se activan con
-                tu consentimiento.
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <code>ruta34_attribution</code>
-              </td>
-              <td>Atribución</td>
-              <td>90 días</td>
-              <td>
-                Recordar el origen de la visita (por ejemplo, un enlace de colaboración) hasta la
-                compra. No es accesible desde el navegador.
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Cookies">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Tipo</th>
+                <th>Duración</th>
+                <th>Finalidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>NEXT_LOCALE</code>
+                </td>
+                <td>Técnica</td>
+                <td>1 año</td>
+                <td>Recordar el idioma seleccionado (ES / PT)</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>ruta34_cookie_consent</code>
+                </td>
+                <td>Técnica</td>
+                <td>1 año</td>
+                <td>Guardar tu decisión sobre el consentimiento de cookies</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>_ga</code>, <code>_ga_*</code>
+                </td>
+                <td>Analítica</td>
+                <td>2 años</td>
+                <td>
+                  Google Analytics: medir visitas y comportamiento de usuario de forma anónima. Solo
+                  se activan con tu consentimiento.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>_fbp</code>, <code>_fbc</code>
+                </td>
+                <td>Publicitaria</td>
+                <td>90 días</td>
+                <td>
+                  Meta Pixel: medir conversiones y la eficacia de la publicidad. Solo se activan con
+                  tu consentimiento.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>ruta34_attribution</code>
+                </td>
+                <td>Atribución</td>
+                <td>90 días</td>
+                <td>
+                  Recordar el origen de la visita (por ejemplo, un enlace de colaboración) hasta la
+                  compra. No es accesible desde el navegador.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </Section>
 
       <Section title="Cookies técnicas (necesarias)">
@@ -195,67 +197,69 @@ function CookiesPT() {
       </Section>
 
       <Section title="Cookies que utilizamos">
-        <table>
-          <thead>
-            <tr>
-              <th>Nome</th>
-              <th>Tipo</th>
-              <th>Duração</th>
-              <th>Finalidade</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <code>NEXT_LOCALE</code>
-              </td>
-              <td>Técnico</td>
-              <td>1 ano</td>
-              <td>Lembrar o idioma selecionado (ES / PT)</td>
-            </tr>
-            <tr>
-              <td>
-                <code>ruta34_cookie_consent</code>
-              </td>
-              <td>Técnico</td>
-              <td>1 ano</td>
-              <td>Salvar sua decisão sobre o consentimento de cookies</td>
-            </tr>
-            <tr>
-              <td>
-                <code>_ga</code>, <code>_ga_*</code>
-              </td>
-              <td>Analítico</td>
-              <td>2 anos</td>
-              <td>
-                Google Analytics: medir visitas e comportamento do usuário de forma anônima.
-                Ativados somente com seu consentimento.
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <code>_fbp</code>, <code>_fbc</code>
-              </td>
-              <td>Publicitário</td>
-              <td>90 dias</td>
-              <td>
-                Meta Pixel: medir conversões e a eficácia da publicidade. Ativados somente com seu
-                consentimento.
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <code>ruta34_attribution</code>
-              </td>
-              <td>Atribuição</td>
-              <td>90 dias</td>
-              <td>
-                Lembrar a origem da visita (por exemplo, um link de colaboração) até a compra. Não
-                é acessível pelo navegador.
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Cookies">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Duração</th>
+                <th>Finalidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>NEXT_LOCALE</code>
+                </td>
+                <td>Técnico</td>
+                <td>1 ano</td>
+                <td>Lembrar o idioma selecionado (ES / PT)</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>ruta34_cookie_consent</code>
+                </td>
+                <td>Técnico</td>
+                <td>1 ano</td>
+                <td>Salvar sua decisão sobre o consentimento de cookies</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>_ga</code>, <code>_ga_*</code>
+                </td>
+                <td>Analítico</td>
+                <td>2 anos</td>
+                <td>
+                  Google Analytics: medir visitas e comportamento do usuário de forma anônima.
+                  Ativados somente com seu consentimento.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>_fbp</code>, <code>_fbc</code>
+                </td>
+                <td>Publicitário</td>
+                <td>90 dias</td>
+                <td>
+                  Meta Pixel: medir conversões e a eficácia da publicidade. Ativados somente com seu
+                  consentimento.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>ruta34_attribution</code>
+                </td>
+                <td>Atribuição</td>
+                <td>90 dias</td>
+                <td>
+                  Lembrar a origem da visita (por exemplo, um link de colaboração) até a compra. Não
+                  é acessível pelo navegador.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </Section>
 
       <Section title="Cookies técnicos (necessários)">

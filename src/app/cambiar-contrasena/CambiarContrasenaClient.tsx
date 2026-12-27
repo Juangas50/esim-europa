@@ -94,7 +94,7 @@ export default function CambiarContrasenaBienvenidaClient({ userName }: { userNa
       >
         {/* Header */}
         <div style={{ marginBottom: 32, textAlign: 'center' }}>
-          <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}><Logo variant="negative" className="h-10" /></div>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}><Logo className="h-10" /></div>
           <h1 style={{ fontSize: 24, fontWeight: 800, color: '#1B2F4E', margin: '0 0 8px' }}>
             ¡Bienvenido, {userName}!
           </h1>
