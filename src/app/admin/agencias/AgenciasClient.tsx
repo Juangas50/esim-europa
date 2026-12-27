@@ -46,6 +46,7 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
   const [orderSearch, setOrderSearch] = useState('')
   const [dateFrom, setDateFrom]       = useState('')
   const [dateTo, setDateTo]           = useState('')
+  const [invoicing, setInvoicing]     = useState(false)
 
   async function handleManage(agency: Agency) {
     setManaging(agency)
@@ -290,26 +291,30 @@ export default function AgenciasClient({ agencies: initial, tariffs }: { agencie
               {filteredOrders.length} pedido(s) encontrado(s)
             </div>
             <button
+              disabled={invoicing}
               onClick={async () => {
-                const period = monthlyInvoicePeriod(new Date())
-                const res = await fetch('/api/invoices/generate', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ agencyId: managing!.id, ...period }),
-                })
-                const data = await res.json()
-                if (data.pdfUrl) {
-                  window.open(data.pdfUrl, '_blank')
-                  alert(`Factura ${data.invoice.invoice_ref} generada correctamente`)
-                } else if (data.error?.includes('duplicate key') || data.error?.includes('unique')) {
-                  alert('Ya existe una factura para este período. No se puede facturar dos veces el mismo mes.')
-                } else {
-                  alert(data.error || 'Error generando factura')
+                setInvoicing(true)
+                try {
+                  const period = monthlyInvoicePeriod(new Date())
+                  const res = await fetch('/api/invoices/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ agencyId: managing!.id, ...period }),
+                  })
+                  const data = await res.json()
+                  if (data.pdfUrl) {
+                    window.open(data.pdfUrl, '_blank')
+                    alert(`Factura ${data.invoice.invoice_ref} generada correctamente`)
+                  } else {
+                    alert(data.error || 'Error generando factura')
+                  }
+                } finally {
+                  setInvoicing(false)
                 }
               }}
-              style={{ background: '#C9973A', color: '#1B2F4E', border: 'none', borderRadius: 8, padding: '8px 16px', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
+              style={{ background: '#C9973A', color: '#1B2F4E', border: 'none', borderRadius: 8, padding: '8px 16px', fontSize: 12, fontWeight: 700, cursor: invoicing ? 'wait' : 'pointer', opacity: invoicing ? 0.6 : 1, fontFamily: 'inherit' }}
             >
-              🧾 Generar factura del mes
+              {invoicing ? 'Generando…' : '🧾 Generar factura del mes'}
             </button>
           </div>
 
