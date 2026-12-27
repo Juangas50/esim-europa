@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import Logo from "@/components/ui/Logo";
 import {
@@ -11,9 +12,11 @@ import {
 } from "@/components/help";
 
 export default function IPhoneInstallPage() {
+  const t = useTranslations("help.iphone");
+  const tc = useTranslations("help.common");
   const breadcrumbItems = [
-    { label: "Centro de Ayuda", href: "/help" },
-    { label: "Instalar", href: "/help/install/iphone" },
+    { label: tc("center"), href: "/help" },
+    { label: tc("install"), href: "/help/install/iphone" },
     { label: "iPhone" },
   ];
 
@@ -28,8 +31,8 @@ export default function IPhoneInstallPage() {
 
       {/* Hero */}
       <HelpHero
-        title="Instalá tu eSIM en iPhone"
-        subtitle="Solo necesitás dos minutos."
+        title={t("heroTitle")}
+        subtitle={t("heroSubtitle")}
         imageSrc="/images/v2/estacion-senior.jpg"
         imageAlt="iPhone eSIM installation"
       />
@@ -47,13 +50,11 @@ export default function IPhoneInstallPage() {
           className="mb-16"
         >
           <p className="text-lg text-[var(--color-ink-2)] leading-relaxed max-w-2xl">
-            Esta guía te muestra paso a paso cómo instalar y activar tu eSIM en
-            tu iPhone. El proceso es sencillo y toma apenas unos minutos.
+            {t("intro")}
           </p>
           <div className="mt-8 p-6 rounded-2xl bg-[var(--color-coral)]/5 border border-[var(--color-coral)]/20">
             <p className="text-sm text-[var(--color-navy)] font-semibold">
-              ℹ️ Requisitos: Tu iPhone debe estar actualizado a iOS 16.1 o
-              superior.
+              {t("requirements")}
             </p>
           </div>
         </motion.div>
@@ -62,47 +63,47 @@ export default function IPhoneInstallPage() {
         <div className="space-y-16 mb-20">
           <HelpStep
             number={1}
-            title="Abre Configuración"
-            description="Accedé a la aplicación de Configuración en tu iPhone. Buscá la opción de Datos celulares o Planes celulares."
+            title={t("step1Title")}
+            description={t("step1Desc")}
             imageSrc="/images/help-iphone-step-1.png"
-            imageAlt="Paso 1: Abrir Configuración - pantalla de Ajustes del iPhone"
-            tip="Si no ves la opción de eSIM, asegúrate de que tu iPhone sea compatible."
+            imageAlt={t("step1Alt")}
+            tip={t("step1Tip")}
           />
 
           <HelpStep
             number={2}
-            title="Selecciona 'Agregar plan celular'"
-            description="En el menú de datos celulares, toca en 'Agregar plan celular' o 'Crear plan celular', según tu versión de iOS."
+            title={t("step2Title")}
+            description={t("step2Desc")}
             imageSrc="/images/help-iphone-step-2.png"
-            imageAlt="Paso 2: Agregar plan - menú de Datos celulares"
+            imageAlt={t("step2Alt")}
           />
 
           <HelpStep
             number={3}
-            title="Escanea el código QR"
-            description="Tu iPhone te pedirá que escanees el código QR que recibiste por email. Coloca la cámara frente al código y espera a que se reconozca automáticamente."
+            title={t("step3Title")}
+            description={t("step3Desc")}
             imageSrc="/images/help-iphone-step-3.png"
-            imageAlt="Paso 3: Escanear QR - pantalla de escaneo"
-            tip="Mantén el código QR bien iluminado para que se escanee correctamente."
-            warning="No compartas tu código QR con otras personas. Es personal y único."
+            imageAlt={t("step3Alt")}
+            tip={t("step3Tip")}
+            warning={t("step3Warning")}
           />
 
           <HelpStep
             number={4}
-            title="Configura tu plan"
-            description="Sigue las instrucciones que aparecen en pantalla. Selecciona si deseas usar esta eSIM como plan principal o alternativo."
+            title={t("step4Title")}
+            description={t("step4Desc")}
             imageSrc="/images/help-iphone-step-4.png"
-            imageAlt="Paso 4: Configurar plan - seleccionar plan principal"
-            tip="Puedes cambiar las configuraciones después en cualquier momento desde Configuración."
+            imageAlt={t("step4Alt")}
+            tip={t("step4Tip")}
           />
 
           <HelpStep
             number={5}
-            title="¡Listo! Prendé los datos al llegar"
-            description="Tu eSIM está instalada y tus días de plan ya corren desde que la recibiste. Cuando llegues a destino, activa los datos móviles en Configuración y comienza a navegar."
+            title={t("step5Title")}
+            description={t("step5Desc")}
             imageSrc="/images/help-iphone-step-5.png"
-            imageAlt="Paso 5: Activación completada - eSIM activa"
-            tip="Desactiva el roaming si estás en una zona con costos adicionales."
+            imageAlt={t("step5Alt")}
+            tip={t("step5Tip")}
           />
         </div>
 
@@ -114,23 +115,23 @@ export default function IPhoneInstallPage() {
           className="mb-16"
         >
           <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
-            Consejos útiles
+            {t("tipsTitle")}
           </h3>
           <div className="space-y-4">
             <TipCard
               variant="tip"
-              title="Consejo"
-              description="Antes de viajar, asegúrate de tener internet en tu iPhone para descargar el plan celular de RUTA34."
+              title={tc("tip")}
+              description={t("tipBeforeTravel")}
             />
             <TipCard
               variant="tip"
-              title="Consejo"
-              description="Puedes usar dos números de teléfono simultáneamente: uno en la eSIM y otro en tu tarjeta SIM tradicional."
+              title={tc("tip")}
+              description={t("tipTwoNumbers")}
             />
             <TipCard
               variant="warning"
-              title="Importante"
-              description="No borres tu eSIM si aún no la has activado. Algunos errores pueden requerir reinstalarla."
+              title={tc("important")}
+              description={t("tipDontDelete")}
             />
           </div>
         </motion.div>
@@ -143,39 +144,33 @@ export default function IPhoneInstallPage() {
           className="mb-16"
         >
           <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
-            Preguntas frecuentes
+            {tc("faqTitle")}
           </h3>
           <div className="space-y-4">
             <div className="p-6 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="font-bold text-[var(--color-navy)] mb-2">
-                ¿Mi iPhone es compatible?
+                {t("faq1Q")}
               </h4>
               <p className="text-[var(--color-ink-2)] text-sm">
-                Los iPhones compatibles incluyen: iPhone XS, XS Max, XR y
-                posteriores. Todos los modelos de iPhone 11 y más nuevos son
-                totalmente compatibles.
+                {t("faq1A")}
               </p>
             </div>
 
             <div className="p-6 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="font-bold text-[var(--color-navy)] mb-2">
-                ¿Qué pasa con mi número actual?
+                {t("faq2Q")}
               </h4>
               <p className="text-[var(--color-ink-2)] text-sm">
-                Puedes mantener ambos activos. Tu número original seguirá
-                funcionando en la tarjeta SIM física, mientras que la eSIM te
-                da un nuevo número para usar en el destino.
+                {t("faq2A")}
               </p>
             </div>
 
             <div className="p-6 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="font-bold text-[var(--color-navy)] mb-2">
-                ¿Puedo cambiar de plan después?
+                {t("faq3Q")}
               </h4>
               <p className="text-[var(--color-ink-2)] text-sm">
-                Sí, puedes cambiar la configuración de tu eSIM en cualquier
-                momento desde Configuración. También puedes eliminarla e
-                instalar otra si es necesario.
+                {t("faq3A")}
               </p>
             </div>
           </div>
@@ -188,11 +183,11 @@ export default function IPhoneInstallPage() {
       {/* Footer */}
       <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>Pago 100% seguro</span>
+          <span>{tc("securePayment")}</span>
           <span>•</span>
-          <span>Tus datos protegidos</span>
+          <span>{tc("dataProtected")}</span>
           <span>•</span>
-          <span>Soporte L-S 8 a 21 h (ES)</span>
+          <span>{tc("supportHours")}</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

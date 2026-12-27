@@ -31,7 +31,7 @@ export async function GET(request: Request) {
       orderRef: 'ORD-2026-07-001',
       planName: 'Europa 10 GB',
       planGB: 10,
-      planDays: 30,
+      planDays: 28,
       planType: 'prepago' as const,
       amountUSD: 29.99
     },
@@ -46,7 +46,7 @@ export async function GET(request: Request) {
       orderRef: 'ORD-2026-07-001',
       planName: 'Europa 10 GB',
       planGB: 10,
-      planDays: 30,
+      planDays: 28,
       planType: 'prepago' as const,
       activationString: '1$eu-prod$ABC123DEF456',
       confirmationCode: '628471',
@@ -58,7 +58,7 @@ export async function GET(request: Request) {
       totalCount: 3,
       planName: 'Europa 10 GB',
       planGB: 10,
-      planDays: 30,
+      planDays: 28,
       planType: 'prepago' as const,
       amountUSD: 89.97,
       esims: [

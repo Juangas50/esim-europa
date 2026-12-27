@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import Logo from "@/components/ui/Logo";
 import {
@@ -11,9 +12,11 @@ import {
 } from "@/components/help";
 
 export default function AndroidInstallPage() {
+  const t = useTranslations("help.android");
+  const tc = useTranslations("help.common");
   const breadcrumbItems = [
-    { label: "Centro de Ayuda", href: "/help" },
-    { label: "Instalar", href: "/help/install/android" },
+    { label: tc("center"), href: "/help" },
+    { label: tc("install"), href: "/help/install/android" },
     { label: "Android" },
   ];
 
@@ -28,8 +31,8 @@ export default function AndroidInstallPage() {
 
       {/* Hero */}
       <HelpHero
-        title="Instalá tu eSIM en Android"
-        subtitle="Funciona con Samsung, Google Pixel, Xiaomi y más."
+        title={t("heroTitle")}
+        subtitle={t("heroSubtitle")}
         imageSrc="/images/help-android-hero.png"
         imageAlt="Android device showing eSIM installation screen"
       />
@@ -47,14 +50,11 @@ export default function AndroidInstallPage() {
           className="mb-16"
         >
           <p className="text-lg text-[var(--color-ink-2)] leading-relaxed max-w-2xl">
-            Guía completa para instalar tu eSIM RUTA34 en tu teléfono Android.
-            Compatible con Samsung Galaxy, Google Pixel, Xiaomi, Motorola, OnePlus
-            y muchos más.
+            {t("intro")}
           </p>
           <div className="mt-8 p-6 rounded-2xl bg-[var(--color-coral)]/5 border border-[var(--color-coral)]/20">
             <p className="text-sm text-[var(--color-navy)] font-semibold">
-              ℹ️ Requisitos: Tu teléfono debe tener Android 9.0 o superior y soporte
-              para eSIM.
+              {t("requirements")}
             </p>
           </div>
         </motion.div>
@@ -67,7 +67,7 @@ export default function AndroidInstallPage() {
           className="mb-16"
         >
           <h3 className="text-2xl font-bold text-[var(--color-navy)] mb-6">
-            Teléfonos compatibles
+            {t("phonesTitle")}
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {[
@@ -92,45 +92,45 @@ export default function AndroidInstallPage() {
         <div className="space-y-16 mb-20">
           <HelpStep
             number={1}
-            title="Abre Configuración"
-            description="Accedé a Configuración > Red e Internet > SIM dual y eSIM (o similar, según tu teléfono)."
+            title={t("step1Title")}
+            description={t("step1Desc")}
             imageSrc="/images/help-android-step-1.png"
-            imageAlt="Paso 1: Abrir Configuración - pantalla de Ajustes del Android"
+            imageAlt={t("step1Alt")}
           />
 
           <HelpStep
             number={2}
-            title="Selecciona 'Agregar eSIM'"
-            description="Toca en 'Agregar eSIM' o 'Crear plan celular' (el nombre varía según el modelo)."
+            title={t("step2Title")}
+            description={t("step2Desc")}
             imageSrc="/images/help-android-step-2.png"
-            imageAlt="Paso 2: Agregar eSIM - menú de Datos celulares"
+            imageAlt={t("step2Alt")}
           />
 
           <HelpStep
             number={3}
-            title="Escanea el código QR"
-            description="Tu teléfono te pedirá que escanees el código QR. Usá la cámara para capturarlo correctamente."
+            title={t("step3Title")}
+            description={t("step3Desc")}
             imageSrc="/images/help-android-step-3.png"
-            imageAlt="Paso 3: Escanear QR - pantalla de escaneo"
-            tip="Asegúrate de que la iluminación sea suficiente para que se detecte el código."
-            warning="No compartas el código QR. Es único y personal para tu eSIM."
+            imageAlt={t("step3Alt")}
+            tip={t("step3Tip")}
+            warning={t("step3Warning")}
           />
 
           <HelpStep
             number={4}
-            title="Configura tu plan"
-            description="Sigue los pasos que aparecen en pantalla. Elige si deseas usar esta eSIM como plan principal o secundario."
+            title={t("step4Title")}
+            description={t("step4Desc")}
             imageSrc="/images/help-android-step-4.png"
-            imageAlt="Paso 4: Configurar plan - seleccionar plan principal"
+            imageAlt={t("step4Alt")}
           />
 
           <HelpStep
             number={5}
-            title="¡Listo! Prendé los datos al llegar"
-            description="Tu eSIM está lista y tus días de plan ya corren desde que la recibiste. Cuando llegues a destino, activa los datos desde Configuración > Red e Internet."
+            title={t("step5Title")}
+            description={t("step5Desc")}
             imageSrc="/images/help-android-step-5.png"
-            imageAlt="Paso 5: Activación completada - eSIM activa"
-            tip="Puedes cambiar entre tu SIM física y tu eSIM en cualquier momento."
+            imageAlt={t("step5Alt")}
+            tip={t("step5Tip")}
           />
         </div>
 
@@ -142,7 +142,7 @@ export default function AndroidInstallPage() {
           className="mb-16"
         >
           <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
-            Consejos por dispositivo
+            {t("deviceTipsTitle")}
           </h3>
           <div className="space-y-4">
             <div className="p-6 bg-white border border-[var(--color-line)] rounded-3xl">
@@ -150,8 +150,7 @@ export default function AndroidInstallPage() {
                 Samsung Galaxy
               </h4>
               <p className="text-[var(--color-ink-2)] text-sm">
-                En los modelos más nuevos, la opción está en Configuración →
-                Conexiones → SIM dual y eSIM.
+                {t("samsungTip")}
               </p>
             </div>
 
@@ -160,8 +159,7 @@ export default function AndroidInstallPage() {
                 Google Pixel
               </h4>
               <p className="text-[var(--color-ink-2)] text-sm">
-                La integración con eSIM es perfecta. Ve a Configuración → Red
-                e Internet → SIMs.
+                {t("pixelTip")}
               </p>
             </div>
 
@@ -170,8 +168,7 @@ export default function AndroidInstallPage() {
                 Xiaomi
               </h4>
               <p className="text-[var(--color-ink-2)] text-sm">
-                Accedé a Configuración → Conexión y recursos compartidos → Tarjetas
-                SIM.
+                {t("xiaomiTip")}
               </p>
             </div>
           </div>
@@ -185,23 +182,23 @@ export default function AndroidInstallPage() {
           className="mb-16"
         >
           <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
-            Consejos útiles
+            {t("tipsTitle")}
           </h3>
           <div className="space-y-4">
             <TipCard
               variant="tip"
-              title="Consejo"
-              description="Descarga el app de tu operador antes de viajar si quieres acceder a opciones adicionales."
+              title={tc("tip")}
+              description={t("tipCarrierApp")}
             />
             <TipCard
               variant="tip"
-              title="Consejo"
-              description="Verifica que tengas conexión a internet antes de activar tu eSIM."
+              title={tc("tip")}
+              description={t("tipInternet")}
             />
             <TipCard
               variant="warning"
-              title="Importante"
-              description="Algunos teléfonos requieren una actualización de software. Actualiza antes de intentar instalar la eSIM."
+              title={tc("important")}
+              description={t("tipUpdate")}
             />
           </div>
         </motion.div>
@@ -213,11 +210,11 @@ export default function AndroidInstallPage() {
       {/* Footer */}
       <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>Pago 100% seguro</span>
+          <span>{tc("securePayment")}</span>
           <span>•</span>
-          <span>Tus datos protegidos</span>
+          <span>{tc("dataProtected")}</span>
           <span>•</span>
-          <span>Soporte L-S 8 a 21 h (ES)</span>
+          <span>{tc("supportHours")}</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

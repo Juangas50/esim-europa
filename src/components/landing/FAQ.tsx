@@ -167,7 +167,8 @@ export default function FAQ() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-12 border-t-2 border-[var(--color-navy)] md:[&>div:nth-child(2)]:border-t-0">
           {FAQ_KEYS.map((key, i) => (
-            <div key={key}>
+            // La tabla de minutos no cabe en media rejilla: al abrirla ocupa las dos columnas
+            <div key={key} className={key === "international_calls" && openIndex === i ? "md:col-span-2" : undefined}>
               <FAQItem
                 question={t(`items.${key}.q`)}
                 answer={t(`items.${key}.a`)}

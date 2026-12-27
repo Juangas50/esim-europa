@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 
 interface TipCardProps {
@@ -13,21 +14,22 @@ export function TipCard({
   description,
   variant = "tip",
 }: TipCardProps) {
+  const tc = useTranslations("help.common");
   const variants = {
     tip: {
       bg: "bg-[var(--color-coral)]/5",
       border: "border-l-4 border-[var(--color-coral)]",
-      label: "Consejo",
+      label: tc("tip"),
     },
     warning: {
       bg: "bg-red-50/30",
       border: "border-l-4 border-red-500",
-      label: "Atención",
+      label: tc("warning"),
     },
     success: {
       bg: "bg-green-50/30",
       border: "border-l-4 border-green-500",
-      label: "Éxito",
+      label: tc("success"),
     },
   };
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 
 interface HelpStepProps {
@@ -21,6 +22,7 @@ export function HelpStep({
   tip,
   warning,
 }: HelpStepProps) {
+  const tc = useTranslations("help.common");
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -35,7 +37,7 @@ export function HelpStep({
             <div className="relative aspect-square rounded-3xl overflow-hidden bg-[var(--color-cream)]">
               <img
                 src={imageSrc}
-                alt={imageAlt || `Paso ${number}`}
+                alt={imageAlt || tc("step", { number })}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -60,7 +62,7 @@ export function HelpStep({
           {tip && (
             <div className="mb-4 p-4 rounded-2xl bg-[var(--color-coral)]/5 border-l-4 border-[var(--color-coral)]">
               <p className="text-sm text-[var(--color-ink-2)]">
-                <span className="font-bold text-[var(--color-navy)]">Consejo:</span> {tip}
+                <span className="font-bold text-[var(--color-navy)]">{tc("tip")}:</span> {tip}
               </p>
             </div>
           )}
@@ -68,7 +70,7 @@ export function HelpStep({
           {warning && (
             <div className="p-4 rounded-2xl bg-red-50/30 border-l-4 border-red-500">
               <p className="text-sm text-red-900">
-                <span className="font-bold">Atención:</span> {warning}
+                <span className="font-bold">{tc("warning")}:</span> {warning}
               </p>
             </div>
           )}
