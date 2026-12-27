@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Glyph from "@/components/ui/Glyph";
 import Logo from "@/components/ui/Logo";
 import {
@@ -12,101 +13,103 @@ import { motion } from "framer-motion";
 import { WHATSAPP_URL } from "@/config/constants";
 
 export default function FAQPage() {
+  const t = useTranslations("help.faq");
+  const tc = useTranslations("help.common");
   const breadcrumbItems = [
-    { label: "Centro de Ayuda", href: "/help" },
-    { label: "Preguntas frecuentes" },
+    { label: tc("center"), href: "/help" },
+    { label: tc("faqTitle") },
   ];
 
   const faqItems = [
     {
       id: "what-esim",
-      question: "¿Qué es una eSIM?",
+      question: t("esimQ"),
       answer:
-        "Una eSIM (SIM electrónica) es una tarjeta SIM digital integrada en tu teléfono. No es un chip físico, sino un perfil descargable que funciona igual que una tarjeta SIM tradicional. Es perfecto para viajeros porque puedes cambiar de operador sin necesidad de cambiar físicamente la tarjeta.",
+        t("esimA"),
     },
     {
       id: "compatibility",
-      question: "¿Mi teléfono es compatible?",
+      question: t("compatibilityQ"),
       answer:
-        "Los teléfonos compatibles incluyen: iPhone XS, XS Max, XR y posteriores; Samsung Galaxy S20 y posteriores; Google Pixel 3 y posteriores; y muchos otros modelos de 2018 en adelante. Verifica el manual de tu teléfono o la configuración para asegurarte de que soporta eSIM.",
+        t("compatibilityA"),
     },
     {
       id: "keep-number",
-      question: "¿Puedo mantener mi número actual?",
+      question: t("keepNumberQ"),
       answer:
-        "Sí. Tu número original en la tarjeta SIM física permanecerá activo. La eSIM te proporciona un nuevo número de teléfono para usar en tu destino. Puedes mantener ambos activos simultáneamente si lo deseas.",
+        t("keepNumberA"),
     },
     {
       id: "data-usage",
-      question: "¿Cómo se cuenta mi uso de datos?",
+      question: t("dataUsageQ"),
       answer:
-        "Tu consumo de datos se cuenta desde el servidor de RUTA34. Cuando activas la eSIM, comienza a contarse el uso. Puedes ver tu consumo en tiempo real desde tu cuenta de usuario. Si alcanzas el límite de tu plan, se desactivará automáticamente.",
+        t("dataUsageA"),
     },
     {
       id: "multiple-esims",
-      question: "¿Puedo tener múltiples eSIMs?",
+      question: t("multipleQ"),
       answer:
-        "Sí, puedes instalar múltiples eSIMs en tu teléfono. La mayoría de teléfonos permite tener hasta 2 eSIMs simultáneamente. Puedes cambiar entre ellas fácilmente desde Configuración.",
+        t("multipleA"),
     },
     {
       id: "delete-esim",
-      question: "¿Puedo eliminar mi eSIM?",
+      question: t("deleteQ"),
       answer:
-        "Sí, puedes eliminar tu eSIM en cualquier momento desde Configuración. Si la eliminas accidentalmente antes de usarla, simplemente solicita un nuevo código QR. Si ya fue usada, no podrás recuperarla.",
+        t("deleteA"),
     },
     {
       id: "airplane-mode",
-      question: "¿Qué pasa con el Modo Avión?",
+      question: t("airplaneQ"),
       answer:
-        "Cuando activas Modo Avión, tu eSIM (como todas las conexiones) se desactivará. Es seguro y recomendado durante los vuelos. Una vez que aterrices y desactives Modo Avión, tu eSIM reconectará automáticamente.",
+        t("airplaneA"),
     },
     {
       id: "roaming",
-      question: "¿Necesito activar Roaming Internacional?",
+      question: t("roamingQ"),
       answer:
-        "No. Con RUTA34, tu eSIM funciona como una tarjeta local en tu destino. No necesitas roaming internacional. De hecho, te recomendamos que desactives el roaming de tu plan local para evitar cargos inesperados.",
+        t("roamingA"),
     },
     {
       id: "calls-sms",
-      question: "¿Mi plan incluye llamadas y SMS?",
+      question: t("callsSmsQ"),
       answer:
-        "Depende del plan que compres. Algunos planes incluyen solo datos, mientras que otros incluyen un número de teléfono con minutos y SMS incluidos. Verifica los detalles de tu plan al comprar.",
+        t("callsSmsA"),
     },
     {
       id: "validity",
-      question: "¿Cuánto tiempo es válido mi plan?",
+      question: t("validityQ"),
       answer:
-        "La validez depende del plan específico que compres. Puedes ver la duración exacta en la descripción del plan. Algunos planes duran 7 días, otros 30 días o más. La validez comienza cuando activas tu eSIM.",
+        t("validityA"),
     },
     {
       id: "shared-plan",
-      question: "¿Puedo compartir datos con otro teléfono?",
+      question: t("sharedQ"),
       answer:
-        "No directamente. Tu eSIM es específica de tu teléfono. Sin embargo, puedes usar tu teléfono como punto de acceso WiFi (tethering) para compartir datos con otros dispositivos.",
+        t("sharedA"),
     },
     {
       id: "no-service",
-      question: "¿Qué pasa si me quedo sin datos?",
+      question: t("noDataQ"),
       answer:
-        "Cuando alcances el límite de datos de tu plan, tu conexión de datos se desactivará automáticamente. Para volver a tener conexión, puedes comprar una extensión de datos, cambiar a otro plan o esperar a que termine la validez del plan.",
+        t("noDataA"),
     },
     {
       id: "coverage",
-      question: "¿Qué operadores usa RUTA34?",
+      question: t("coverageQ"),
       answer:
-        "RUTA34 se asocia con operadores locales en cada destino para garantizar la mejor cobertura. Trabajamos con operadores de confianza en más de 30 países europeos para asegurar conectividad confiable.",
+        t("coverageA"),
     },
     {
       id: "emergency",
-      question: "¿Puedo llamar a emergencias con eSIM?",
+      question: t("emergencyQ"),
       answer:
-        "Sí. Las llamadas de emergencia (911, 112, etc.) pueden hacerse incluso sin servicio activo o con eSIM desactivada en muchos países. Sin embargo, te recomendamos tener datos activos para poder contactar servicios.",
+        t("emergencyA"),
     },
     {
       id: "change-settings",
-      question: "¿Puedo cambiar mis configuraciones después?",
+      question: t("settingsQ"),
       answer:
-        "Sí. Puedes cambiar la mayoría de configuraciones desde tu teléfono en cualquier momento. Si necesitas cambiar datos personales de tu pedido, contactanos por WhatsApp.",
+        t("settingsA"),
     },
   ];
 
@@ -121,8 +124,8 @@ export default function FAQPage() {
 
       {/* Hero */}
       <HelpHero
-        title="Preguntas frecuentes"
-        subtitle="Respuestas a todo lo que quieras saber."
+        title={tc("faqTitle")}
+        subtitle={t("heroSubtitle")}
         imageSrc="/images/v2/estacion-senior.jpg"
         imageAlt="FAQ"
       />
@@ -138,7 +141,7 @@ export default function FAQPage() {
           className="mb-16"
         >
           <p className="text-lg text-[var(--color-ink-2)] leading-relaxed max-w-2xl">
-            Si tu pregunta no está aquí, siempre puedes contactarnos por WhatsApp. Nuestro equipo te atiende de lunes a sábado, de 8 a 21 h (hora de España).
+            {t("intro")}
           </p>
         </motion.div>
 
@@ -150,7 +153,7 @@ export default function FAQPage() {
             transition={{ duration: 0.5 }}
           >
             <h3 className="text-2xl font-extrabold text-[var(--color-navy)] mb-8">
-              Todo sobre eSIM y planes
+              {t("groupEsim")}
             </h3>
             <FAQAccordion items={faqItems.slice(0, 8)} />
           </motion.div>
@@ -163,7 +166,7 @@ export default function FAQPage() {
             transition={{ duration: 0.5 }}
           >
             <h3 className="text-2xl font-extrabold text-[var(--color-navy)] mb-8">
-              Datos y conectividad
+              {t("groupData")}
             </h3>
             <FAQAccordion items={faqItems.slice(8, 15)} />
           </motion.div>
@@ -177,9 +180,9 @@ export default function FAQPage() {
           className="mb-16"
         >
           <div className="p-8 rounded-3xl bg-[var(--color-navy)] text-white text-center">
-            <h3 className="text-2xl font-extrabold mb-4">¿No encontraste tu respuesta?</h3>
+            <h3 className="text-2xl font-extrabold mb-4">{t("notFoundTitle")}</h3>
             <p className="mb-6 text-white/90 max-w-2xl mx-auto">
-              Nuestro equipo de soporte está aquí para ayudarte. Contactanos directamente por WhatsApp.
+              {t("notFoundBody")}
             </p>
             <a
               href={WHATSAPP_URL}
@@ -188,7 +191,7 @@ export default function FAQPage() {
               className="inline-flex items-center gap-2 bg-[#25D366] text-white font-bold px-8 py-3 rounded-2xl transition-all"
             >
               <span><Glyph e="💬" size={20} /></span>
-              Contactar por WhatsApp
+              {tc("whatsappButton")}
             </a>
           </div>
         </motion.div>
@@ -199,11 +202,11 @@ export default function FAQPage() {
       {/* Footer */}
       <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>Pago 100% seguro</span>
+          <span>{tc("securePayment")}</span>
           <span>•</span>
-          <span>Tus datos protegidos</span>
+          <span>{tc("dataProtected")}</span>
           <span>•</span>
-          <span>Soporte L-S 8 a 21 h (ES)</span>
+          <span>{tc("supportHours")}</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

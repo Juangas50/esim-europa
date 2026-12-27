@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { WHATSAPP_URL } from "@/config/constants";
 import { motion, AnimatePresence } from "framer-motion";
@@ -21,123 +22,125 @@ interface ProblemItem {
 
 export default function TroubleshootingPage() {
   const [openId, setOpenId] = useState<string | null>(null);
+  const t = useTranslations("help.troubleshooting");
+  const tc = useTranslations("help.common");
 
   const breadcrumbItems = [
-    { label: "Centro de Ayuda", href: "/help" },
-    { label: "Problemas frecuentes" },
+    { label: tc("center"), href: "/help" },
+    { label: t("title") },
   ];
 
   const problems: ProblemItem[] = [
     {
       id: "no-internet",
-      title: "No tengo internet",
+      title: t("noInternetTitle"),
       symptoms: [
-        "La red muestra sin conexión",
-        "Datos móviles apagados",
-        "No recibe emails",
+        t("noInternetSymptom1"),
+        t("noInternetSymptom2"),
+        t("noInternetSymptom3"),
       ],
       solutions: [
-        "Verifica que los datos móviles estén activados en Configuración",
-        "Reinicia tu teléfono completamente",
-        "Asegúrate de que tu plan aún tenga datos disponibles",
-        "Acércate a una zona con mejor cobertura",
-        "Contactanos si el problema persiste",
+        t("noInternetFix1"),
+        t("noInternetFix2"),
+        t("noInternetFix3"),
+        t("noInternetFix4"),
+        t("noInternetFix5"),
       ],
     },
     {
       id: "qr-not-work",
-      title: "El código QR no funciona",
+      title: t("qrTitle"),
       symptoms: [
-        "La cámara no detecta el QR",
-        "El QR aparece pero da error",
-        "Se interrumpe durante la instalación",
+        t("qrSymptom1"),
+        t("qrSymptom2"),
+        t("qrSymptom3"),
       ],
       solutions: [
-        "Limpia la lente de la cámara",
-        "Mejora la iluminación del código",
-        "Intenta desde una distancia de 10-15 cm",
-        "Verifica tu conexión a internet",
-        "Solicita un nuevo código QR desde tu cuenta",
+        t("qrFix1"),
+        t("qrFix2"),
+        t("qrFix3"),
+        t("qrFix4"),
+        t("qrFix5"),
       ],
     },
     {
       id: "esim-not-appears",
-      title: "No aparece la eSIM en Configuración",
+      title: t("missingTitle"),
       symptoms: [
-        "Instalé pero no la veo en la lista",
-        "Desapareció después de desinstalar",
-        "Número de teléfono no aparece",
+        t("missingSymptom1"),
+        t("missingSymptom2"),
+        t("missingSymptom3"),
       ],
       solutions: [
-        "Reinicia tu teléfono",
-        "Ve a Configuración > Datos celulares > Gestionar planes",
-        "Asegúrate de que tu teléfono sea compatible con eSIM",
-        "Actualiza tu teléfono al último software disponible",
-        "Si sigue sin aparecer, reinstala desde el código QR",
+        t("restart"),
+        t("missingFix2"),
+        t("missingFix3"),
+        t("missingFix4"),
+        t("missingFix5"),
       ],
     },
     {
       id: "sm-dp-error",
-      title: "Error SM-DP+ o códigos técnicos",
+      title: t("errorTitle"),
       symptoms: [
-        "Aparece código de error durante la instalación",
-        "Conexión cortada a mitad del proceso",
-        "Error de autenticación",
+        t("errorSymptom1"),
+        t("errorSymptom2"),
+        t("errorSymptom3"),
       ],
       solutions: [
-        "Anota el código de error exacto",
-        "Conectate a WiFi estable",
-        "Reinicia tu teléfono e intenta nuevamente",
-        "Intenta en 1-2 horas (puede ser un problema temporal)",
-        "Contactanos con el código de error para asistencia personalizada",
+        t("errorFix1"),
+        t("errorFix2"),
+        t("errorFix3"),
+        t("errorFix4"),
+        t("errorFix5"),
       ],
     },
     {
       id: "data-off",
-      title: "Datos móviles desactivados automáticamente",
+      title: t("dataOffTitle"),
       symptoms: [
-        "Los datos se apagan solos",
-        "No puedo activarlos",
-        "Se desconecta constantemente",
+        t("dataOffSymptom1"),
+        t("dataOffSymptom2"),
+        t("dataOffSymptom3"),
       ],
       solutions: [
-        "Verifica tu saldo de datos en tu cuenta RUTA34",
-        "Algunos teléfonos desactivan datos si se cumplen los límites",
-        "Ve a Configuración y reactiva los datos manualmente",
-        "Reinicia tu teléfono",
-        "Si tienes saldo y se desactiva, contactanos",
+        t("dataOffFix1"),
+        t("dataOffFix2"),
+        t("dataOffFix3"),
+        t("restart"),
+        t("dataOffFix5"),
       ],
     },
     {
       id: "calls-sms",
-      title: "Llamadas o SMS no funcionan",
+      title: t("callsTitle"),
       symptoms: [
-        "No puedo hacer llamadas",
-        "SMS no se envían",
-        "No recibo llamadas",
+        t("callsSymptom1"),
+        t("callsSymptom2"),
+        t("callsSymptom3"),
       ],
       solutions: [
-        "Verifica que tu eSIM esté configurada para llamadas y SMS",
-        "Algunos planes de datos no incluyen llamadas. Verifica tu plan",
-        "Reinicia tu teléfono",
-        "Asegúrate de tener cobertura de red disponible",
-        "Si tu plan no incluye llamadas, considera comprar un pase adicional",
+        t("callsFix1"),
+        t("callsFix2"),
+        t("restart"),
+        t("callsFix4"),
+        t("callsFix5"),
       ],
     },
     {
       id: "slow-connection",
-      title: "Conexión muy lenta",
+      title: t("slowTitle"),
       symptoms: [
-        "Internet funciona pero muy lento",
-        "Videos se cargan lentamente",
-        "Navegación difícil",
+        t("slowSymptom1"),
+        t("slowSymptom2"),
+        t("slowSymptom3"),
       ],
       solutions: [
-        "Acércate a una zona con mejor cobertura de red",
-        "Reinicia tu teléfono",
-        "Desactiva VPN si la usas",
-        "Cierra aplicaciones que consumen datos en segundo plano",
-        "Si otros usuarios en la zona tienen velocidad normal, puede ser un problema local",
+        t("slowFix1"),
+        t("restart"),
+        t("slowFix3"),
+        t("slowFix4"),
+        t("slowFix5"),
       ],
     },
   ];
@@ -153,8 +156,8 @@ export default function TroubleshootingPage() {
 
       {/* Hero */}
       <HelpHero
-        title="Problemas frecuentes"
-        subtitle="Soluciones rápidas para los errores más comunes."
+        title={t("title")}
+        subtitle={t("heroSubtitle")}
         imageSrc="/images/v2/estacion-senior.jpg"
         imageAlt="Troubleshooting"
       />
@@ -170,7 +173,7 @@ export default function TroubleshootingPage() {
           className="mb-16"
         >
           <p className="text-lg text-[var(--color-ink-2)] leading-relaxed max-w-2xl">
-            Aquí encontrarás soluciones rápidas a los problemas más comunes. Expande cada sección para conocer los síntomas y pasos para resolver.
+            {t("intro")}
           </p>
         </motion.div>
 
@@ -224,7 +227,7 @@ export default function TroubleshootingPage() {
                   >
                     <div className="px-6 py-6 bg-white/50 border-x border-b border-[var(--color-line)] rounded-b-3xl">
                       <h4 className="font-bold text-[var(--color-navy)] mb-4">
-                        Soluciones:
+                        {t("solutionsLabel")}
                       </h4>
                       <ol className="space-y-3">
                         {problem.solutions.map((solution, idx) => (
@@ -255,9 +258,9 @@ export default function TroubleshootingPage() {
           className="mt-16"
         >
           <div className="p-8 rounded-3xl bg-[var(--color-navy)] text-white">
-            <h3 className="text-2xl font-extrabold mb-4">¿Aún tienes problemas?</h3>
+            <h3 className="text-2xl font-extrabold mb-4">{t("stillTitle")}</h3>
             <p className="mb-6 text-white/90">
-              Si probaste todas las soluciones y el problema persiste, nuestro equipo de soporte te atiende de lunes a sábado, de 8 a 21 h (hora de España).
+              {t("stillBody")}
             </p>
             <a
               href={WHATSAPP_URL}
@@ -266,7 +269,7 @@ export default function TroubleshootingPage() {
               className="inline-flex items-center gap-2 bg-[#25D366] text-white font-bold px-8 py-3 rounded-2xl transition-all"
             >
               <span><Glyph e="💬" size={20} /></span>
-              Contactar por WhatsApp
+              {tc("whatsappButton")}
             </a>
           </div>
         </motion.div>
@@ -279,11 +282,11 @@ export default function TroubleshootingPage() {
       {/* Footer */}
       <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>Pago 100% seguro</span>
+          <span>{tc("securePayment")}</span>
           <span>•</span>
-          <span>Tus datos protegidos</span>
+          <span>{tc("dataProtected")}</span>
           <span>•</span>
-          <span>Soporte L-S 8 a 21 h (ES)</span>
+          <span>{tc("supportHours")}</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useMemo } from "react";
 import { MagnifyingGlass, Check, WarningCircle, Info } from "@phosphor-icons/react";
@@ -12,6 +12,10 @@ const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 export default function DeviceCompatibilityFinder() {
   const tm = useTranslations("misc");
+  const tf = useTranslations("compatibility.finder");
+  const locale = useLocale();
+  // La lista de modelos trae "generación" en español; solo se traduce al mostrarlo.
+  const modelLabel = (model: string) => model.replace("generación", tf("generation"));
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDevice, setSelectedDevice] = useState<string | null>(null);
 
@@ -77,7 +81,7 @@ export default function DeviceCompatibilityFinder() {
           />
           <input
             type="text"
-            placeholder="Buscar modelo… ej: iPhone 15 Pro, Galaxy S24, Pixel 9"
+            placeholder={tf("placeholder")}
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
@@ -106,7 +110,7 @@ export default function DeviceCompatibilityFinder() {
                   className="w-full text-left px-4 py-2.5 hover:bg-[var(--color-cream)] border-b border-[var(--color-border)] last:border-b-0 transition-colors group"
                 >
                   <p className="text-sm font-medium text-[var(--color-navy)] ">
-                    {result.model}
+                    {modelLabel(result.model)}
                   </p>
                   <p className="text-xs text-[var(--color-ink-2)]">{result.manufacturer}</p>
                 </motion.button>
@@ -122,7 +126,7 @@ export default function DeviceCompatibilityFinder() {
             animate={{ opacity: 1 }}
             className="mt-2 p-3 text-center text-xs text-[var(--color-ink-2)]"
           >
-            No está en nuestra lista. Marcá *#06#: si aparece un código EID, tu teléfono sirve.
+            {tf("notListed")}
           </motion.div>
         )}
       </div>
@@ -147,34 +151,34 @@ export default function DeviceCompatibilityFinder() {
                 </div>
                 <div className="flex-1">
                   <h3 className="text-lg text-[var(--color-navy)] mb-1">
-                    Compatible con RUTA34
+                    {tf("compatibleTitle")}
                   </h3>
                   <p className="text-base font-semibold text-[var(--color-navy)] mb-3">
-                    {selectedDevice}
+                    {modelLabel(selectedDevice)}
                   </p>
                   <ul className="space-y-2 text-sm text-[var(--color-ink)] mb-4">
                     <li className="flex items-center gap-2">
                       <Check size={14} weight="bold" className="text-[var(--color-success)] shrink-0" />
-                      Compatible con eSIM
+                      {tf("featureEsim")}
                     </li>
                     <li className="flex items-center gap-2">
                       <Check size={14} weight="bold" className="text-[var(--color-success)] shrink-0" />
-                      Compatible con doble SIM
+                      {tf("featureDualSim")}
                     </li>
                     <li className="flex items-center gap-2">
                       <Check size={14} weight="bold" className="text-[var(--color-success)] shrink-0" />
-                      Activación mediante código QR
+                      {tf("featureQr")}
                     </li>
                     <li className="flex items-center gap-2">
                       <Check size={14} weight="bold" className="text-[var(--color-success)] shrink-0" />
-                      Funciona con RUTA34
+                      {tf("featureRuta34")}
                     </li>
                   </ul>
                   <button
-                    onClick={() => window.location.href = "/es/compra"}
+                    onClick={() => window.location.href = `/${locale}/compra`}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[var(--color-coral)] hover:bg-[var(--color-coral-hover)] text-[var(--color-ink)] font-bold uppercase tracking-[0.06em] text-[13px] transition-colors duration-200 active:scale-95"
                   >
-                    Comprar eSIM →
+                    {tf("buy")}
                   </button>
                 </div>
               </div>
@@ -185,19 +189,19 @@ export default function DeviceCompatibilityFinder() {
                 </div>
                 <div className="flex-1">
                   <h3 className="text-lg text-[var(--color-navy)] mb-1">
-                    Compatibilidad no garantizada
+                    {tf("notGuaranteedTitle")}
                   </h3>
                   <p className="text-base font-semibold text-[var(--color-navy)] mb-3">
-                    {selectedDevice}
+                    {modelLabel(selectedDevice)}
                   </p>
                   <p className="text-sm text-[var(--color-ink)] mb-4">
-                    Este modelo puede no ser compatible con eSIM. Te recomendamos verificar la versión exacta del dispositivo o contactar con nuestro equipo.
+                    {tf("notGuaranteedBody")}
                   </p>
                   <button
                     onClick={() => window.location.href = WHATSAPP_URL}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[var(--color-navy)] hover:bg-[var(--color-navy-hover)] text-white font-bold uppercase tracking-[0.06em] text-[13px] transition-colors duration-200 active:scale-95"
                   >
-                    Consultar por WhatsApp →
+                    {tf("askWhatsapp")}
                   </button>
                 </div>
               </div>
@@ -217,7 +221,7 @@ export default function DeviceCompatibilityFinder() {
           }}
           className="text-sm text-[var(--color-ink-2)] hover:text-[var(--color-coral)] transition-colors"
         >
-          ← Buscar otro modelo
+          {tf("searchAgain")}
         </motion.button>
       )}
 

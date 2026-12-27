@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import Logo from "@/components/ui/Logo";
 import {
@@ -10,43 +10,43 @@ import {
 } from "@/components/help";
 
 export default function HelpPage() {
-  const t = useTranslations("help");
-  const locale = useLocale();
+  const t = useTranslations("help.index");
+  const tc = useTranslations("help.common");
 
   const helpCategories = [
     {
-      title: "Instalar en iPhone",
-      description: "Guía paso a paso para activar tu eSIM en cualquier iPhone.",
+      title: t("iphoneTitle"),
+      description: t("iphoneDesc"),
       href: "/help/install/iphone",
       icon: "📱",
     },
     {
-      title: "Instalar en Android",
-      description: "Instrucciones para Samsung, Google Pixel, Xiaomi y otros.",
+      title: t("androidTitle"),
+      description: t("androidDesc"),
       href: "/help/install/android",
       icon: "🤖",
     },
     {
-      title: "Instalar desde QR",
-      description: "Cómo usar el código QR para instalar tu eSIM fácilmente.",
+      title: t("qrTitle"),
+      description: t("qrDesc"),
       href: "/help/qr",
       icon: "📲",
     },
     {
-      title: "Cuándo activar",
-      description: "Aprende cuándo es el momento ideal para activar tu eSIM.",
+      title: t("activationTitle"),
+      description: t("activationDesc"),
       href: "/help/activation",
       icon: "⚡",
     },
     {
-      title: "Problemas frecuentes",
-      description: "Resolvemos los errores más comunes que encuentran los usuarios.",
+      title: t("troubleshootingTitle"),
+      description: t("troubleshootingDesc"),
       href: "/help/troubleshooting",
       icon: "🔧",
     },
     {
-      title: "Preguntas frecuentes",
-      description: "Respuestas a las dudas más comunes sobre eSIM.",
+      title: tc("faqTitle"),
+      description: t("faqDesc"),
       href: "/help/faq",
       icon: "❓",
     },
@@ -63,9 +63,9 @@ export default function HelpPage() {
 
       {/* Hero */}
       <HelpHero
-        title="Centro de Ayuda"
-        subtitle="Todo lo que necesitás saber"
-        description="Guías completas y respuestas a las preguntas más frecuentes. Instala tu eSIM en minutos."
+        title={tc("center")}
+        subtitle={t("heroSubtitle")}
+        description={t("heroDesc")}
         imageSrc="/images/v2/estacion-senior.jpg"
         imageAlt="Help center"
       />
@@ -79,11 +79,10 @@ export default function HelpPage() {
           className="mb-12"
         >
           <h2 className="text-4xl sm:text-5xl font-extrabold text-[var(--color-navy)] text-center mb-4">
-            ¿Cómo podemos ayudarte?
+            {t("heading")}
           </h2>
           <p className="text-center text-[var(--color-ink-2)] text-lg max-w-2xl mx-auto">
-            Selecciona el tema que te interesa y accedé a guías detalladas,
-            paso a paso.
+            {t("intro")}
           </p>
         </motion.div>
 
@@ -113,11 +112,11 @@ export default function HelpPage() {
       {/* Footer */}
       <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>Pago 100% seguro</span>
+          <span>{tc("securePayment")}</span>
           <span>•</span>
-          <span>Tus datos protegidos</span>
+          <span>{tc("dataProtected")}</span>
           <span>•</span>
-          <span>Soporte L-S 8 a 21 h (ES)</span>
+          <span>{tc("supportHours")}</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

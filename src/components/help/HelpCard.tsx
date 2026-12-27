@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useLocale } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import Glyph from "@/components/ui/Glyph";
 
 interface HelpCardProps {
@@ -19,6 +19,7 @@ export function HelpCard({
   icon,
 }: HelpCardProps) {
   const locale = useLocale();
+  const tc = useTranslations("help.common");
 
   return (
     <motion.div
@@ -41,7 +42,7 @@ export function HelpCard({
             {description}
           </p>
           <div className="mt-6 flex items-center gap-2 text-[var(--color-navy)] underline underline-offset-4 font-semibold">
-            Ir →
+            {tc("go")}
           </div>
         </div>
       </Link>

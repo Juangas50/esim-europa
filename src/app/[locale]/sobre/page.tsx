@@ -24,35 +24,35 @@ export default function SobreRuta34() {
   const locale = useLocale();
 
   const beneficios = [
-    { icon: "💰", title: "Precio claro", desc: "antes de viajar" },
-    { icon: "📋", title: "Planes prepago", desc: "sin permanencia" },
-    { icon: "📱", title: "eSIM compatible", desc: "para tu celular" },
-    { icon: "🎫", title: "SIM física", desc: "próximamente" },
-    { icon: "🔓", title: "Sin permanencia", desc: "decidís vos" },
-    { icon: "💬", title: "WhatsApp igual", desc: "no cambia nada" },
-    { icon: "🌎", title: "Para LATAM", desc: "pensado en ti" },
-    { icon: "🔒", title: "Pagos seguros", desc: "transacciones ok" },
-    { icon: "📧", title: "Soporte vía correo", desc: "ayuda cuando la necesites" },
-    { icon: "ℹ️", title: "Info clara", desc: "antes de comprar" },
+    { icon: "💰", title: t("benefits.title1"), desc: t("benefits.desc1") },
+    { icon: "📋", title: t("benefits.title2"), desc: t("benefits.desc2") },
+    { icon: "📱", title: t("benefits.title3"), desc: t("benefits.desc3") },
+    { icon: "🎫", title: t("benefits.title4"), desc: t("benefits.desc4") },
+    { icon: "🔓", title: t("benefits.title5"), desc: t("benefits.desc5") },
+    { icon: "💬", title: t("benefits.title6"), desc: t("benefits.desc6") },
+    { icon: "🌎", title: t("benefits.title7"), desc: t("benefits.desc7") },
+    { icon: "🔒", title: t("benefits.title8"), desc: t("benefits.desc8") },
+    { icon: "📧", title: t("benefits.title9"), desc: t("benefits.desc9") },
+    { icon: "ℹ️", title: t("benefits.title10"), desc: t("benefits.desc10") },
   ];
 
   const pasos = [
     {
       numero: "01",
-      titulo: "Elegís tu opción",
-      desc: "eSIM si tu celular es compatible. SIM física cuando esté disponible.",
+      titulo: t("step1Title"),
+      desc: t("step1Desc"),
       icono: Phone,
     },
     {
       numero: "02",
-      titulo: "Recibís las instrucciones",
-      desc: "Te enviamos la información necesaria para preparar tu conexión.",
+      titulo: t("step2Title"),
+      desc: t("step2Desc"),
       icono: Info,
     },
     {
       numero: "03",
-      titulo: "Llegás conectado",
-      desc: "Instalás o activás el servicio según condiciones y empezás a usar internet.",
+      titulo: t("step3Title"),
+      desc: t("step3Desc"),
       icono: Clock,
     },
   ];
@@ -80,17 +80,17 @@ export default function SobreRuta34() {
             >
               <div className="space-y-6">
                 <h1 className="font-extrabold tracking-tight text-5xl sm:text-6xl lg:text-7xl leading-tight text-white">
-                  Viajar debería ser sencillo.
+                  {t("heroTitle")}
                   <br />
-                  <span className="text-[var(--color-coral)]">Tu conexión también.</span>
+                  <span className="text-[var(--color-coral)]">{t("heroHighlight")}</span>
                 </h1>
 
                 <p className="text-xl text-white/85 leading-relaxed max-w-lg font-sans font-light">
-                  Ruta34 ayuda a viajeros de Latinoamérica a llegar a España y Europa con internet listo para usar, sin depender del roaming de su operadora de origen.
+                  {t("heroLead")}
                 </p>
 
                 <p className="text-base text-white/70 leading-relaxed max-w-lg font-sans">
-                  Pensamos cada parte de la experiencia para que comprar conectividad móvil para viajar sea simple, clara y segura.
+                  {t("heroNote")}
                 </p>
               </div>
 
@@ -100,13 +100,13 @@ export default function SobreRuta34() {
                   href={`/${locale}#planes`}
                   className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-coral)] text-[var(--color-ink)] font-semibold rounded-lg hover:bg-[var(--color-coral-hover)] transition-all duration-300 transform hover:-translate-y-1"
                 >
-                  Ver planes
+                  {t("viewPlans")}
                 </Link>
                 <a
                   href="#como-funciona-sobre"
                   className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:border-[var(--color-coral)] hover:text-[var(--color-coral)] transition-all duration-300"
                 >
-                  Cómo funciona
+                  {t("howItWorks")}
                 </a>
               </div>
             </motion.div>
@@ -121,7 +121,7 @@ export default function SobreRuta34() {
               <div className="relative w-full h-full rounded-3xl overflow-hidden border border-white/10">
                 <Image
                   src="/images/v2/metro-madrid.jpg"
-                  alt="Viajera con su eSIM en una estación de metro de Madrid"
+                  alt={t("heroAlt")}
                   fill
                   className="object-cover"
                   priority
@@ -145,15 +145,15 @@ export default function SobreRuta34() {
           >
             <motion.div variants={fadeInUp} className="space-y-6">
               <h2 className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)] leading-tight">
-                Pensado para quienes cruzan el Atlántico.
+                {t("audienceTitle")}
               </h2>
 
               <p className="text-lg text-[var(--color-ink)] leading-relaxed max-w-3xl">
-                Ruta34 está pensada para viajeros de Argentina, Uruguay, Paraguay, Chile y Brasil que viajan a España y Europa por turismo, estudio, trabajo temporal o visitas familiares.
+                {t("audienceBody")}
               </p>
 
               <p className="text-base text-[var(--color-ink-2)] leading-relaxed max-w-3xl font-light">
-                Personas que necesitan avisar que llegaron, abrir Maps, pedir un traslado, contactar al alojamiento o seguir usando WhatsApp desde el primer momento.
+                {t("audienceNote")}
               </p>
             </motion.div>
 
@@ -164,7 +164,7 @@ export default function SobreRuta34() {
             >
               <Image
                 src="/images/v2/llegada-t4.jpg"
-                alt="Viajera conectada al llegar a la terminal T4 de Madrid"
+                alt={t("audienceAlt")}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 100%"
@@ -186,19 +186,19 @@ export default function SobreRuta34() {
           >
             <motion.div variants={fadeInUp} className="space-y-4">
               <h2 className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)]">
-                Conectividad móvil para viajar por España y Europa.
+                {t("whatTitle")}
               </h2>
 
               <p className="text-lg text-[var(--color-ink)] leading-relaxed max-w-3xl">
-                Ofrecemos soluciones móviles prepago para viajar por España y Europa.
+                {t("whatLead")}
               </p>
 
               <p className="text-base text-[var(--color-ink-2)] leading-relaxed max-w-3xl">
-                Hoy trabajamos principalmente con eSIM: una SIM digital que se instala en celulares compatibles mediante un QR y permite tener conexión móvil sin cambiar tu chip físico.
+                {t("whatEsim")}
               </p>
 
               <p className="text-base text-[var(--color-ink-2)] leading-relaxed max-w-3xl">
-                Próximamente, también podremos ofrecer SIM física para quienes prefieran una opción tradicional o tengan un dispositivo no compatible con eSIM.
+                {t("whatPhysical")}
               </p>
             </motion.div>
 
@@ -211,18 +211,18 @@ export default function SobreRuta34() {
               >
                 <div className="space-y-2">
                   <h3 className="font-extrabold tracking-tight text-3xl text-[var(--color-navy)]">eSIM</h3>
-                  <p className="text-[var(--color-ink-2)] font-sans text-sm">Disponible ahora</p>
+                  <p className="text-[var(--color-ink-2)] font-sans text-sm">{t("availableNow")}</p>
                 </div>
 
                 <p className="text-[var(--color-ink)] leading-relaxed">
-                  Digital. Sin chip físico. Ideal para celulares compatibles.
+                  {t("esimCard")}
                 </p>
 
                 <Link
                   href={`/${locale}#planes`}
                   className="inline-flex items-center gap-2 text-[var(--color-navy)] underline underline-offset-4 font-semibold hover:text-[var(--color-navy)] transition-colors group/link"
                 >
-                  Ver planes eSIM
+                  {t("viewEsimPlans")}
                   <span className="group-hover/link:translate-x-1 transition-transform">→</span>
                 </Link>
               </motion.div>
@@ -233,12 +233,12 @@ export default function SobreRuta34() {
                 className="p-8 lg:p-10 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-border)] opacity-75 space-y-6"
               >
                 <div className="space-y-2">
-                  <h3 className="font-extrabold tracking-tight text-3xl text-[var(--color-ink)]">SIM física</h3>
-                  <p className="text-[var(--color-ink-2)] font-sans text-sm">Próximamente</p>
+                  <h3 className="font-extrabold tracking-tight text-3xl text-[var(--color-ink)]">{t("physicalSim")}</h3>
+                  <p className="text-[var(--color-ink-2)] font-sans text-sm">{t("comingSoon")}</p>
                 </div>
 
                 <p className="text-[var(--color-ink)] leading-relaxed">
-                  Para quienes prefieren una tarjeta tradicional o tienen un dispositivo no compatible con eSIM.
+                  {t("physicalCard")}
                 </p>
 
               </motion.div>
@@ -258,7 +258,7 @@ export default function SobreRuta34() {
             className="space-y-16"
           >
             <motion.h2 variants={fadeInUp} className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)]">
-              Prepará tu conexión antes de viajar.
+              {t("howTitle")}
             </motion.h2>
 
             {/* Steps Grid */}
@@ -305,11 +305,11 @@ export default function SobreRuta34() {
             <motion.div variants={fadeInUp} className="space-y-8">
               <div className="space-y-4">
                 <h2 className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)]">
-                  Sin vueltas. Sin roaming. Sin permanencia.
+                  {t("noFussTitle")}
                 </h2>
 
                 <p className="text-lg text-[var(--color-ink)] leading-relaxed max-w-3xl">
-                  Queremos que comprar conectividad para viajar sea claro, simple y sin letra chica escondida.
+                  {t("noFussBody")}
                 </p>
               </div>
 
@@ -319,12 +319,12 @@ export default function SobreRuta34() {
                 className="space-y-3"
               >
                 {[
-                  "Planes prepago",
-                  "Precio claro",
-                  "Sin permanencia",
-                  "Sin roaming de tu operadora de origen",
-                  "Soporte humano",
-                  "Información simple antes de comprar",
+                  t("checkPrepaid"),
+                  t("checkPrice"),
+                  t("checkNoCommitment"),
+                  t("checkNoRoaming"),
+                  t("checkSupport"),
+                  t("checkInfo"),
                 ].map((item, idx) => (
                   <motion.div
                     key={idx}
@@ -342,7 +342,7 @@ export default function SobreRuta34() {
             <motion.div variants={fadeInUp} className="relative h-[300px] lg:h-[400px] rounded-2xl overflow-hidden hidden lg:block">
               <Image
                 src="/images/v2/pareja-senior-aeropuerto.jpg"
-                alt="Pareja de viajeros con el celular conectado en el aeropuerto"
+                alt={t("noFussAlt")}
                 fill
                 className="object-cover"
                 sizes="50vw"
@@ -364,17 +364,17 @@ export default function SobreRuta34() {
           >
             <motion.div variants={fadeInUp} className="space-y-4">
               <h2 className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)]">
-                Si tu viaje dura más, podés seguir conectado.
+                {t("longerTitle")}
               </h2>
 
               <p className="text-lg text-[var(--color-ink)] leading-relaxed max-w-3xl">
-                Cada plan tiene una duración definida. Si necesitás más días, podés recargar saldo y continuar usando tu plan conforme a las condiciones del servicio.
+                {t("longerBody")}
               </p>
 
               <div className="pt-4 space-y-2">
-                <p className="text-[var(--color-ink)] font-sans font-medium">Sin permanencia.</p>
-                <p className="text-[var(--color-ink)] font-sans font-medium">Sin compromiso.</p>
-                <p className="text-[var(--color-ink)] font-sans font-medium">Vos decidís si seguís.</p>
+                <p className="text-[var(--color-ink)] font-sans font-medium">{t("noLockIn")}</p>
+                <p className="text-[var(--color-ink)] font-sans font-medium">{t("noCommitment")}</p>
+                <p className="text-[var(--color-ink)] font-sans font-medium">{t("youDecide")}</p>
               </div>
             </motion.div>
 
@@ -382,17 +382,17 @@ export default function SobreRuta34() {
             <motion.div variants={fadeInUp} className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               <div className="p-8 lg:p-10 rounded-xl bg-[var(--color-cream)] border border-[var(--color-coral)]/30 space-y-6">
                 <div className="space-y-1">
-                  <h4 className="font-sans font-semibold text-lg text-[var(--color-navy)]">28 días + Recarga</h4>
-                  <p className="text-[var(--color-ink-2)]">Continúa tu plan cuando lo necesites</p>
+                  <h4 className="font-sans font-semibold text-lg text-[var(--color-navy)]">{t("rechargeTitle")}</h4>
+                  <p className="text-[var(--color-ink-2)]">{t("rechargeSubtitle")}</p>
                 </div>
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2 text-[var(--color-ink)]">
                     <span className="text-[var(--color-coral)] font-bold">+</span>
-                    <span>Recarga saldo en cualquier momento</span>
+                    <span>{t("rechargeAnytime")}</span>
                   </li>
                   <li className="flex items-start gap-2 text-[var(--color-ink)]">
                     <span className="text-[var(--color-coral)] font-bold">+</span>
-                    <span>Extiende tu viaje sin límites</span>
+                    <span>{t("extendTrip")}</span>
                   </li>
                 </ul>
               </div>
@@ -400,7 +400,7 @@ export default function SobreRuta34() {
               <div className="relative h-[300px] lg:h-[400px] rounded-xl overflow-hidden">
                 <Image
                   src="/images/v2/estacion-senior.jpg"
-                  alt="Viajera con su celular en una estación de tren europea"
+                  alt={t("longerAlt")}
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -422,16 +422,16 @@ export default function SobreRuta34() {
             className="space-y-8 max-w-3xl"
           >
             <motion.h2 variants={fadeInUp} className="font-extrabold tracking-tight text-4xl lg:text-5xl text-white">
-              Conectividad pensada para usar en España y Europa.
+              {t("networkTitle")}
             </motion.h2>
 
             <motion.div variants={fadeInUp} className="space-y-4">
               <p className="text-white/85 leading-relaxed">
-                Los planes Ruta34 se apoyan en infraestructura móvil española y están pensados para su uso en España y Europa.
+                {t("networkBody")}
               </p>
 
               <p className="text-white/75 text-sm leading-relaxed">
-                La prestación técnica del servicio asociado a cada SIM o eSIM se realiza conforme a las condiciones del operador de red correspondiente en España.
+                {t("networkNote")}
               </p>
             </motion.div>
           </motion.div>
@@ -449,7 +449,7 @@ export default function SobreRuta34() {
             className="space-y-16"
           >
             <motion.h2 variants={fadeInUp} className="font-extrabold tracking-tight text-4xl lg:text-5xl text-[var(--color-navy)]">
-              Una cosa menos de la que ocuparte.
+              {t("trustTitle")}
             </motion.h2>
 
             {/* Grid de Beneficios */}
@@ -484,16 +484,16 @@ export default function SobreRuta34() {
           >
             <motion.div variants={fadeInUp} className="space-y-8">
               <h2 className="font-extrabold tracking-tight text-5xl lg:text-6xl text-white leading-tight">
-                Tu viaje empieza antes del aeropuerto.
+                {t("ctaTitle")}
               </h2>
 
               <div className="space-y-4">
                 <p className="text-xl text-white/85 leading-relaxed">
-                  Ruta34 no quiere venderte más complicaciones.
+                  {t("ctaLead")}
                 </p>
 
                 <p className="text-lg text-white/75 leading-relaxed">
-                  Queremos que llegues a Europa, abras tu celular y puedas seguir tu viaje.
+                  {t("ctaBody")}
                 </p>
               </div>
 
@@ -503,13 +503,13 @@ export default function SobreRuta34() {
                   href={`/${locale}#planes`}
                   className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-coral)] text-[var(--color-ink)] font-semibold rounded-lg hover:bg-[var(--color-coral-hover)] transition-all duration-300 transform hover:-translate-y-1"
                 >
-                  Ver planes
+                  {t("viewPlans")}
                 </Link>
                 <Link
                   href={`/${locale}/help/faq`}
                   className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:border-[var(--color-coral)] hover:text-[var(--color-coral)] transition-all duration-300"
                 >
-                  Leer preguntas frecuentes
+                  {t("readFaq")}
                 </Link>
               </div>
             </motion.div>
@@ -518,7 +518,7 @@ export default function SobreRuta34() {
             <motion.div variants={fadeInUp} className="relative h-[300px] lg:h-[500px] hidden lg:block rounded-2xl overflow-hidden">
               <Image
                 src="/images/v2/pareja-aeropuerto.jpg"
-                alt="Pareja conectada al salir del aeropuerto"
+                alt={t("ctaAlt")}
                 fill
                 className="object-cover"
                 sizes="50vw"

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import Logo from "@/components/ui/Logo";
 import {
@@ -10,9 +11,11 @@ import {
 } from "@/components/help";
 
 export default function ActivationPage() {
+  const t = useTranslations("help.activation");
+  const tc = useTranslations("help.common");
   const breadcrumbItems = [
-    { label: "Centro de Ayuda", href: "/help" },
-    { label: "Cuándo activar" },
+    { label: tc("center"), href: "/help" },
+    { label: t("breadcrumb") },
   ];
 
   return (
@@ -26,8 +29,8 @@ export default function ActivationPage() {
 
       {/* Hero */}
       <HelpHero
-        title="Cuándo activar tu eSIM"
-        subtitle="Maximiza tu conexión en el destino."
+        title={t("heroTitle")}
+        subtitle={t("heroSubtitle")}
         imageSrc="/images/v2/estacion-senior.jpg"
         imageAlt="Activation guide"
       />
@@ -43,7 +46,7 @@ export default function ActivationPage() {
           className="mb-16"
         >
           <p className="text-lg text-[var(--color-ink-2)] leading-relaxed max-w-2xl">
-            Tus días de plan ya corren desde que te enviamos el código QR, no desde que activás los datos en tu celular. Esta guía te ayuda a saber cuándo prender los datos móviles para tener conexión apenas aterrices, sin gastar roaming de más antes de viajar.
+            {t("intro")}
           </p>
         </motion.div>
 
@@ -55,35 +58,35 @@ export default function ActivationPage() {
           className="mb-16"
         >
           <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
-            Línea de tiempo recomendada
+            {t("timelineTitle")}
           </h3>
 
           <div className="space-y-6">
             {[
               {
-                when: "Antes de viajar",
-                what: "Instala tu eSIM",
-                details: "Descarga el código QR y completa la instalación. Esto puede tomar 5-10 minutos.",
+                when: t("when1"),
+                what: t("what1"),
+                details: t("details1"),
               },
               {
-                when: "En el aeropuerto (origen)",
-                what: "NO actives aún",
-                details: "Mantén desactivada mientras estés en tu país. Evitarás roaming accidental.",
+                when: t("when2"),
+                what: t("what2"),
+                details: t("details2"),
               },
               {
-                when: "En el aire (vuelo)",
-                what: "Activa el Modo Avión",
-                details: "Tu eSIM seguirá instalada pero no conectada a redes.",
+                when: t("when3"),
+                what: t("what3"),
+                details: t("details3"),
               },
               {
-                when: "Al aterrizar",
-                what: "Activa tu eSIM",
-                details: "Una vez en tierra, desactiva modo avión y activa datos móviles.",
+                when: t("when4"),
+                what: t("what4"),
+                details: t("details4"),
               },
               {
-                when: "Primeros minutos",
-                what: "Verifica la conexión",
-                details: "Confirma que tengas señal y datos funcionando correctamente.",
+                when: t("when5"),
+                what: t("what5"),
+                details: t("details5"),
               },
             ].map((item, index) => (
               <div
@@ -117,47 +120,47 @@ export default function ActivationPage() {
           className="mb-16"
         >
           <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
-            Configuraciones importantes
+            {t("settingsTitle")}
           </h3>
 
           <div className="space-y-6">
             <div className="p-8 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="text-xl font-bold text-[var(--color-navy)] mb-4">
-                Datos móviles
+                {t("mobileDataTitle")}
               </h4>
               <p className="text-[var(--color-ink-2)] mb-4">
-                Asegúrate de activar los datos móviles para tu eSIM:
+                {t("mobileDataBody")}
               </p>
               <ul className="space-y-2 text-[var(--color-ink-2)] ml-4">
-                <li>• iPhone: Configuración &gt; Datos celulares &gt; Activar</li>
-                <li>• Android: Configuración &gt; Red &gt; Datos móviles &gt; On</li>
+                <li>{t("mobileDataIphone")}</li>
+                <li>{t("mobileDataAndroid")}</li>
               </ul>
             </div>
 
             <div className="p-8 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="text-xl font-bold text-[var(--color-navy)] mb-4">
-                Roaming internacional
+                {t("roamingTitle")}
               </h4>
               <p className="text-[var(--color-ink-2)] mb-4">
-                Con RUTA34, no necesitas activar roaming internacional en tu plan local. Tu eSIM funciona como una tarjeta local en el destino.
+                {t("roamingBody")}
               </p>
             </div>
 
             <div className="p-8 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="text-xl font-bold text-[var(--color-navy)] mb-4">
-                Modo Avión
+                {t("airplaneTitle")}
               </h4>
               <p className="text-[var(--color-ink-2)] mb-4">
-                Durante el vuelo, tu eSIM estará desconectada. Al aterrizar, desactiva modo avión y verás que recupera la señal automáticamente.
+                {t("airplaneBody")}
               </p>
             </div>
 
             <div className="p-8 bg-white border border-[var(--color-line)] rounded-3xl">
               <h4 className="text-xl font-bold text-[var(--color-navy)] mb-4">
-                Plan principal
+                {t("primaryTitle")}
               </h4>
               <p className="text-[var(--color-ink-2)] mb-4">
-                Si configuraste tu eSIM como plan principal, se usará automáticamente cuando tengas ambas conectadas. Puedes cambiar esto en Configuración.
+                {t("primaryBody")}
               </p>
             </div>
           </div>
@@ -171,28 +174,28 @@ export default function ActivationPage() {
           className="mb-16"
         >
           <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
-            Consejos de activación
+            {t("tipsTitle")}
           </h3>
           <div className="space-y-4">
             <TipCard
               variant="tip"
-              title="Consejo"
-              description="Ten conexión WiFi al llegar a tu destino para evitar cargos inesperados mientras activas la eSIM."
+              title={tc("tip")}
+              description={t("tipWifi")}
             />
             <TipCard
               variant="tip"
-              title="Consejo"
-              description="Guarda el número de tu eSIM en caso de que lo necesites. Lo encontrarás en Configuración > SIM."
+              title={tc("tip")}
+              description={t("tipNumber")}
             />
             <TipCard
               variant="warning"
-              title="Importante"
-              description="No cambies la eSIM a 'desactivada' durante el viaje a menos que quieras dejar de usar la conexión."
+              title={tc("important")}
+              description={t("tipKeepOn")}
             />
             <TipCard
               variant="tip"
-              title="Consejo"
-              description="Si pierdes señal, reinicia tu teléfono. A veces ayuda a reconectar automáticamente."
+              title={tc("tip")}
+              description={t("tipRestart")}
             />
           </div>
         </motion.div>
@@ -203,11 +206,11 @@ export default function ActivationPage() {
       {/* Footer */}
       <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>Pago 100% seguro</span>
+          <span>{tc("securePayment")}</span>
           <span>•</span>
-          <span>Tus datos protegidos</span>
+          <span>{tc("dataProtected")}</span>
           <span>•</span>
-          <span>Soporte L-S 8 a 21 h (ES)</span>
+          <span>{tc("supportHours")}</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>

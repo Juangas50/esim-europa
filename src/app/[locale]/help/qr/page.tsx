@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import Logo from "@/components/ui/Logo";
 import {
@@ -10,9 +11,11 @@ import {
 } from "@/components/help";
 
 export default function QRPage() {
+  const t = useTranslations("help.qr");
+  const tc = useTranslations("help.common");
   const breadcrumbItems = [
-    { label: "Centro de Ayuda", href: "/help" },
-    { label: "Instalar desde QR" },
+    { label: tc("center"), href: "/help" },
+    { label: t("title") },
   ];
 
   return (
@@ -26,8 +29,8 @@ export default function QRPage() {
 
       {/* Hero */}
       <HelpHero
-        title="Instalar desde QR"
-        subtitle="La forma más rápida y segura."
+        title={t("title")}
+        subtitle={t("heroSubtitle")}
         imageSrc="/images/v2/estacion-senior.jpg"
         imageAlt="QR installation"
       />
@@ -43,7 +46,7 @@ export default function QRPage() {
           className="mb-16"
         >
           <p className="text-lg text-[var(--color-ink-2)] leading-relaxed max-w-2xl mb-8">
-            El código QR es la forma más sencilla de instalar tu eSIM. Lo recibirás por email una vez confirmado tu pedido.
+            {t("intro")}
           </p>
         </motion.div>
 
@@ -56,10 +59,10 @@ export default function QRPage() {
           >
             <div className="p-8 bg-white border border-[var(--color-line)] rounded-3xl">
               <h3 className="text-2xl font-extrabold text-[var(--color-navy)] mb-4">
-                ¿Qué es el código QR?
+                {t("whatTitle")}
               </h3>
               <p className="text-[var(--color-ink-2)] leading-relaxed">
-                Es un código único que contiene toda la información necesaria para instalar tu eSIM. Cada código QR es personal e intransferible.
+                {t("whatBody")}
               </p>
             </div>
           </motion.div>
@@ -71,10 +74,10 @@ export default function QRPage() {
           >
             <div className="p-8 bg-white border border-[var(--color-line)] rounded-3xl">
               <h3 className="text-2xl font-extrabold text-[var(--color-navy)] mb-4">
-                ¿Dónde lo encuentro?
+                {t("whereTitle")}
               </h3>
               <p className="text-[var(--color-ink-2)] leading-relaxed">
-                Revisa tu email (incluyendo carpeta de spam) bajo el asunto "Tu código QR RUTA34 está listo". También lo encontrarás en tu cuenta de usuario.
+                {t("whereBody")}
               </p>
             </div>
           </motion.div>
@@ -88,35 +91,35 @@ export default function QRPage() {
           className="mb-16"
         >
           <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
-            Cómo escanear el QR
+            {t("scanTitle")}
           </h3>
 
           <div className="space-y-6">
             {[
               {
                 number: 1,
-                title: "Abre la cámara",
-                desc: "En tu iPhone o Android, abre la aplicación de cámara.",
+                title: t("step1Title"),
+                desc: t("step1Desc"),
               },
               {
                 number: 2,
-                title: "Apunta al código",
-                desc: "Posiciona la cámara frente al código QR. Mantén una distancia de 10-15 cm.",
+                title: t("step2Title"),
+                desc: t("step2Desc"),
               },
               {
                 number: 3,
-                title: "Espera el aviso",
-                desc: "Tu teléfono detectará automáticamente el código. Verás una notificación.",
+                title: t("step3Title"),
+                desc: t("step3Desc"),
               },
               {
                 number: 4,
-                title: "Toca la notificación",
-                desc: "Toca el banner que aparece para continuar con la instalación.",
+                title: t("step4Title"),
+                desc: t("step4Desc"),
               },
               {
                 number: 5,
-                title: "Sigue los pasos",
-                desc: "Tu teléfono te guiará para completar la instalación de la eSIM.",
+                title: t("step5Title"),
+                desc: t("step5Desc"),
               },
             ].map((step) => (
               <div
@@ -145,28 +148,28 @@ export default function QRPage() {
           className="mb-16"
         >
           <h3 className="text-3xl font-extrabold text-[var(--color-navy)] mb-8">
-            Si algo falla
+            {t("failTitle")}
           </h3>
           <div className="space-y-4">
             <TipCard
               variant="warning"
-              title="No se detecta el QR"
-              description="Asegúrate de que la iluminación sea buena, limpia la lente de la cámara y mantén el código en una posición estable."
+              title={t("noDetectTitle")}
+              description={t("noDetectDesc")}
             />
             <TipCard
               variant="warning"
-              title="Se interrumpe la instalación"
-              description="Verifica que tengas internet. Si usas WiFi, conéctate a una red estable. Reintenta el proceso desde el principio."
+              title={t("interruptedTitle")}
+              description={t("interruptedDesc")}
             />
             <TipCard
               variant="warning"
-              title="Código no válido"
-              description="Cada código QR expira después de cierto tiempo. Si tu código ha expirado, solicita uno nuevo desde tu cuenta."
+              title={t("invalidTitle")}
+              description={t("invalidDesc")}
             />
             <TipCard
               variant="tip"
-              title="Alternativa: Instalar manualmente"
-              description="Si el QR no funciona, puedes instalar tu eSIM ingresando manualmente los datos. Contactanos por WhatsApp para ayuda."
+              title={t("manualTitle")}
+              description={t("manualDesc")}
             />
           </div>
         </motion.div>
@@ -179,12 +182,12 @@ export default function QRPage() {
           className="mb-16"
         >
           <div className="p-8 rounded-3xl bg-[var(--color-navy)] text-white">
-            <h3 className="text-2xl font-extrabold mb-4">Seguridad</h3>
+            <h3 className="text-2xl font-extrabold mb-4">{t("securityTitle")}</h3>
             <ul className="space-y-2 text-sm">
-              <li>Cada código QR es único y personal</li>
-              <li>No puedes usar el mismo código dos veces</li>
-              <li>No compartas tu código QR con nadie</li>
-              <li>Si lo pierdes, solicita uno nuevo sin cargo</li>
+              <li>{t("security1")}</li>
+              <li>{t("security2")}</li>
+              <li>{t("security3")}</li>
+              <li>{t("security4")}</li>
             </ul>
           </div>
         </motion.div>
@@ -195,11 +198,11 @@ export default function QRPage() {
       {/* Footer */}
       <footer className="border-t border-[var(--color-line)] bg-white py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-[var(--color-ink-2)]">
-          <span>Pago 100% seguro</span>
+          <span>{tc("securePayment")}</span>
           <span>•</span>
-          <span>Tus datos protegidos</span>
+          <span>{tc("dataProtected")}</span>
           <span>•</span>
-          <span>Soporte L-S 8 a 21 h (ES)</span>
+          <span>{tc("supportHours")}</span>
           <span>•</span>
           <span>© RUTA34 Telecom 2026</span>
         </div>
