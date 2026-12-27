@@ -68,21 +68,24 @@ export default function DeviceCompatibilityFinder() {
     <div className="space-y-6">
       {/* Búsqueda */}
       <div className="relative w-full">
-        <MagnifyingGlass
-          size={20}
-          weight="bold"
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-ink-2)] pointer-events-none"
-        />
-        <input
-          type="text"
-          placeholder="Buscar modelo… ej: iPhone 15 Pro, Galaxy S24, Pixel 9"
-          value={searchQuery}
-          onChange={(e) => {
-            setSearchQuery(e.target.value);
-            setSelectedDevice(null);
-          }}
-          className="w-full pl-12 pr-4 py-3.5 rounded-md border border-[var(--color-border)] bg-white text-sm text-[var(--color-navy)] placeholder:text-[var(--color-ink-2)] focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50 focus:border-[var(--color-coral)] transition-all"
-        />
+        {/* La lupa se centra sobre el campo, no sobre el campo más el aviso de abajo */}
+        <div className="relative">
+          <MagnifyingGlass
+            size={20}
+            weight="bold"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-ink-2)] pointer-events-none"
+          />
+          <input
+            type="text"
+            placeholder="Buscar modelo… ej: iPhone 15 Pro, Galaxy S24, Pixel 9"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setSelectedDevice(null);
+            }}
+            className="w-full pl-12 pr-4 py-3.5 rounded-md border border-[var(--color-border)] bg-white text-sm text-[var(--color-navy)] placeholder:text-[var(--color-ink-2)] focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50 focus:border-[var(--color-coral)] transition-all"
+          />
+        </div>
 
         {/* Resultados de búsqueda */}
         <AnimatePresence>
@@ -119,7 +122,7 @@ export default function DeviceCompatibilityFinder() {
             animate={{ opacity: 1 }}
             className="mt-2 p-3 text-center text-xs text-[var(--color-ink-2)]"
           >
-            No encontramos ese modelo. Intenta con otro.
+            No está en nuestra lista. Marcá *#06#: si aparece un código EID, tu teléfono sirve.
           </motion.div>
         )}
       </div>
