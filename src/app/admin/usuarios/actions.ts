@@ -43,12 +43,15 @@ export async function createAdminUser({
       return { success: false, message: 'Nombre inválido' }
     }
 
+    // La misma forma en Auth y en `users`: la recuperación de contraseña busca por `users.email`
+    const normalizedEmail = email.toLowerCase().trim()
+
     const tempPassword = generateTempPassword()
     const adminClient = createAdminClient()
 
     // 1. Crear usuario en Supabase Auth
     const { data: authData, error: authError } = await adminClient.auth.admin.createUser({
-      email: email.toLowerCase().trim(),
+      email: normalizedEmail,
       password: tempPassword,
       email_confirm: true, // Confirmar email automáticamente
       user_metadata: {
@@ -82,6 +85,7 @@ export async function createAdminUser({
       .from('users')
       .insert({
         id: userId,
+        email: normalizedEmail,
         full_name: fullName,
         role: 'admin',
         active: true,
@@ -103,13 +107,13 @@ export async function createAdminUser({
     const loginUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/login`
     const emailTemplate = emailNuevoAdmin({
       adminName: fullName.split(' ')[0], // Primer nombre
-      email: email.toLowerCase().trim(),
+      email: normalizedEmail,
       tempPassword,
       loginUrl,
     })
 
     const { error: emailError } = await sendEmail(
-      email.toLowerCase().trim(),
+      normalizedEmail,
       emailTemplate.subject,
       emailTemplate.html,
     )
