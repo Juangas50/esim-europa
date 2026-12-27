@@ -23,6 +23,17 @@ for (const [zone, julyOffset] of ZONES) {
     assert.deepEqual(monthlyInvoicePeriod(new Date(2028, 1, 10)), { periodStart: '2028-02-01', periodEnd: '2028-02-29', dueDate: '2028-03-15' })
   })
 
+  test(`el mes anterior es el último cerrado y no nace vencido en ${zone}`, () => {
+    process.env.TZ = zone
+    const november = { periodStart: '2026-11-01', periodEnd: '2026-11-30' }
+    // Hasta el 15 vence este mes; pasado el 15, el que viene.
+    assert.deepEqual(monthlyInvoicePeriod(new Date(2026, 11, 1), 1), { ...november, dueDate: '2026-12-15' })
+    assert.deepEqual(monthlyInvoicePeriod(new Date(2026, 11, 15, 23, 59), 1), { ...november, dueDate: '2026-12-15' })
+    assert.deepEqual(monthlyInvoicePeriod(new Date(2026, 11, 27), 1), { ...november, dueDate: '2027-01-15' })
+    // En enero el mes anterior es diciembre del año pasado.
+    assert.deepEqual(monthlyInvoicePeriod(new Date(2027, 0, 3), 1), { periodStart: '2026-12-01', periodEnd: '2026-12-31', dueDate: '2027-01-15' })
+  })
+
   test(`un pedido del día 31 entra en el filtro en ${zone}`, () => {
     process.env.TZ = zone
     const { periodStart, periodEnd } = monthlyInvoicePeriod(new Date(2026, 11, 27))

@@ -43,6 +43,23 @@ export async function POST(request: Request) {
   const { data: agency } = await supabase.from('agencies').select('*').eq('id', agencyId).single()
   if (!agency) return Response.json({ error: 'Agencia no encontrada' }, { status: 404 })
 
+  // Un mismo día no se factura dos veces a una agencia. Se busca solape y no periodo idéntico
+  // porque las facturas emitidas con el fallo de zona horaria tienen las fechas corridas un día.
+  const { data: existing, error: existingError } = await supabase
+    .from('invoices').select('invoice_ref, period_start, period_end')
+    .eq('agency_id', agencyId)
+    .lte('period_start', periodEnd)
+    .gte('period_end', periodStart)
+    .limit(1)
+    .maybeSingle()
+  if (existingError) return Response.json({ error: existingError.message }, { status: 500 })
+  if (existing) {
+    const dmy = (date: string) => date.split('-').reverse().join('/')
+    return Response.json({
+      error: `Ya existe una factura de esta agencia para este período: ${existing.invoice_ref} (${dmy(existing.period_start)} a ${dmy(existing.period_end)}). No se ha generado otra.`,
+    }, { status: 409 })
+  }
+
   const { data: orders } = await supabase
     .from('orders').select('*, tariffs(name)')
     .eq('agency_id', agencyId)
