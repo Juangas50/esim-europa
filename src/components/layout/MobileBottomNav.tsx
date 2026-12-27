@@ -23,16 +23,15 @@ export default function MobileBottomNav() {
 
   return (
     <nav
-      className="md:hidden"
+      className="flex md:hidden"
       style={{
         position: 'fixed',
         bottom: 0,
         left: 0,
         right: 0,
-        zIndex: 100,
+        zIndex: 30, // por debajo de los modales (40+) para no tapar sus botones
         background: '#1B2F4E',
         borderTop: '1px solid #364863',
-        display: 'flex',
         alignItems: 'stretch',
         paddingBottom: 'env(safe-area-inset-bottom)',
       }}

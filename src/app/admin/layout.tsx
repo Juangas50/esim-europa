@@ -41,6 +41,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
       </div>
 
+      {/* Navegación inferior — solo en móvil (el Sidebar se oculta) */}
+      <MobileBottomNav />
+
       {/* Toasts — globales para todas las páginas del admin */}
       <ToastContainer />
     </div>
