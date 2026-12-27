@@ -73,6 +73,14 @@ export default async function middleware(request: NextRequest) {
     return withCsp(NextResponse.next({ request: { headers: requestHeaders } }));
   }
 
+  // Pantallas de contraseña (app/cambiar-contrasena y app/recuperar/nueva):
+  // no llevan locale prefix. Sin este bypass, next-intl las redirige a /es/…
+  // o /pt/…, que no existen, y dan 404. La sesión la comprueba la propia
+  // página (cambiar-contrasena) o el token del enlace (recuperar/nueva).
+  if (pathname === "/cambiar-contrasena" || pathname === "/recuperar/nueva") {
+    return withCsp(NextResponse.next({ request: { headers: requestHeaders } }));
+  }
+
   // Rutas del portal: verificar sesión Supabase
   if (isPortalRoute(pathname)) {
     let response = NextResponse.next({ request: { headers: requestHeaders } });
